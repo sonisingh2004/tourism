@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -9,9 +9,16 @@ import { DESTINATIONS } from "@/data/destinations";
 import SectionHeading from "@/components/ui/SectionHeading";
 import DestinationCard from "@/components/cards/DestinationCard";
 
+const emptySubscribe = () => () => {};
+
 export default function TrendingDestinationsSection() {
   const swiperRef = useRef(null);
   const trendingDestinations = DESTINATIONS.filter((d) => d.trending);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   return (
     <section className="section-padding border-y border-border-warm bg-surface-sand/60">
@@ -43,24 +50,32 @@ export default function TrendingDestinationsSection() {
           </div>
         </div>
 
-        <Swiper
-          modules={[Navigation]}
-          spaceBetween={20}
-          slidesPerView={1.15}
-          breakpoints={{
-            640: { slidesPerView: 2.1, spaceBetween: 20 },
-            1024: { slidesPerView: 3.15, spaceBetween: 24 },
-          }}
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-          }}
-        >
-          {trendingDestinations.map((dest) => (
-            <SwiperSlide key={dest.slug} className="!h-auto">
-              <DestinationCard destination={dest} />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        {isClient ? (
+          <Swiper
+            modules={[Navigation]}
+            spaceBetween={20}
+            slidesPerView={1.15}
+            breakpoints={{
+              640: { slidesPerView: 2.1, spaceBetween: 20 },
+              1024: { slidesPerView: 3.15, spaceBetween: 24 },
+            }}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+          >
+            {trendingDestinations.map((dest) => (
+              <SwiperSlide key={dest.slug} className="!h-auto">
+                <DestinationCard destination={dest} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {trendingDestinations.slice(0, 3).map((dest) => (
+              <DestinationCard key={dest.slug} destination={dest} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Geist_Mono, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -37,7 +38,9 @@ export default function RootLayout({ children }) {
       className={`${plusJakarta.variable} ${playfair.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <Header />
+        <Suspense fallback={<div className="h-18 bg-brand-secondary-dark" />}>
+          <Header />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
         <BackToTop />
