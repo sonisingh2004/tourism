@@ -1,0 +1,205 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ChevronDown,
+  ExternalLink,
+  Globe,
+  Phone,
+  Search,
+  User,
+  X,
+} from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { HEADER_NAV, SITE_BRAND } from "@/data/navigation";
+
+export default function MobileDrawer({
+  isOpen,
+  onClose,
+  selectedLang,
+  onSelectLang,
+  onOpenSearch,
+  onOpenLogin,
+}) {
+  const [expandedId, setExpandedId] = useState("discover");
+
+  const toggleSection = (id) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen ? (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+          />
+
+          {/* Drawer Panel */}
+          <motion.aside
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "tween", duration: 0.25 }}
+            className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-border-warm bg-brand-secondary px-5 py-4 text-white">
+              <div>
+                <p className="font-serif text-lg font-semibold leading-tight">
+                  {SITE_BRAND.name}
+                </p>
+                <p className="text-[11px] tracking-wider text-brand-ochre uppercase">
+                  {SITE_BRAND.tagline}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close navigation menu"
+                className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/20 text-white hover:bg-white/10 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="grid grid-cols-2 gap-2.5 border-b border-border-warm bg-surface-warm p-4">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenSearch();
+                }}
+                className="flex items-center justify-center gap-2 rounded-sm border border-border-warm bg-white px-3 py-2 text-xs font-semibold text-foreground hover:border-brand-primary cursor-pointer"
+              >
+                <Search className="h-3.5 w-3.5 text-brand-primary" />
+                <span>Search Portal</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenLogin();
+                }}
+                className="flex items-center justify-center gap-2 rounded-sm border border-border-warm bg-white px-3 py-2 text-xs font-semibold text-foreground hover:border-brand-primary cursor-pointer"
+              >
+                <User className="h-3.5 w-3.5 text-brand-secondary" />
+                <span>Visitor Login</span>
+              </button>
+            </div>
+
+            {/* Nested Accordion Navigation */}
+            <div className="flex-1 overflow-y-auto px-4 py-3">
+              {HEADER_NAV.map((item) => {
+                const isExpanded = expandedId === item.id;
+                return (
+                  <div key={item.id} className="border-b border-border-warm/80 py-1.5">
+                    <button
+                      type="button"
+                      onClick={() => toggleSection(item.id)}
+                      aria-expanded={isExpanded}
+                      className="flex w-full items-center justify-between py-2.5 text-left text-base font-semibold text-foreground cursor-pointer"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-ink-muted transition-transform duration-200 ${
+                          isExpanded ? "rotate-180 text-brand-primary" : ""
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isExpanded ? (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="space-y-4 pb-3 pl-2">
+                            {item.columns.map((col) => (
+                              <div key={col.heading} className="space-y-1.5">
+                                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-primary">
+                                  {col.heading}
+                                </p>
+                                <ul className="space-y-1">
+                                  {col.links.map((link) => (
+                                    <li key={`${col.heading}-${link.href}-${link.label}`}>
+                                      <Link
+                                        href={link.href}
+                                        onClick={onClose}
+                                        className="block rounded-sm py-1.5 text-sm text-ink-muted hover:text-brand-primary"
+                                      >
+                                        {link.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Footer Controls inside Drawer */}
+            <div className="space-y-3 border-t border-border-warm bg-surface-warm p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                  <Globe className="h-3.5 w-3.5 text-brand-secondary" />
+                  <span>Language:</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  {SITE_BRAND.languages.map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      onClick={() => onSelectLang(lang.code)}
+                      className={`rounded-sm px-2 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                        selectedLang === lang.code
+                          ? "bg-brand-secondary text-white"
+                          : "bg-white text-ink-muted border border-border-warm"
+                      }`}
+                    >
+                      {lang.native}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-xs text-ink-muted">
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <Phone className="h-3.5 w-3.5 text-brand-primary" />
+                  Helpline: {SITE_BRAND.helpline}
+                </span>
+              </div>
+
+              <a
+                href={SITE_BRAND.bookNowUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="flex w-full items-center justify-center gap-2 rounded-sm bg-brand-primary px-4 py-3 text-sm font-semibold text-white hover:bg-brand-primary-dark"
+              >
+                <span>{SITE_BRAND.bookNowLabel} on BookOdisha</span>
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.aside>
+        </div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
