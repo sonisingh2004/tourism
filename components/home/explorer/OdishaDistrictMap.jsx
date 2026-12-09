@@ -5,15 +5,47 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Compass } from "lucide-react";
 import { ODISHA_DISTRICTS } from "@/data/odishaDistricts";
 
-const REGION_FILLS = {
-  east: { base: "#D7E3DE", hover: "#E8CCA2", label: "East" },
-  central: { base: "#EDE3D1", hover: "#E8CCA2", label: "Central" },
-  north: { base: "#DCE6D6", hover: "#E8CCA2", label: "North" },
-  west: { base: "#EEDCD2", hover: "#E8CCA2", label: "West" },
-  south: { base: "#E2E0EB", hover: "#E8CCA2", label: "South" },
+const REGION_STYLES = {
+  east: {
+    gradId: "odisha-grad-east",
+    stopTop: "#DCEBE5",
+    stopBottom: "#B5CFC5",
+    base: "#C8DDD5",
+    label: "East",
+  },
+  central: {
+    gradId: "odisha-grad-central",
+    stopTop: "#F3EAD7",
+    stopBottom: "#D8C8AC",
+    base: "#E5D8BF",
+    label: "Central",
+  },
+  north: {
+    gradId: "odisha-grad-north",
+    stopTop: "#E3EEDB",
+    stopBottom: "#BACFB0",
+    base: "#CEE0C4",
+    label: "North",
+  },
+  west: {
+    gradId: "odisha-grad-west",
+    stopTop: "#F3E2D8",
+    stopBottom: "#D6B8AA",
+    base: "#E4CCBF",
+    label: "West",
+  },
+  south: {
+    gradId: "odisha-grad-south",
+    stopTop: "#E8E6F2",
+    stopBottom: "#C4C0D8",
+    base: "#D6D3E6",
+    label: "South",
+  },
 };
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
+const SELECTED_LIFT_Y = -12;
+const HOVER_LIFT_Y = -5;
 
 function shortName(name) {
   return name.split(" (")[0];
@@ -58,7 +90,7 @@ export default function OdishaDistrictMap({
     : `Selected · ${selectedDistrict.name}`;
 
   const hoverPillWidth = hoveredDistrict
-    ? Math.max(132, shortName(hoveredDistrict.name).length * 9 + 54)
+    ? Math.max(138, shortName(hoveredDistrict.name).length * 9 + 58)
     : 140;
   const hoverPillX = hoveredDistrict
     ? Math.min(
@@ -67,9 +99,9 @@ export default function OdishaDistrictMap({
       )
     : 0;
   const hoverPillY = hoveredDistrict
-    ? hoveredDistrict.labelY < 96
-      ? hoveredDistrict.labelY + 20
-      : hoveredDistrict.labelY - 46
+    ? hoveredDistrict.labelY < 105
+      ? hoveredDistrict.labelY + 18
+      : hoveredDistrict.labelY - 52
     : 0;
 
   return (
@@ -80,7 +112,8 @@ export default function OdishaDistrictMap({
           : "overflow-hidden rounded-sm border border-border-warm bg-surface-warm shadow-[0_20px_50px_-38px_rgba(18,33,28,0.55)]"
       }
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-warm bg-background/60 px-4 py-3 sm:px-6">
+      {/* Map top control strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-warm bg-background/65 px-4 py-3 sm:px-6">
         <span className="inline-flex items-center gap-2 text-[11px] font-medium text-brand-secondary">
           <Compass className="h-4 w-4 text-brand-primary" />
           <span className="hidden sm:inline">
@@ -107,8 +140,16 @@ export default function OdishaDistrictMap({
         </AnimatePresence>
       </div>
 
-      <div className="relative px-1.5 pb-1.5 pt-2 sm:px-4 sm:pb-3 sm:pt-3">
-        <div className="pointer-events-none absolute right-5 top-5 z-10 hidden h-12 w-12 items-center justify-center rounded-full border border-brand-secondary/15 bg-background/70 text-brand-secondary/80 backdrop-blur-sm sm:flex">
+      {/* Cartographic Relief Stage */}
+      <div className="relative overflow-hidden bg-[radial-gradient(ellipse_at_45%_42%,#FAF7F0_0%,#EDE7D8_70%,#E4DEC9_100%)] px-1.5 pb-2 pt-3 sm:px-4 sm:pb-4 sm:pt-4">
+        {/* Soft horizon studio glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 top-6 h-40 rounded-full bg-white/45 blur-3xl"
+        />
+
+        {/* Compass rose */}
+        <div className="pointer-events-none absolute right-5 top-5 z-10 hidden h-12 w-12 items-center justify-center rounded-full border border-brand-secondary/15 bg-background/75 text-brand-secondary/85 shadow-sm backdrop-blur-sm sm:flex">
           <span className="absolute top-0.5 text-[8px] font-bold tracking-[0.18em]">
             N
           </span>
@@ -123,232 +164,527 @@ export default function OdishaDistrictMap({
           </svg>
         </div>
 
-        <svg
-          viewBox="0 0 1000 840"
-          preserveAspectRatio="xMidYMid meet"
-          className="h-auto w-full select-none"
-          role="group"
-          aria-label="Interactive district map of Odisha with all 30 districts"
-        >
-          <defs>
-            <linearGradient id="odisha-bay-gradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#E7F0ED" />
-              <stop offset="100%" stopColor="#D5E5E0" />
-            </linearGradient>
-            <pattern
-              id="odisha-map-dots"
-              width="22"
-              height="22"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle cx="1" cy="1" r="1" fill="#173D32" opacity="0.055" />
-            </pattern>
-          </defs>
-
-          {/* Warm atlas paper */}
-          <rect x="0" y="0" width="1000" height="840" fill="#F3F0E7" rx="6" />
-          <rect
-            x="0"
-            y="0"
-            width="1000"
-            height="840"
-            fill="url(#odisha-map-dots)"
-            rx="6"
-          />
-
-          {/* Bay of Bengal coastal wash */}
-          <path
-            d="M520,840 L1000,840 L1000,320 Q880,450 760,570 T520,840 Z"
-            fill="url(#odisha-bay-gradient)"
-          />
-          <text
-            x="760"
-            y="700"
-            fontSize="18"
-            fontWeight="600"
-            letterSpacing="5"
-            fill="#173D32"
-            opacity="0.3"
-            style={{ pointerEvents: "none" }}
+        <div className="relative">
+          <svg
+            viewBox="0 -22 1000 872"
+            preserveAspectRatio="xMidYMid meet"
+            className="h-auto w-full select-none overflow-visible"
+            role="group"
+            aria-label="Interactive 3D raised-relief district map of Odisha with all 30 districts"
           >
-            BAY OF BENGAL
-          </text>
+            <defs>
+              {/* Soft tabletop ambient cast shadow beneath the Odisha plinth */}
+              <filter
+                id="odisha-state-drop-shadow"
+                x="-12%"
+                y="-12%"
+                width="128%"
+                height="132%"
+              >
+                <feGaussianBlur in="SourceAlpha" stdDeviation="9" />
+                <feOffset dx="6" dy="18" />
+                <feComponentTransfer>
+                  <feFuncA type="linear" slope="0.28" />
+                </feComponentTransfer>
+                <feMerge>
+                  <feMergeNode />
+                </feMerge>
+              </filter>
 
-          {/* District polygons */}
-          {ODISHA_DISTRICTS.map((district) => {
-            const isSelected = district.id === selectedId;
-            const isHovered = district.id === hoveredId;
-            const isDimmed =
-              regionFilter !== "all" && district.region !== regionFilter;
-            const regionStyle = REGION_FILLS[district.region] || REGION_FILLS.central;
+              {/* Soft cast shadow underneath the popped-up selected district */}
+              <filter
+                id="odisha-selected-cast"
+                x="-25%"
+                y="-25%"
+                width="150%"
+                height="160%"
+              >
+                <feGaussianBlur in="SourceAlpha" stdDeviation="6" />
+                <feOffset dx="4" dy="10" />
+                <feComponentTransfer>
+                  <feFuncA type="linear" slope="0.38" />
+                </feComponentTransfer>
+                <feMerge>
+                  <feMergeNode />
+                </feMerge>
+              </filter>
 
-            const fill = isSelected
-              ? "#B66F4B"
-              : isHovered
-                ? regionStyle.hover
-                : regionStyle.base;
+              {/* Sunlit NW -> shaded SE gradients for each region */}
+              {Object.values(REGION_STYLES).map((cfg) => (
+                <linearGradient
+                  key={cfg.gradId}
+                  id={cfg.gradId}
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor={cfg.stopTop} />
+                  <stop offset="100%" stopColor={cfg.stopBottom} />
+                </linearGradient>
+              ))}
 
-            return (
-              <motion.path
-                key={district.id}
-                d={district.path}
-                fillRule="evenodd"
-                initial={false}
-                animate={{
-                  fill,
-                  fillOpacity: isDimmed && !isSelected ? 0.38 : 1,
-                }}
-                transition={{
-                  duration: reduced ? 0 : 0.3,
-                  ease: EASE_EDITORIAL,
-                }}
-                stroke="#F7F5EF"
-                strokeWidth={isSelected ? 1.8 : 1.2}
-                strokeLinejoin="round"
-                tabIndex={0}
-                role="button"
-                aria-label={`${district.name} District, ${district.regionLabel}`}
-                aria-pressed={isSelected}
-                onClick={() => onSelect(district.id)}
-                onMouseEnter={() => onHover(district.id)}
-                onMouseLeave={() => onHover(null)}
-                onFocus={() => {
-                  setFocusedId(district.id);
-                  onHover(district.id);
-                }}
-                onBlur={() => {
-                  setFocusedId(null);
-                  onHover(null);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    onSelect(district.id);
-                  }
-                }}
-                className="cursor-pointer outline-none transition-[stroke-width] duration-300"
+              <linearGradient
+                id="odisha-grad-hover"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#F5DFBE" />
+                <stop offset="100%" stopColor="#DFAF75" />
+              </linearGradient>
+
+              <linearGradient
+                id="odisha-grad-selected"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#DC8E64" />
+                <stop offset="55%" stopColor="#B66F4B" />
+                <stop offset="100%" stopColor="#8F4D2D" />
+              </linearGradient>
+
+              <linearGradient
+                id="odisha-bay-deep"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#E1EEE9" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#C1DCD3" stopOpacity="0.95" />
+              </linearGradient>
+
+              <pattern
+                id="odisha-carto-grid"
+                width="64"
+                height="64"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M 64 0 L 0 0 0 64"
+                  fill="none"
+                  stroke="#173D32"
+                  strokeWidth="0.6"
+                  strokeOpacity="0.065"
+                />
+                <circle cx="0" cy="0" r="1.1" fill="#173D32" opacity="0.11" />
+              </pattern>
+            </defs>
+
+            {/* Archival table plate & cartographic graticule */}
+            <rect
+              x="4"
+              y="-14"
+              width="992"
+              height="856"
+              rx="10"
+              fill="#F5F1E7"
+              stroke="#DDD7C8"
+              strokeWidth="1.2"
+            />
+            <rect
+              x="4"
+              y="-14"
+              width="992"
+              height="856"
+              rx="10"
+              fill="url(#odisha-carto-grid)"
+            />
+
+            {/* Layered Bay of Bengal coastal shelf contours */}
+            <g pointerEvents="none">
+              <path
+                d="M445,842 C535,765 620,660 715,575 C815,485 900,385 996,265 L996,832 C996,838 992,842 986,842 Z"
+                fill="#E8F2EE"
               />
-            );
-          })}
+              <path
+                d="M500,842 C585,770 675,675 765,595 C855,515 925,425 996,330 L996,832 C996,838 992,842 986,842 Z"
+                fill="#D8EAE4"
+              />
+              <path
+                d="M575,842 C660,775 745,690 830,615 C900,555 950,485 996,415 L996,832 C996,838 992,842 986,842 Z"
+                fill="url(#odisha-bay-deep)"
+              />
+              <text
+                x="765"
+                y="705"
+                fontSize="17"
+                fontWeight="600"
+                letterSpacing="5.5"
+                fill="#173D32"
+                opacity="0.34"
+              >
+                BAY OF BENGAL
+              </text>
+            </g>
 
-          {/* Crisp outline on top of neighbouring polygons */}
-          {hoveredDistrict && hoveredDistrict.id !== selectedDistrict.id ? (
-            <path
-              d={hoveredDistrict.path}
-              fill="none"
-              stroke="#965536"
-              strokeWidth="2.1"
-              strokeLinejoin="round"
-              opacity="0.9"
+            {/* LAYER 1: Ambient blurred 3D state shadow cast onto the map table */}
+            <g
+              filter="url(#odisha-state-drop-shadow)"
               pointerEvents="none"
-            />
-          ) : null}
+              aria-hidden="true"
+            >
+              {ODISHA_DISTRICTS.map((district) => (
+                <path
+                  key={`ambient-shadow-${district.id}`}
+                  d={district.path}
+                  fill="#0E261E"
+                />
+              ))}
+            </g>
 
-          <path
-            d={selectedDistrict.path}
-            fill="none"
-            stroke="#0F2A22"
-            strokeWidth="2.6"
-            strokeLinejoin="round"
-            opacity="0.92"
-            pointerEvents="none"
-          />
+            {/* LAYER 2: Extruded 3D dark-forest architectural slab underneath Odisha */}
+            <g transform="translate(0, 12)" pointerEvents="none" aria-hidden="true">
+              {ODISHA_DISTRICTS.map((district) => (
+                <path
+                  key={`slab-deep-${district.id}`}
+                  d={district.path}
+                  fill="#15352B"
+                  stroke="#15352B"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+              ))}
+            </g>
 
-          {/* Keyboard focus ring */}
-          {focusedDistrict ? (
-            <path
-              d={focusedDistrict.path}
-              fill="none"
-              stroke="#0F2A22"
-              strokeWidth="3.4"
-              strokeLinejoin="round"
-              pointerEvents="none"
-            />
-          ) : null}
+            {/* LAYER 3: Middle geological stone lip */}
+            <g transform="translate(0, 6)" pointerEvents="none" aria-hidden="true">
+              {ODISHA_DISTRICTS.map((district) => (
+                <path
+                  key={`slab-mid-${district.id}`}
+                  d={district.path}
+                  fill="#2C5245"
+                  stroke="#2C5245"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+              ))}
+            </g>
 
-          {/* Desaturated district labels on tablet and above */}
-          <g className="hidden md:block" style={{ pointerEvents: "none" }}>
+            {/* LAYER 4: Warm travertine top-edge bevel */}
+            <g transform="translate(0, 2.5)" pointerEvents="none" aria-hidden="true">
+              {ODISHA_DISTRICTS.map((district) => (
+                <path
+                  key={`slab-lip-${district.id}`}
+                  d={district.path}
+                  fill="#B7AE9B"
+                  stroke="#B7AE9B"
+                  strokeWidth="1.2"
+                  strokeLinejoin="round"
+                />
+              ))}
+            </g>
+
+            {/* LAYER 5: Interactive Top Surface District Polygons (anchored hit targets) */}
             {ODISHA_DISTRICTS.map((district) => {
               const isSelected = district.id === selectedId;
               const isDimmed =
                 regionFilter !== "all" && district.region !== regionFilter;
+              const styleCfg =
+                REGION_STYLES[district.region] || REGION_STYLES.central;
 
               return (
-                <text
-                  key={`label-${district.id}`}
-                  x={district.labelX}
-                  y={district.labelY}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize={isSelected ? 16 : 13.5}
-                  fontWeight={isSelected ? "700" : "600"}
-                  letterSpacing="0.2"
-                  fill={isSelected ? "#F7F5EF" : "#28342E"}
-                  stroke={isSelected ? "#965536" : "#F7F5EF"}
-                  strokeWidth={isSelected ? 3 : 2.6}
-                  paintOrder="stroke"
-                  opacity={isDimmed && !isSelected ? 0.28 : 0.95}
-                >
-                  {shortName(district.name)}
-                </text>
+                <path
+                  key={district.id}
+                  d={district.path}
+                  fillRule="evenodd"
+                  fill={
+                    isSelected
+                      ? "rgba(18, 41, 33, 0.35)"
+                      : `url(#${styleCfg.gradId})`
+                  }
+                  fillOpacity={isDimmed && !isSelected ? 0.34 : 1}
+                  stroke="#FBF8F1"
+                  strokeOpacity={isDimmed && !isSelected ? 0.45 : 0.92}
+                  strokeWidth="1.35"
+                  strokeLinejoin="round"
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${district.name} District, ${district.regionLabel}`}
+                  aria-pressed={isSelected}
+                  onClick={() => onSelect(district.id)}
+                  onMouseEnter={() => onHover(district.id)}
+                  onMouseLeave={() => onHover(null)}
+                  onFocus={() => {
+                    setFocusedId(district.id);
+                    onHover(district.id);
+                  }}
+                  onBlur={() => {
+                    setFocusedId(null);
+                    onHover(null);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      onSelect(district.id);
+                    }
+                  }}
+                  className="cursor-pointer outline-none transition-opacity duration-300"
+                />
               );
             })}
-          </g>
 
-          {/* On phones, only the selected district keeps a large label */}
-          <g className="md:hidden" style={{ pointerEvents: "none" }}>
-            <text
-              x={selectedDistrict.labelX}
-              y={selectedDistrict.labelY}
-              textAnchor="middle"
-              dominantBaseline="central"
-              fontSize="28"
-              fontWeight="700"
-              fill="#F7F5EF"
-              stroke="#965536"
-              strokeWidth="4"
-              paintOrder="stroke"
-            >
-              {shortName(selectedDistrict.name)}
-            </text>
-          </g>
-
-          {/* Clear hover callout badge on tablet/desktop */}
-          {hoveredDistrict && hoveredDistrict.id !== selectedDistrict.id ? (
+            {/* District Labels on the flat surface (skip hovered & selected; they render lifted below) */}
             <g className="hidden md:block" style={{ pointerEvents: "none" }}>
-              <rect
-                x={hoverPillX}
-                y={hoverPillY}
-                width={hoverPillWidth}
-                height="28"
-                rx="14"
-                fill="#173D32"
-                stroke="#F7F5EF"
-                strokeWidth="1.5"
-              />
-              <text
-                x={hoverPillX + hoverPillWidth / 2}
-                y={hoverPillY + 14.5}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontSize="12.5"
-                fontWeight="600"
-                fill="#F7F5EF"
-                letterSpacing="0.2"
-              >
-                {shortName(hoveredDistrict.name)} · {hoveredDistrict.places.length} sites
-              </text>
+              {ODISHA_DISTRICTS.map((district) => {
+                if (
+                  district.id === selectedDistrict.id ||
+                  district.id === hoveredDistrict?.id
+                ) {
+                  return null;
+                }
+                const isDimmed =
+                  regionFilter !== "all" && district.region !== regionFilter;
+
+                return (
+                  <text
+                    key={`label-${district.id}`}
+                    x={district.labelX}
+                    y={district.labelY}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fontSize="13.5"
+                    fontWeight="600"
+                    letterSpacing="0.2"
+                    fill="#22312B"
+                    stroke="#FBF8F1"
+                    strokeWidth="2.8"
+                    paintOrder="stroke"
+                    opacity={isDimmed ? 0.25 : 0.92}
+                  >
+                    {shortName(district.name)}
+                  </text>
+                );
+              })}
             </g>
-          ) : null}
-        </svg>
+
+            {/* LAYER 6: Slightly Lifted 3D Hovered District (non-interactive visual pop-up) */}
+            {hoveredDistrict && hoveredDistrict.id !== selectedDistrict.id ? (
+              <g pointerEvents="none">
+                <path
+                  d={hoveredDistrict.path}
+                  transform="translate(2, 2)"
+                  fill="rgba(18, 41, 33, 0.22)"
+                />
+                <path
+                  d={hoveredDistrict.path}
+                  transform={`translate(0, ${HOVER_LIFT_Y + 3})`}
+                  fill="#9F6F42"
+                  stroke="#9F6F42"
+                  strokeWidth="1.2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d={hoveredDistrict.path}
+                  transform={`translate(0, ${HOVER_LIFT_Y})`}
+                  fill="url(#odisha-grad-hover)"
+                  stroke="#173D32"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                <text
+                  x={hoveredDistrict.labelX}
+                  y={hoveredDistrict.labelY + HOVER_LIFT_Y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="14.5"
+                  fontWeight="700"
+                  fill="#173D32"
+                  stroke="#FFF7EA"
+                  strokeWidth="3"
+                  paintOrder="stroke"
+                  className="hidden md:block"
+                >
+                  {shortName(hoveredDistrict.name)}
+                </text>
+              </g>
+            ) : null}
+
+            {/* LAYER 7: Physically Extruded 3D Selected District Block + Cast Shadow + Pin Beacon */}
+            <motion.g
+              key={`selected-3d-${selectedDistrict.id}`}
+              initial={reduced ? { y: 0, opacity: 1 } : { y: 9, opacity: 0.7 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: reduced ? 0 : 0.34, ease: EASE_EDITORIAL }}
+              pointerEvents="none"
+            >
+              {/* Soft shadow projected onto neighboring districts */}
+              <path
+                d={selectedDistrict.path}
+                filter="url(#odisha-selected-cast)"
+                fill="#0D221B"
+              />
+
+              {/* Stacked 3D terracotta extrusion walls from surface to lifted peak */}
+              <path
+                d={selectedDistrict.path}
+                transform={`translate(0, ${SELECTED_LIFT_Y + 9})`}
+                fill="#5E301B"
+                stroke="#5E301B"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+              <path
+                d={selectedDistrict.path}
+                transform={`translate(0, ${SELECTED_LIFT_Y + 5})`}
+                fill="#7D4226"
+                stroke="#7D4226"
+                strokeWidth="1.3"
+                strokeLinejoin="round"
+              />
+              <path
+                d={selectedDistrict.path}
+                transform={`translate(0, ${SELECTED_LIFT_Y + 2})`}
+                fill="#995635"
+                stroke="#995635"
+                strokeWidth="1.1"
+                strokeLinejoin="round"
+              />
+
+              {/* Elevated sunlit Terracotta face */}
+              <path
+                d={selectedDistrict.path}
+                transform={`translate(0, ${SELECTED_LIFT_Y})`}
+                fill="url(#odisha-grad-selected)"
+                stroke="#FDF8EF"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+
+              {/* Subtle crisp dark rim around lifted top */}
+              <path
+                d={selectedDistrict.path}
+                transform={`translate(0, ${SELECTED_LIFT_Y})`}
+                fill="none"
+                stroke="#143329"
+                strokeWidth="1.15"
+                strokeLinejoin="round"
+                opacity="0.7"
+              />
+
+              {/* Selected District Label + 3D Marker Dot on Desktop/Tablet */}
+              <g className="hidden md:block">
+                <circle
+                  cx={selectedDistrict.labelX}
+                  cy={selectedDistrict.labelY + SELECTED_LIFT_Y - 17}
+                  r="4.5"
+                  fill="#F7F5EF"
+                  stroke="#173D32"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx={selectedDistrict.labelX}
+                  cy={selectedDistrict.labelY + SELECTED_LIFT_Y - 17}
+                  r="9"
+                  fill="none"
+                  stroke="#F7F5EF"
+                  strokeOpacity="0.65"
+                  strokeWidth="1.5"
+                />
+                <text
+                  x={selectedDistrict.labelX}
+                  y={selectedDistrict.labelY + SELECTED_LIFT_Y + 3}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="16"
+                  fontWeight="700"
+                  letterSpacing="0.25"
+                  fill="#FAF6ED"
+                  stroke="#6C371E"
+                  strokeWidth="3.4"
+                  paintOrder="stroke"
+                >
+                  {shortName(selectedDistrict.name)}
+                </text>
+              </g>
+
+              {/* Mobile large selected label */}
+              <g className="md:hidden">
+                <text
+                  x={selectedDistrict.labelX}
+                  y={selectedDistrict.labelY + SELECTED_LIFT_Y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="28"
+                  fontWeight="700"
+                  fill="#F7F5EF"
+                  stroke="#6C371E"
+                  strokeWidth="4.5"
+                  paintOrder="stroke"
+                >
+                  {shortName(selectedDistrict.name)}
+                </text>
+              </g>
+            </motion.g>
+
+            {/* Keyboard Focus Ring */}
+            {focusedDistrict ? (
+              <path
+                d={focusedDistrict.path}
+                transform={
+                  focusedDistrict.id === selectedDistrict.id
+                    ? `translate(0, ${SELECTED_LIFT_Y})`
+                    : undefined
+                }
+                fill="none"
+                stroke="#0F2A22"
+                strokeWidth="3.2"
+                strokeLinejoin="round"
+                pointerEvents="none"
+              />
+            ) : null}
+
+            {/* Floating Hover Callout Badge */}
+            {hoveredDistrict && hoveredDistrict.id !== selectedDistrict.id ? (
+              <g className="hidden md:block" style={{ pointerEvents: "none" }}>
+                <rect
+                  x={hoverPillX + 2}
+                  y={hoverPillY + 3}
+                  width={hoverPillWidth}
+                  height="28"
+                  rx="14"
+                  fill="rgba(15, 36, 29, 0.24)"
+                />
+                <rect
+                  x={hoverPillX}
+                  y={hoverPillY}
+                  width={hoverPillWidth}
+                  height="28"
+                  rx="14"
+                  fill="#173D32"
+                  stroke="#F7F5EF"
+                  strokeWidth="1.5"
+                />
+                <text
+                  x={hoverPillX + hoverPillWidth / 2}
+                  y={hoverPillY + 14.5}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="12.5"
+                  fontWeight="600"
+                  fill="#F7F5EF"
+                  letterSpacing="0.2"
+                >
+                  {shortName(hoveredDistrict.name)} · {hoveredDistrict.places.length}{" "}
+                  sites
+                </text>
+              </g>
+            ) : null}
+          </svg>
+        </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-warm bg-background/50 px-4 py-3 text-[11px] text-ink-muted sm:px-6">
+      {/* Bottom Legend + Step Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-warm bg-background/55 px-4 py-3 text-[11px] text-ink-muted sm:px-6">
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
-          {Object.entries(REGION_FILLS).map(([key, config]) => (
+          {Object.entries(REGION_STYLES).map(([key, config]) => (
             <span key={key} className="inline-flex items-center gap-1.5">
               <span
-                className="h-2.5 w-2.5 rounded-xs border border-black/10"
+                className="h-2.5 w-2.5 rounded-xs border border-black/15"
                 style={{ backgroundColor: config.base }}
               />
               <span>{config.label}</span>
