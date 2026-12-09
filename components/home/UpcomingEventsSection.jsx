@@ -6,7 +6,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Badge from "@/components/ui/Badge";
 import EventCard from "@/components/cards/EventCard";
 import { KalingaBorderDivider, KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { EditorialReveal, ImageClipReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { EditorialReveal, ImageClipReveal, ParallaxMedia, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 export default function UpcomingEventsSection() {
   const leadEvent = EVENTS[0];
@@ -33,13 +33,15 @@ export default function UpcomingEventsSection() {
           {/* Spotlight Lead Event */}
           <ImageClipReveal className="rounded-sm lg:col-span-5">
             <article className="group relative flex h-full min-h-[450px] flex-col justify-between overflow-hidden rounded-sm border border-border-warm shadow-md">
-            <Image
-              src={leadEvent.image}
-              alt={leadEvent.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
+            <ParallaxMedia className="absolute inset-0" strength={5}>
+              <Image
+                src={leadEvent.image}
+                alt={leadEvent.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </ParallaxMedia>
             <div className="overlay-editorial-bottom absolute inset-0" />
 
             {/* Top Date Plaque */}

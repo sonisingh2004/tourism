@@ -40,10 +40,10 @@ export default function CuratedExperiencesSection() {
                   key={exp.slug}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`group flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-all cursor-pointer ${
+                  className={`group flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-all duration-300 cursor-pointer ${
                     isSelected
                       ? "border-brand-ochre/65 border-l-4 border-l-brand-ochre bg-white/10 text-background"
-                      : "border-white/10 bg-white/[0.03] text-background/75 hover:border-white/25 hover:bg-white/[0.07] hover:text-background"
+                      : "border-white/10 bg-white/[0.03] text-background/75 hover:translate-x-0.5 hover:border-white/25 hover:bg-white/[0.07] hover:text-background"
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
@@ -85,6 +85,7 @@ export default function CuratedExperiencesSection() {
                 className="flex h-full flex-col overflow-hidden rounded-sm border border-white/15 bg-surface-dark shadow-2xl"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <motion.div className="absolute inset-0" initial={{scale:1.03}} animate={{scale:1}} transition={{duration:1.1, ease:[0.22,1,0.36,1]}}>
                   <Image
                     src={activeExp.heroImage}
                     alt={activeExp.title}
@@ -92,6 +93,7 @@ export default function CuratedExperiencesSection() {
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover"
                   />
+                  </motion.div>
                   <div className="overlay-editorial-bottom absolute inset-0" />
                   <div className="glass-surface-dark absolute bottom-4 left-5 flex items-center gap-2 rounded-sm border border-white/20 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-ochre">
                     <Sparkles className="h-3.5 w-3.5" />

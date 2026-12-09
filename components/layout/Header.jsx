@@ -12,7 +12,7 @@ import {
   Search,
   User,
 } from "lucide-react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { HEADER_NAV, SITE_BRAND } from "@/data/navigation";
 import MegaMenu from "./MegaMenu";
 import MobileDrawer from "./MobileDrawer";
@@ -224,34 +224,40 @@ function HeaderInner({
                   <ChevronDown className="h-3 w-3" />
                 </button>
 
-                {langOpen ? (
-                  <div
-                    role="listbox"
-                    aria-label="Select portal language"
-                    className="absolute right-0 top-full z-50 mt-1 w-36 rounded-sm border border-border-warm bg-background py-1 text-foreground shadow-xl"
-                  >
-                    {SITE_BRAND.languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        type="button"
-                        role="option"
-                        aria-selected={selectedLang === lang.code}
-                        onClick={() => {
-                          onSelectLang(lang.code);
-                          setLangOpen(false);
-                        }}
-                        className={`flex w-full items-center justify-between px-3 py-1.5 text-left text-xs transition-colors hover:bg-surface-warm cursor-pointer ${
-                          selectedLang === lang.code
-                            ? "font-semibold text-brand-primary"
-                            : "text-foreground"
-                        }`}
-                      >
-                        <span>{lang.label}</span>
-                        <span className="text-ink-muted">{lang.native}</span>
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
+                <AnimatePresence>
+                  {langOpen ? (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      role="listbox"
+                      aria-label="Select portal language"
+                      className="absolute right-0 top-full z-50 mt-1 w-36 rounded-sm border border-border-warm bg-background py-1 text-foreground shadow-xl"
+                    >
+                      {SITE_BRAND.languages.map((lang) => (
+                        <button
+                          key={lang.code}
+                          type="button"
+                          role="option"
+                          aria-selected={selectedLang === lang.code}
+                          onClick={() => {
+                            onSelectLang(lang.code);
+                            setLangOpen(false);
+                          }}
+                          className={`flex w-full items-center justify-between px-3 py-1.5 text-left text-xs transition-colors hover:bg-surface-warm cursor-pointer ${
+                            selectedLang === lang.code
+                              ? "font-semibold text-brand-primary"
+                              : "text-foreground"
+                          }`}
+                        >
+                          <span>{lang.label}</span>
+                          <span className="text-ink-muted">{lang.native}</span>
+                        </button>
+                      ))}
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
               </div>
 
               {/* Login Modal Trigger */}
@@ -334,12 +340,14 @@ function HeaderInner({
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
-                    {isCurrentRoute || isOpen ? (
-                      <span
+                    {isOpen || (isCurrentRoute && !activeMegaId) ? (
+                      <motion.span
+                        layoutId="desktop-nav-underline"
                         aria-hidden="true"
                         className={`absolute right-3.5 bottom-0.5 left-3.5 h-[2px] rounded-full ${
                           isOverlay ? "bg-brand-ochre" : "bg-brand-primary"
                         }`}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       />
                     ) : null}
                   </button>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Compass, FileText, MapPin, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import useBodyScrollLock from "@/components/ui/useBodyScrollLock";
 import { DESTINATIONS } from "@/data/destinations";
 import { EXPERIENCES } from "@/data/experiences";
 import { EVENTS } from "@/data/events";
@@ -23,8 +24,11 @@ export default function SearchModal({ isOpen, onClose }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef(null);
 
+  useBodyScrollLock(isOpen);
+
   useEffect(() => {
     if (!isOpen) return;
+    const previouslyFocused = document.activeElement;
     const timer = setTimeout(() => {
       inputRef.current?.focus();
     }, 60);
@@ -35,6 +39,9 @@ export default function SearchModal({ isOpen, onClose }) {
     return () => {
       clearTimeout(timer);
       window.removeEventListener("keydown", handleKeyDown);
+      if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+        previouslyFocused.focus({ preventScroll: true });
+      }
     };
   }, [isOpen, onClose]);
 
@@ -139,7 +146,7 @@ export default function SearchModal({ isOpen, onClose }) {
             className="relative z-10 w-full max-w-2xl overflow-hidden rounded-sm border border-border-warm bg-background shadow-2xl"
           >
             {/* Search Input Header */}
-            <div className="flex items-center gap-3 border-b border-border-warm px-4 py-3.5 sm:px-5">
+            <div className="flex items-center gap-3 border-b border-border-warm px-4 py-3.5 transition-colors focus-within:border-brand-primary sm:px-5">
               <Search className="h-5 w-5 shrink-0 text-brand-primary" />
               <input
                 ref={inputRef}
@@ -207,18 +214,18 @@ export default function SearchModal({ isOpen, onClose }) {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2">
+                <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{duration:0.2}} className="space-y-2">
                   <p className="pb-1 text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
                     {results.length} Matching Result{results.length === 1 ? "" : "s"}
                   </p>
                   {results.map((item, idx) => {
                     const Icon = item.icon;
                     return (
+                      <motion.div key={`${item.href}-${idx}`} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:0.2, delay: Math.min(idx*0.02,0.2)}}>
                       <Link
-                        key={`${item.href}-${idx}`}
                         href={item.href}
                         onClick={onClose}
-                        className="group flex items-center justify-between gap-3 rounded-sm border border-transparent p-3 transition-colors hover:border-border-warm hover:bg-surface-warm"
+                        className="group flex items-center justify-between gap-3 rounded-sm border border-transparent p-3 transition-all duration-200 hover:border-border-warm hover:bg-surface-warm"
                       >
                         <div className="flex items-start gap-3">
                           <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-brand-primary/10 text-brand-primary">
@@ -234,11 +241,12 @@ export default function SearchModal({ isOpen, onClose }) {
                             <p className="text-xs text-ink-muted">{item.subtitle}</p>
                           </div>
                         </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted group-hover:text-brand-primary" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-brand-primary" />
                       </Link>
+                      </motion.div>
                     );
                   })}
-                </div>
+                </motion.div>
               )}
             </div>
           </motion.div>

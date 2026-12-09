@@ -86,7 +86,7 @@ export default function InteractiveMapSection({ embedded = false }) {
             id="district-jump-select"
             value={selectedDistrict.id}
             onChange={(e) => setSelectedId(e.target.value)}
-            className="h-9 w-full rounded-sm border border-border-warm bg-background px-3 text-xs font-semibold text-foreground focus:border-brand-primary focus:outline-none sm:w-auto"
+            className="h-9 w-full rounded-sm border border-border-warm bg-background px-3 text-xs font-semibold text-foreground focus:border-brand-primary sm:w-auto"
           >
             {sortedDistricts.map((dist) => (
               <option key={dist.id} value={dist.id}>
@@ -178,7 +178,7 @@ export default function InteractiveMapSection({ embedded = false }) {
                         setSelectedId(dist.id);
                       }
                     }}
-                    className="cursor-pointer transition-colors duration-200 focus:outline-none"
+                    className="cursor-pointer transition-[fill,fill-opacity,stroke-width] duration-300 ease-out focus:outline-none focus-visible:stroke-brand-secondary-dark focus-visible:stroke-[3px]"
                   />
                 );
               })}
@@ -254,9 +254,9 @@ export default function InteractiveMapSection({ embedded = false }) {
                     {selectedDistrict.places.length} Featured Places
                   </span>
                 </div>
-                <h3 className="mt-2 font-serif text-3xl font-semibold text-background">
+                <motion.h3 initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:0.35, ease:[0.22,1,0.36,1]}} className="mt-2 font-serif text-3xl font-semibold text-background">
                   {selectedDistrict.name} District
-                </h3>
+                </motion.h3>
                 <p className="mt-1 text-xs leading-relaxed text-background/80 sm:text-sm">
                   {selectedDistrict.tagline}
                 </p>

@@ -11,7 +11,7 @@ export default function BlogCard({ post, featured = false }) {
           alt={post.title}
           fill
           sizes="(max-width: 1024px) 100vw, 55vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         />
         <div className="overlay-editorial-bottom absolute inset-0" />
         <div className="relative z-10 space-y-3.5 p-6 text-background sm:p-8">
@@ -62,7 +62,7 @@ export default function BlogCard({ post, featured = false }) {
           alt={post.title}
           fill
           sizes="140px"
-          className="object-cover transition-transform duration-600 group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         />
       </Link>
       <div className="flex flex-1 flex-col justify-between py-0.5">

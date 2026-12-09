@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, Lock, Mail, User, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import useBodyScrollLock from "@/components/ui/useBodyScrollLock";
 import Button from "@/components/ui/Button";
 
 export default function LoginModal({ isOpen, onClose }) {
@@ -13,6 +14,8 @@ export default function LoginModal({ isOpen, onClose }) {
   const [role, setRole] = useState("Traveler");
   const [submittedMessage, setSubmittedMessage] = useState("");
   const [error, setError] = useState("");
+
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;

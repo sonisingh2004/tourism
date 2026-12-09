@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import useBodyScrollLock from "@/components/ui/useBodyScrollLock";
 
 export default function GalleryLightbox({
   items = [],
@@ -13,6 +14,10 @@ export default function GalleryLightbox({
 }) {
   const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < items.length;
   const activeItem = isOpen ? items[activeIndex] : null;
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -21,15 +26,46 @@ export default function GalleryLightbox({
       if (e.key === "ArrowRight") onChangeIndex((activeIndex + 1) % items.length);
       if (e.key === "ArrowLeft")
         onChangeIndex((activeIndex - 1 + items.length) % items.length);
+      if (e.key === "Tab") {
+        const focusable = dialogRef.current?.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable || focusable.length === 0) return;
+        const list = Array.from(focusable).filter(
+          (el) => !el.hasAttribute("disabled")
+        );
+        const first = list[0];
+        const last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, activeIndex, items.length, onClose, onChangeIndex]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement;
+    const timer = setTimeout(() => closeButtonRef.current?.focus(), 30);
+    return () => {
+      clearTimeout(timer);
+      if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+        previouslyFocused.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen]);
+
   return (
     <AnimatePresence>
       {activeItem ? (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
@@ -63,10 +99,11 @@ export default function GalleryLightbox({
                 ) : null}
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close lightbox"
-                className="rounded-sm p-1.5 text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="rounded-sm p-1.5 text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-ochre cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -56,10 +56,10 @@ export default function SocialGallerySection() {
                         ? "(max-width: 640px) 100vw, 50vw"
                         : "(max-width: 640px) 50vw, 25vw"
                     }
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
                   />
-                  <div className="overlay-editorial-bottom absolute inset-0 opacity-75" />
-                  <div className="glass-surface-dark absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-sm border border-white/25 text-background opacity-0 transition-opacity group-hover:opacity-100">
+                  <div className="overlay-editorial-bottom absolute inset-0 opacity-75 transition-opacity duration-500 group-hover:opacity-90" />
+                  <div className="glass-surface-dark absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-sm border border-white/25 text-background opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 scale-95">
                     <Expand className="h-4 w-4" />
                   </div>
                   <div className="glass-surface-dark tilt-depth-layer absolute right-2 bottom-2 left-2 rounded-sm border border-white/15 px-2.5 py-1.5 text-background sm:right-2.5 sm:bottom-2.5 sm:left-2.5 sm:px-3 sm:py-2">

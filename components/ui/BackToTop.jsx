@@ -17,7 +17,8 @@ export default function BackToTop() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
   };
 
   return (
@@ -26,12 +27,14 @@ export default function BackToTop() {
         <motion.button
           type="button"
           onClick={scrollToTop}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 14 }}
-          transition={{ duration: 0.2 }}
+          initial={{ opacity: 0, y: 16, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.96 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Back to top"
-          className="fixed right-5 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-sm border border-brand-gold/40 bg-brand-secondary text-background shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary cursor-pointer"
+          className="fixed right-5 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-sm border border-brand-gold/40 bg-brand-secondary text-background shadow-lg transition-colors duration-300 hover:bg-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary cursor-pointer"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.97 }}
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>

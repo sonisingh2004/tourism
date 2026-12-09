@@ -16,7 +16,7 @@ export default function EventCard({ event, layout = "vertical" }) {
             alt={event.title}
             fill
             sizes="(max-width: 640px) 100vw, 220px"
-            className="object-cover transition-transform duration-600 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
           />
           <div className="overlay-editorial-bottom absolute inset-0 opacity-65 sm:opacity-45" />
           <span className="glass-surface-dark absolute bottom-2.5 left-2.5 rounded-sm border border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-background">
@@ -72,7 +72,7 @@ export default function EventCard({ event, layout = "vertical" }) {
           alt={event.title}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition-transform duration-600 group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         />
         <div className="overlay-editorial-bottom absolute inset-0 opacity-60" />
         <div className="absolute top-3 left-3">

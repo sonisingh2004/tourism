@@ -1,7 +1,28 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Badge from "@/components/ui/Badge";
 import { ParallaxHeroMedia } from "@/components/ui/MotionPrimitives";
+
+const EASE = [0.22, 1, 0.36, 1];
+
+const container = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.085, delayChildren: 0.04 },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.62, ease: EASE },
+  },
+};
 
 export default function PageHero({
   eyebrow,
@@ -12,11 +33,13 @@ export default function PageHero({
   badge,
   children,
 }) {
+  const reduced = useReducedMotion();
+
   return (
     <section className="relative overflow-hidden bg-brand-secondary-dark pt-26 pb-12 text-background sm:pt-30 sm:pb-16 lg:pt-40 lg:pb-22">
       {image ? (
         <>
-          <ParallaxHeroMedia>
+          <ParallaxHeroMedia strength={reduced ? 0 : 9}>
             <Image
               src={image}
               alt={title}
@@ -33,12 +56,19 @@ export default function PageHero({
         <div className="absolute inset-0 bg-gradient-to-br from-brand-secondary-dark via-brand-secondary to-surface-dark" />
       )}
 
-      <div className="container-tourism relative z-10 space-y-5">
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="visible"
+        className="container-tourism relative z-10 space-y-5"
+      >
         {breadcrumbs.length > 0 ? (
-          <Breadcrumbs items={breadcrumbs} theme="dark" />
+          <motion.div variants={item}>
+            <Breadcrumbs items={breadcrumbs} theme="dark" />
+          </motion.div>
         ) : null}
 
-        <div className="max-w-3xl space-y-3.5 pt-1">
+        <motion.div variants={item} className="max-w-3xl space-y-3.5 pt-1">
           <div className="flex flex-wrap items-center gap-3">
             {eyebrow ? (
               <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-ochre">
@@ -58,10 +88,14 @@ export default function PageHero({
               {subtitle}
             </p>
           ) : null}
-        </div>
+        </motion.div>
 
-        {children ? <div className="pt-2">{children}</div> : null}
-      </div>
+        {children ? (
+          <motion.div variants={item} className="pt-2">
+            {children}
+          </motion.div>
+        ) : null}
+      </motion.div>
     </section>
   );
 }

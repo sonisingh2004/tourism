@@ -69,15 +69,19 @@ export default function CategoryDiscoverySection() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial="hidden"
+            animate="visible"
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            variants={{
+              hidden: { opacity: 0, y: 10 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.05 } },
+            }}
             className="grid grid-cols-1 gap-5 md:grid-cols-2"
           >
             {filteredDestinations.map((dest) => (
-              <article
+              <motion.article
                 key={dest.slug}
+                variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}
                 className="card-editorial group flex flex-col overflow-hidden rounded-sm border border-border-warm bg-surface-card sm:flex-row"
               >
                 <Link
@@ -89,7 +93,7 @@ export default function CategoryDiscoverySection() {
                     alt={`${dest.name} in ${dest.district}`}
                     fill
                     sizes="(max-width: 640px) 100vw, 200px"
-                    className="object-cover transition-transform duration-600 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
                   />
                   <div className="overlay-editorial-bottom absolute inset-0 opacity-40" />
                 </Link>
@@ -130,7 +134,7 @@ export default function CategoryDiscoverySection() {
                     </Link>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </motion.div>
         </AnimatePresence>

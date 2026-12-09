@@ -24,13 +24,16 @@ export default function MegaMenu({ activeItem, currentPath = "", onClose }) {
       <div className="container-tourism py-9">
         <div className="grid grid-cols-12 gap-9">
           {/* Navigation Link Columns */}
-          <div
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.045 } } }}
             className={`${
               isFourCol ? "col-span-9 grid-cols-4" : "col-span-8 grid-cols-2"
             } grid gap-8`}
           >
             {activeItem.columns.map((column) => (
-              <div key={column.heading} className="space-y-3.5">
+              <motion.div key={column.heading} variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } } }} className="space-y-3.5">
                 <h3 className="border-b border-border-warm pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-primary">
                   {column.heading}
                 </h3>
@@ -42,7 +45,7 @@ export default function MegaMenu({ activeItem, currentPath = "", onClose }) {
                         <Link
                           href={link.href}
                           onClick={onClose}
-                          className={`group -mx-2.5 block rounded-sm px-2.5 py-1.5 transition-all duration-150 hover:translate-x-0.5 hover:bg-surface-warm ${
+                          className={`group -mx-2.5 block rounded-sm px-2.5 py-1.5 transition-all duration-200 hover:translate-x-0.5 hover:bg-surface-warm ${
                             isCurrent ? "bg-surface-warm" : ""
                           }`}
                         >
@@ -55,7 +58,7 @@ export default function MegaMenu({ activeItem, currentPath = "", onClose }) {
                           >
                             <span>{link.label}</span>
                             <ArrowRight
-                              className={`h-3.5 w-3.5 transition-all ${
+                              className={`h-3.5 w-3.5 transition-all duration-200 ${
                                 isCurrent
                                   ? "translate-x-0 opacity-100 text-brand-primary"
                                   : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
@@ -72,13 +75,13 @@ export default function MegaMenu({ activeItem, currentPath = "", onClose }) {
                     );
                   })}
                 </ul>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
           {/* Editorial Feature Card */}
           {activeItem.featured ? (
-            <div className={isFourCol ? "col-span-3" : "col-span-4"}>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }} className={isFourCol ? "col-span-3" : "col-span-4"}>
               <TiltPhotoFrame maxTilt={3.8} scaleOnHover={1.014}>
                 <div className="group relative overflow-hidden rounded-sm border border-border-warm bg-surface-warm shadow-lg">
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-sand">
@@ -88,7 +91,7 @@ export default function MegaMenu({ activeItem, currentPath = "", onClose }) {
                       alt={activeItem.featured.title}
                       fill
                       sizes="(max-width: 1280px) 300px, 360px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
                     <div className="overlay-editorial-bottom absolute inset-0" />
                     <span className="glass-surface-dark tilt-depth-layer absolute bottom-3 left-3 rounded-sm border border-white/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-ochre">
@@ -108,12 +111,12 @@ export default function MegaMenu({ activeItem, currentPath = "", onClose }) {
                       className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-primary hover:text-brand-primary-dark"
                     >
                       <span>{activeItem.featured.ctaLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </div>
               </TiltPhotoFrame>
-            </div>
+            </motion.div>
           ) : null}
         </div>
       </div>

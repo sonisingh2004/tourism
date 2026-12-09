@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Button from "@/components/ui/Button";
 
 const emptySubscribe = () => () => {};
@@ -42,10 +42,24 @@ const HERO_CHAPTERS = [
   },
 ];
 
+const EASE = [0.22, 1, 0.36, 1];
+
 export default function HeroSlider() {
   const videoRef = useRef(null);
+  const sectionRef = useRef(null);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const reduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const mediaY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0%", reduced ? "0%" : "5%"]
+  );
 
   const isClient = useSyncExternalStore(
     emptySubscribe,
@@ -77,56 +91,73 @@ export default function HeroSlider() {
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Experience Odisha Hero Video Banner"
       className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-surface-dark sm:h-[100dvh] sm:min-h-[640px]"
     >
-      {/* Full-Screen Live-Action Video Background (Native 1:1 Crisp Playback) */}
-      <div className="absolute inset-0">
-        {isClient ? (
-          <video
-            ref={videoRef}
-            src="/videos/odisha-hero.mp4"
-            poster="/images/hero-sun-temple.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <Image
-            src="/images/hero-sun-temple.jpg"
-            alt="Experience Odisha"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        )}
+      {/* Full-Screen Live-Action Video Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div
+          className="absolute inset-x-0"
+          style={{
+            ...(reduced ? {} : { y: mediaY }),
+            top: "-12%",
+            bottom: "-12%",
+          }}
+        >
+          <motion.div
+            className="absolute inset-0"
+            initial={reduced ? false : { scale: 1.03 }}
+            animate={reduced ? undefined : { scale: 1 }}
+            transition={{ duration: 1.8, ease: EASE }}
+          >
+            {isClient ? (
+              <video
+                ref={videoRef}
+                src="/videos/odisha-hero.mp4"
+                poster="/images/hero-sun-temple.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <Image
+                src="/images/hero-sun-temple.jpg"
+                alt="Experience Odisha"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            )}
+          </motion.div>
+        </motion.div>
       </div>
 
-      {/* Minimal Neutral Readability Scrims (Keeps Video Crisp & True-to-Color) */}
+      {/* Readability scrims */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/55 via-black/20 via-45% to-transparent sm:w-4/5"
+        className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/58 via-black/22 via-45% to-transparent sm:w-4/5"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/62 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/35 to-transparent"
       />
 
-      {/* Editorial Typography & Staggered Content */}
+      {/* Editorial content */}
       <div className="container-tourism relative z-10 flex h-full flex-col justify-end pt-24 pb-20 sm:justify-center sm:pt-28 sm:pb-20">
         <div className="max-w-3xl space-y-5 text-background sm:space-y-6">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={reduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, ease: EASE }}
             className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-brand-ochre"
           >
             <span className="h-px w-8 bg-brand-ochre/85" aria-hidden="true" />
@@ -134,32 +165,31 @@ export default function HeroSlider() {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
+            initial={reduced ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, delay: 0.1, ease: EASE }}
             className="font-serif text-[2.85rem] font-semibold leading-[1.02] tracking-tight text-background drop-shadow-sm sm:text-6xl lg:text-[4.75rem]"
           >
             Experience Odisha
           </motion.h1>
 
-          {/* Synchronized Poetic Chapter Subtitle & CTA */}
           <AnimatePresence mode="wait">
             <motion.div
               key={currentChapter.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={reduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              exit={reduced ? { opacity: 1 } : { opacity: 0, y: -10 }}
+              transition={{ duration: 0.5, ease: EASE }}
               className="space-y-6"
             >
               <div className="min-h-[82px] space-y-2 sm:min-h-[90px] sm:space-y-2.5">
                 <p className="font-serif text-2xl font-medium italic tracking-wide text-brand-ochre sm:text-3xl lg:text-[2.1rem]">
                   {currentChapter.line1}{" "}
-                  <span className="not-italic font-semibold text-background">
+                  <span className="font-semibold not-italic text-background">
                     {currentChapter.line2}
                   </span>
                 </p>
-                <p className="max-w-xl text-sm leading-relaxed text-background/85 sm:text-base lg:text-lg">
+                <p className="max-w-xl text-sm leading-relaxed text-background/86 sm:text-base lg:text-lg">
                   {currentChapter.caption}
                 </p>
               </div>
@@ -167,7 +197,7 @@ export default function HeroSlider() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <Button href="/destinations" variant="primary" size="lg">
                   <span>Explore Destinations</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Button>
                 <Button
                   href={currentChapter.ctaHref}
@@ -182,11 +212,10 @@ export default function HeroSlider() {
         </div>
       </div>
 
-      {/* Minimal Bottom Bar: Progress Indicators, Scroll Prompt, Ambient Video Toggle */}
-      <div className="container-tourism pointer-events-none absolute inset-x-0 bottom-7 z-20 flex items-center justify-between gap-4">
-        {/* Animated Progress-Style Chapter Indicators */}
+      {/* Bottom controls */}
+      <div className="container-tourism pointer-events-none absolute inset-x-0 bottom-7 z-20 flex items-end justify-between gap-4">
         <div
-          className="pointer-events-auto flex items-center gap-3"
+          className="pointer-events-auto flex items-end gap-3"
           role="tablist"
           aria-label="Hero chapters"
         >
@@ -203,7 +232,7 @@ export default function HeroSlider() {
                 className="group flex flex-col gap-1.5 text-left cursor-pointer"
               >
                 <span
-                  className={`hidden text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors sm:block ${
+                  className={`hidden text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 sm:block ${
                     active
                       ? "text-brand-ochre"
                       : "text-background/55 group-hover:text-background/85"
@@ -211,19 +240,21 @@ export default function HeroSlider() {
                 >
                   0{idx + 1} · {ch.line1} {ch.line2}
                 </span>
-                <span className="relative block h-[2px] w-11 overflow-hidden rounded-full bg-background/30 sm:w-28">
+                <span className="relative block h-[2px] w-11 overflow-hidden rounded-full bg-background/28 sm:w-28">
                   {active ? (
                     <motion.span
-                      key={`${ch.id}-${isPaused ? "paused" : "running"}`}
+                      key={`${ch.id}-${isPaused ? "paused" : "running"}-${chapterIndex}`}
                       initial={{ scaleX: 0 }}
-                      animate={{ scaleX: isPaused ? 0.45 : 1 }}
+                      animate={{ scaleX: 1 }}
                       transition={{
-                        duration: isPaused ? 0.3 : CHAPTER_DURATION_MS / 1000,
+                        duration: isPaused ? 9999 : CHAPTER_DURATION_MS / 1000,
                         ease: "linear",
                       }}
                       style={{ transformOrigin: "left center" }}
                       className="absolute inset-0 bg-brand-ochre"
                     />
+                  ) : idx < chapterIndex ? (
+                    <span className="absolute inset-0 bg-brand-ochre/45" />
                   ) : null}
                 </span>
               </button>
@@ -231,22 +262,21 @@ export default function HeroSlider() {
           })}
         </div>
 
-        {/* Center / Right Scroll Cue + Video Toggle */}
         <div className="pointer-events-auto flex items-center gap-5">
           <a
             href="#upcoming-events"
             aria-label="Scroll to Upcoming Events"
-            className="hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-background/75 transition-colors hover:text-brand-ochre md:inline-flex"
+            className="group hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-background/75 transition-colors hover:text-brand-ochre md:inline-flex"
           >
             <span>Scroll to Explore</span>
-            <ArrowDown className="h-3.5 w-3.5" />
+            <ArrowDown className="h-3.5 w-3.5 animate-gentle-float" />
           </a>
 
           <button
             type="button"
             onClick={togglePlayPause}
             aria-label={isPaused ? "Play hero video" : "Pause hero video"}
-            className="glass-surface-dark flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-background transition-colors hover:border-brand-ochre hover:text-brand-ochre cursor-pointer"
+            className="glass-surface-dark flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-background transition-all duration-300 hover:border-brand-ochre hover:text-brand-ochre cursor-pointer"
           >
             {isPaused ? (
               <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />

@@ -5,7 +5,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import DestinationCard from "@/components/cards/DestinationCard";
 import BlogCard from "@/components/cards/BlogCard";
-import { EditorialReveal, ImageClipReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { EditorialReveal, ImageClipReveal, ParallaxMedia, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 export default function ExperienceCategoryTemplate({
   eyebrow,
@@ -76,13 +76,15 @@ export default function ExperienceCategoryTemplate({
                       imageRight ? "lg:order-2" : ""
                     }`}
                   >
-                    <Image
-                      src={sec.image}
-                      alt={sec.heading}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                    />
+                    <ParallaxMedia className="absolute inset-0" strength={5}>
+                      <Image
+                        src={sec.image}
+                        alt={sec.heading}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </ParallaxMedia>
                   </ImageClipReveal>
                   <EditorialReveal
                     className={`space-y-4 lg:col-span-6 ${

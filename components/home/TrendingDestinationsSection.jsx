@@ -91,7 +91,7 @@ export default function TrendingDestinationsSection() {
                 type="button"
                 onClick={() => swiperRef.current?.slidePrev()}
                 aria-label="Scroll trending destinations left"
-                className="flex h-10 w-10 items-center justify-center rounded-sm border border-border-warm bg-background text-foreground transition-colors hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-sm border border-border-warm bg-background text-foreground transition-all duration-300 hover:-translate-x-0.5 hover:border-brand-primary hover:text-brand-primary cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -99,7 +99,7 @@ export default function TrendingDestinationsSection() {
                 type="button"
                 onClick={() => swiperRef.current?.slideNext()}
                 aria-label="Scroll trending destinations right"
-                className="flex h-10 w-10 items-center justify-center rounded-sm border border-border-warm bg-background text-foreground transition-colors hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-sm border border-border-warm bg-background text-foreground transition-all duration-300 hover:translate-x-0.5 hover:border-brand-primary hover:text-brand-primary cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -112,6 +112,8 @@ export default function TrendingDestinationsSection() {
             modules={[Navigation]}
             spaceBetween={22}
             slidesPerView={1.15}
+            speed={700}
+            grabCursor
             breakpoints={{
               640: { slidesPerView: 2.1, spaceBetween: 22 },
               1024: { slidesPerView: 3.15, spaceBetween: 26 },
@@ -119,10 +121,13 @@ export default function TrendingDestinationsSection() {
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
             }}
+            
           >
             {trendingDestinations.map((dest, idx) => (
               <SwiperSlide key={dest.slug} className="!h-auto">
-                <EditorialShowcaseCard destination={dest} tall={idx % 2 === 0} />
+                <EditorialReveal delay={idx * 0.04} className="h-full">
+                  <EditorialShowcaseCard destination={dest} tall={idx % 2 === 0} />
+                </EditorialReveal>
               </SwiperSlide>
             ))}
           </Swiper>

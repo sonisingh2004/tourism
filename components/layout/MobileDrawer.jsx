@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import useBodyScrollLock from "@/components/ui/useBodyScrollLock";
 import { HEADER_NAV, SITE_BRAND } from "@/data/navigation";
 
 export default function MobileDrawer({
@@ -24,6 +25,21 @@ export default function MobileDrawer({
   onOpenLogin,
 }) {
   const [expandedId, setExpandedId] = useState("discover");
+  const closeButtonRef = useRef(null);
+
+  useBodyScrollLock(isOpen);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement;
+    const timer = setTimeout(() => closeButtonRef.current?.focus(), 40);
+    return () => {
+      clearTimeout(timer);
+      if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+        previouslyFocused.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen]);
 
   const toggleSection = (id) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -67,24 +83,25 @@ export default function MobileDrawer({
                 </p>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation menu"
-                className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/20 text-background hover:bg-white/10 cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/20 text-background transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-brand-ochre cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Quick Actions */}
-            <div className="grid grid-cols-2 gap-2.5 border-b border-border-warm bg-surface-warm p-4">
+            <motion.div initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:0.28, delay:0.05}} className="grid grid-cols-2 gap-2.5 border-b border-border-warm bg-surface-warm p-4">
               <button
                 type="button"
                 onClick={() => {
                   onClose();
                   onOpenSearch();
                 }}
-                className="flex items-center justify-center gap-2 rounded-sm border border-border-warm bg-background px-3 py-2.5 text-xs font-semibold text-foreground hover:border-brand-primary cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-sm border border-border-warm bg-background px-3 py-2.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-brand-primary hover:text-brand-primary cursor-pointer"
               >
                 <Search className="h-3.5 w-3.5 text-brand-primary" />
                 <span>Search Portal</span>
@@ -95,19 +112,19 @@ export default function MobileDrawer({
                   onClose();
                   onOpenLogin();
                 }}
-                className="flex items-center justify-center gap-2 rounded-sm border border-border-warm bg-background px-3 py-2.5 text-xs font-semibold text-foreground hover:border-brand-primary cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-sm border border-border-warm bg-background px-3 py-2.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-brand-primary hover:text-brand-primary cursor-pointer"
               >
                 <User className="h-3.5 w-3.5 text-brand-secondary" />
                 <span>Visitor Login</span>
               </button>
-            </div>
+            </motion.div>
 
             {/* Nested Accordion Navigation */}
             <div className="flex-1 overflow-y-auto px-5 py-3">
-              {HEADER_NAV.map((item) => {
+              {HEADER_NAV.map((item, idx) => {
                 const isExpanded = expandedId === item.id;
                 return (
-                  <div key={item.id} className="border-b border-border-warm/80 py-1.5">
+                  <motion.div key={item.id} initial={{opacity:0,x:10}} animate={{opacity:1,x:0}} transition={{duration:0.28, delay:0.06 + idx*0.03}} className="border-b border-border-warm/80 py-1.5">
                     <button
                       type="button"
                       onClick={() => toggleSection(item.id)}
@@ -163,7 +180,7 @@ export default function MobileDrawer({
                         </motion.div>
                       ) : null}
                     </AnimatePresence>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

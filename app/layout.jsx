@@ -40,11 +40,19 @@ export default function RootLayout({ children }) {
       className={`${dmSans.variable} ${cormorant.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground selection:bg-brand-secondary selection:text-white">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-sm focus:bg-brand-secondary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-background focus:shadow-lg focus:outline-2 focus:outline-brand-gold"
+        >
+          Skip to main content
+        </a>
         <MotionProvider>
           <Suspense fallback={<div className="h-18 bg-brand-secondary-dark" />}>
             <Header />
           </Suspense>
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <Footer />
           <BackToTop />
         </MotionProvider>

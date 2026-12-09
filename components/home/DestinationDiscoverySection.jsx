@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DISCOVERY_FEATURED_BLOCKS } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
 import TiltPhotoFrame from "@/components/ui/TiltPhotoFrame";
-import { EditorialReveal, ImageClipReveal } from "@/components/ui/MotionPrimitives";
+import { EditorialReveal, ImageClipReveal, ParallaxMedia } from "@/components/ui/MotionPrimitives";
 
 export default function DestinationDiscoverySection() {
   const [primaryBlock, secondBlock, thirdBlock, fourthBlock] =
@@ -35,13 +35,15 @@ export default function DestinationDiscoverySection() {
                 href={primaryBlock.href}
                 className="group relative flex h-full min-h-[380px] flex-col justify-end overflow-hidden rounded-sm lg:min-h-[540px]"
               >
-                <Image
-                  src={primaryBlock.image}
-                  alt={primaryBlock.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                <ParallaxMedia className="absolute inset-0" strength={6}>
+                  <Image
+                    src={primaryBlock.image}
+                    alt={primaryBlock.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </ParallaxMedia>
                 <div className="overlay-editorial-bottom absolute inset-0" />
                 <div className="glass-surface-dark tilt-depth-layer relative z-10 m-4 space-y-2 rounded-sm border border-white/18 p-5 text-background sm:m-5 sm:p-6">
                   <div className="flex items-center justify-between">
@@ -75,13 +77,15 @@ export default function DestinationDiscoverySection() {
                   href={secondBlock.href}
                   className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-sm"
                 >
-                  <Image
-                    src={secondBlock.image}
-                    alt={secondBlock.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  <ParallaxMedia className="absolute inset-0" strength={5}>
+                    <Image
+                      src={secondBlock.image}
+                      alt={secondBlock.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </ParallaxMedia>
                   <div className="overlay-editorial-bottom absolute inset-0" />
                   <div className="glass-surface-dark tilt-depth-layer relative z-10 m-4 flex items-end justify-between gap-4 rounded-sm border border-white/18 p-5 text-background">
                     <div className="max-w-lg space-y-1.5">

@@ -36,12 +36,12 @@ export default function RegionalExplorerSection() {
                 key={region.slug}
                 type="button"
                 onClick={() => setSelectedSlug(region.slug)}
-                className={`rounded-sm border p-3.5 text-left transition-all cursor-pointer sm:p-4 ${
+                className={`rounded-sm border p-3.5 text-left transition-all duration-300 cursor-pointer sm:p-4 ${
                   idx === 4 ? "col-span-2 sm:col-span-1" : ""
                 } ${
                   active
                     ? "border-brand-secondary bg-brand-secondary text-background shadow-sm"
-                    : "border-border-warm bg-background text-foreground hover:border-brand-primary"
+                    : "border-border-warm bg-background text-foreground hover:-translate-y-0.5 hover:border-brand-primary/60 hover:shadow-sm"
                 }`}
               >
                 <span
@@ -76,7 +76,8 @@ export default function RegionalExplorerSection() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 overflow-hidden rounded-sm border border-border-warm bg-surface-card shadow-sm lg:grid-cols-12"
           >
-            <div className="relative min-h-[290px] lg:col-span-5 lg:min-h-[400px]">
+            <div className="relative min-h-[290px] overflow-hidden lg:col-span-5 lg:min-h-[400px]">
+              <motion.div className="absolute inset-0" initial={{ scale: 1.02 }} animate={{ scale: 1 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>
               <Image
                 src={activeRegion.image}
                 alt={activeRegion.name}
@@ -84,6 +85,7 @@ export default function RegionalExplorerSection() {
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
               />
+              </motion.div>
               <div className="overlay-editorial-bottom absolute inset-0" />
               <div className="glass-surface-dark absolute bottom-4 left-5 rounded-sm border border-white/20 px-3 py-1.5 text-background">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium">
