@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Button from "@/components/ui/Button";
 
-const emptySubscribe = () => () => {};
 const CHAPTER_DURATION_MS = 5200;
 
 const HERO_CHAPTERS = [
@@ -61,11 +59,13 @@ export default function HeroSlider() {
     ["0%", reduced ? "0%" : "5%"]
   );
 
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
+  const attachVideoRef = useCallback((node) => {
+    videoRef.current = node;
+    if (!node) return;
+    if (node.readyState >= 2) {
+      node.style.opacity = "1";
+    }
+  }, []);
 
   useEffect(() => {
     if (isPaused) return undefined;
@@ -96,44 +96,31 @@ export default function HeroSlider() {
       className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-surface-dark sm:h-[100dvh] sm:min-h-[640px]"
     >
       {/* Full-Screen Live-Action Video Background */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden bg-surface-dark">
         <motion.div
           className="absolute inset-x-0"
           style={{
             ...(reduced ? {} : { y: mediaY }),
-            top: "-12%",
-            bottom: "-12%",
+            top: "-10%",
+            bottom: "-10%",
           }}
         >
-          <motion.div
-            className="absolute inset-0"
-            initial={reduced ? false : { scale: 1.03 }}
-            animate={reduced ? undefined : { scale: 1 }}
-            transition={{ duration: 1.8, ease: EASE }}
-          >
-            {isClient ? (
-              <video
-                ref={videoRef}
-                src="/videos/odisha-hero.mp4"
-                poster="/images/hero-sun-temple.jpg"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <Image
-                src="/images/hero-sun-temple.jpg"
-                alt="Experience Odisha"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover"
-              />
-            )}
-          </motion.div>
+          <video
+            ref={attachVideoRef}
+            src="/videos/odisha-hero.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onLoadedData={(event) => {
+              event.currentTarget.style.opacity = "1";
+            }}
+            onCanPlay={(event) => {
+              event.currentTarget.style.opacity = "1";
+            }}
+            className="h-full w-full object-cover opacity-0 transition-opacity duration-700 ease-out"
+          />
         </motion.div>
       </div>
 
