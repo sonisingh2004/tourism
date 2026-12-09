@@ -52,7 +52,7 @@ export function KalingaBorderDivider({ className = "" }) {
           stroke="currentColor"
           strokeWidth="1.3"
         />
-        <polygon points="60,4 64,8 60,12 56,8" fill="#c98a2c" />
+        <polygon points="60,4 64,8 60,12 56,8" fill="#C2955B" />
       </svg>
       <span className="h-px flex-1 bg-gradient-to-l from-transparent via-brand-gold/40 to-brand-gold/60" />
     </div>

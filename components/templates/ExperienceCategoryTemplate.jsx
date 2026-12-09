@@ -5,6 +5,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import DestinationCard from "@/components/cards/DestinationCard";
 import BlogCard from "@/components/cards/BlogCard";
+import { EditorialReveal, ImageClipReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 export default function ExperienceCategoryTemplate({
   eyebrow,
@@ -34,43 +35,44 @@ export default function ExperienceCategoryTemplate({
       {/* Introductory Text & Optional Highlights Strip */}
       <section className="border-b border-border-warm bg-surface-warm py-12 sm:py-16">
         <div className="container-tourism space-y-8">
-          <p className="max-w-4xl font-serif text-xl leading-relaxed text-foreground sm:text-2xl">
-            {introText}
-          </p>
+          <EditorialReveal>
+            <p className="max-w-4xl font-serif text-2xl font-medium leading-relaxed text-foreground sm:text-[1.75rem]">
+              {introText}
+            </p>
+          </EditorialReveal>
 
           {featuredHighlights.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {featuredHighlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-sm border border-border-warm bg-white p-4"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-primary">
-                    {item.label}
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-foreground">
-                    {item.value}
-                  </p>
-                </div>
+                <StaggerItem key={item.label}>
+                  <div className="h-full rounded-sm border border-border-warm bg-surface-card p-5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-primary">
+                      {item.label}
+                    </p>
+                    <p className="mt-1.5 text-sm font-semibold text-foreground">
+                      {item.value}
+                    </p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           ) : null}
         </div>
       </section>
 
       {/* Alternating Image / Text Editorial Sections */}
       {editorialSections.length > 0 ? (
-        <section className="section-padding bg-white">
+        <section className="section-padding bg-background">
           <div className="container-tourism space-y-16">
             {editorialSections.map((sec, idx) => {
               const imageRight = idx % 2 === 1;
               return (
                 <div
                   key={sec.heading}
-                  className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
+                  className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
                 >
-                  <div
-                    className={`relative aspect-[16/11] overflow-hidden rounded-sm border border-border-warm lg:col-span-6 ${
+                  <ImageClipReveal
+                    className={`relative aspect-[16/11] rounded-sm border border-border-warm shadow-sm lg:col-span-6 ${
                       imageRight ? "lg:order-2" : ""
                     }`}
                   >
@@ -81,22 +83,22 @@ export default function ExperienceCategoryTemplate({
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
                     />
-                  </div>
-                  <div
+                  </ImageClipReveal>
+                  <EditorialReveal
                     className={`space-y-4 lg:col-span-6 ${
                       imageRight ? "lg:order-1" : ""
                     }`}
                   >
-                    <span className="font-mono text-xs font-bold text-brand-primary">
+                    <span className="font-mono text-xs font-semibold text-brand-primary">
                       0{idx + 1}
                     </span>
-                    <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+                    <h2 className="font-serif text-3xl font-semibold text-foreground sm:text-4xl">
                       {sec.heading}
                     </h2>
                     <p className="text-base leading-relaxed text-ink-muted">
                       {sec.body}
                     </p>
-                  </div>
+                  </EditorialReveal>
                 </div>
               );
             })}
@@ -106,68 +108,75 @@ export default function ExperienceCategoryTemplate({
 
       {/* Category-Based Destination Cards */}
       {destinations.length > 0 ? (
-        <section className="section-padding border-t border-border-warm bg-surface-sand/55">
-          <div className="container-tourism space-y-8">
-            <SectionHeading
-              eyebrow="Where to Experience"
-              title={destinationSectionTitle}
-              actionLabel="All Destinations"
-              actionHref="/destinations"
-            />
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="section-padding border-t border-border-warm bg-surface-warm">
+          <div className="container-tourism space-y-9">
+            <EditorialReveal>
+              <SectionHeading
+                eyebrow="Where to Experience"
+                title={destinationSectionTitle}
+                actionLabel="All Destinations"
+                actionHref="/destinations"
+              />
+            </EditorialReveal>
+            <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {destinations.map((dest) => (
-                <DestinationCard key={dest.slug} destination={dest} />
+                <StaggerItem key={dest.slug}>
+                  <DestinationCard destination={dest} />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
       ) : null}
 
       {/* Featured Experiences */}
       {relatedExperiences.length > 0 ? (
-        <section className="section-padding border-t border-border-warm bg-white">
-          <div className="container-tourism space-y-8">
-            <SectionHeading
-              eyebrow="Pair With"
-              title="Curated Experiences"
-              actionLabel="All Experiences"
-              actionHref="/experiences"
-            />
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="section-padding border-t border-border-warm bg-background">
+          <div className="container-tourism space-y-9">
+            <EditorialReveal>
+              <SectionHeading
+                eyebrow="Pair With"
+                title="Curated Experiences"
+                actionLabel="All Experiences"
+                actionHref="/experiences"
+              />
+            </EditorialReveal>
+            <StaggerGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {relatedExperiences.map((exp) => (
-                <Link
-                  key={exp.slug}
-                  href={`/experiences/${exp.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-sm border border-border-warm bg-surface-warm transition-shadow hover:shadow-md"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
-                    <Image
-                      src={exp.heroImage}
-                      alt={exp.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-primary">
-                        {exp.eyebrow}
-                      </p>
-                      <h3 className="mt-1 font-serif text-xl font-bold text-foreground group-hover:text-brand-primary">
-                        {exp.title}
-                      </h3>
-                      <p className="mt-1.5 line-clamp-2 text-sm text-ink-muted">
-                        {exp.tagline}
-                      </p>
+                <StaggerItem key={exp.slug}>
+                  <Link
+                    href={`/experiences/${exp.slug}`}
+                    className="card-editorial group flex h-full flex-col overflow-hidden rounded-sm border border-border-warm bg-surface-card"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <Image
+                        src={exp.heroImage}
+                        alt={exp.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-600 group-hover:scale-105"
+                      />
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-secondary">
-                      Discover More <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </Link>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-primary">
+                          {exp.eyebrow}
+                        </p>
+                        <h3 className="mt-1 font-serif text-xl font-semibold text-foreground group-hover:text-brand-primary">
+                          {exp.title}
+                        </h3>
+                        <p className="mt-1.5 line-clamp-2 text-sm text-ink-muted">
+                          {exp.tagline}
+                        </p>
+                      </div>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
+                        Discover More <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </Link>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
       ) : null}
@@ -175,13 +184,15 @@ export default function ExperienceCategoryTemplate({
       {/* Related Stories & Articles */}
       {relatedBlogs.length > 0 ? (
         <section className="section-padding border-t border-border-warm bg-surface-warm">
-          <div className="container-tourism space-y-8">
-            <SectionHeading
-              eyebrow="Further Reading"
-              title="Related Stories & Field Notes"
-              actionLabel="All Articles"
-              actionHref="/blogs"
-            />
+          <div className="container-tourism space-y-9">
+            <EditorialReveal>
+              <SectionHeading
+                eyebrow="Further Reading"
+                title="Related Stories &amp; Field Notes"
+                actionLabel="All Articles"
+                actionHref="/blogs"
+              />
+            </EditorialReveal>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {relatedBlogs.map((post) => (
                 <BlogCard key={post.slug} post={post} />

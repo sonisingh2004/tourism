@@ -42,7 +42,7 @@ export default function AccommodationDirectoryClient({
   return (
     <div className="space-y-8">
       {/* Filter Controls */}
-      <div className="rounded-sm border border-border-warm bg-surface-warm p-5 space-y-4">
+      <div className="space-y-4 rounded-sm border border-border-warm bg-surface-warm p-5">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
           <div className="md:col-span-6">
             <label htmlFor="stay-search" className="sr-only">
@@ -56,7 +56,7 @@ export default function AccommodationDirectoryClient({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by property name, beach, reserve, or city..."
-                className="h-11 w-full rounded-sm border border-border-warm bg-white pr-4 pl-10 text-sm text-foreground placeholder:text-ink-muted focus:border-brand-primary focus:outline-none"
+                className="h-11 w-full rounded-sm border border-border-warm bg-background pr-4 pl-10 text-sm text-foreground placeholder:text-ink-muted focus:border-brand-primary focus:outline-none"
               />
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function AccommodationDirectoryClient({
               id="stay-region"
               value={selectedRegion}
               onChange={(e) => setSelectedRegion(e.target.value)}
-              className="h-11 w-full rounded-sm border border-border-warm bg-white px-3.5 text-sm font-medium text-foreground focus:border-brand-primary focus:outline-none"
+              className="h-11 w-full rounded-sm border border-border-warm bg-background px-3.5 text-sm font-medium text-foreground focus:border-brand-primary focus:outline-none"
             >
               <option value="all">All Regions</option>
               {REGIONS.map((reg) => (
@@ -84,7 +84,7 @@ export default function AccommodationDirectoryClient({
             <button
               type="button"
               onClick={resetFilters}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-sm border border-border-warm bg-white px-3 text-xs font-bold uppercase tracking-wider text-foreground hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-sm border border-border-warm bg-background px-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground hover:border-brand-primary hover:text-brand-primary cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -101,10 +101,10 @@ export default function AccommodationDirectoryClient({
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`shrink-0 rounded-sm px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`shrink-0 rounded-sm px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                     active
                       ? "bg-brand-primary text-white"
-                      : "border border-border-warm bg-white text-foreground hover:border-brand-primary"
+                      : "border border-border-warm bg-background text-foreground hover:border-brand-primary"
                   }`}
                 >
                   {cat.label}
@@ -116,7 +116,7 @@ export default function AccommodationDirectoryClient({
       </div>
 
       {/* Results Count */}
-      <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
         Showing {filtered.length} Approved Propert{filtered.length === 1 ? "y" : "ies"}
       </p>
 
@@ -135,7 +135,7 @@ export default function AccommodationDirectoryClient({
           {filtered.map((stay) => (
             <article
               key={stay.id}
-              className="flex h-full flex-col overflow-hidden rounded-sm border border-border-warm bg-white transition-shadow duration-300 hover:shadow-lg"
+              className="card-editorial group flex h-full flex-col overflow-hidden rounded-sm border border-border-warm bg-surface-card"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
@@ -143,12 +143,13 @@ export default function AccommodationDirectoryClient({
                   alt={stay.name}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-600 group-hover:scale-105"
                 />
+                <div className="overlay-editorial-bottom absolute inset-0 opacity-50" />
                 <div className="absolute top-3 left-3">
                   <Badge variant="light">{stay.categoryLabel}</Badge>
                 </div>
-                <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-sm bg-black/65 px-2 py-1 text-xs font-bold text-white backdrop-blur-xs">
+                <div className="glass-surface-dark absolute top-3 right-3 inline-flex items-center gap-1 rounded-sm border border-white/20 px-2 py-1 text-xs font-semibold text-background">
                   <Star className="h-3.5 w-3.5 fill-brand-ochre text-brand-ochre" />
                   <span>{stay.rating}</span>
                 </div>
@@ -156,7 +157,7 @@ export default function AccommodationDirectoryClient({
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div className="space-y-2.5">
-                  <h2 className="font-serif text-xl font-bold leading-snug text-foreground">
+                  <h2 className="font-serif text-[1.45rem] font-semibold leading-snug text-foreground">
                     {stay.name}
                   </h2>
                   <p className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-secondary">
@@ -181,10 +182,10 @@ export default function AccommodationDirectoryClient({
 
                 <div className="mt-5 flex items-center justify-between gap-3 border-t border-border-warm pt-4">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
                       Indicative Tariff
                     </p>
-                    <p className="text-sm font-bold text-foreground">
+                    <p className="text-sm font-semibold text-foreground">
                       {stay.priceRange}
                     </p>
                   </div>

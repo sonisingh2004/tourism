@@ -7,15 +7,15 @@ export default function Breadcrumbs({ items = [], theme = "dark" }) {
   return (
     <nav aria-label="Breadcrumb" className="w-full">
       <ol
-        className={`flex flex-wrap items-center gap-1.5 text-xs font-medium sm:text-sm ${
-          isLightText ? "text-white/80" : "text-ink-muted"
+        className={`flex flex-wrap items-center gap-1.5 text-xs font-medium tracking-wide ${
+          isLightText ? "text-background/75" : "text-ink-muted"
         }`}
       >
         <li className="inline-flex items-center">
           <Link
             href="/"
-            className={`inline-flex items-center gap-1 transition-colors ${
-              isLightText ? "hover:text-white" : "hover:text-brand-primary"
+            className={`inline-flex items-center gap-1.5 transition-colors ${
+              isLightText ? "hover:text-brand-ochre" : "hover:text-brand-primary"
             }`}
           >
             <Home className="h-3.5 w-3.5" aria-hidden="true" />
@@ -29,7 +29,7 @@ export default function Breadcrumbs({ items = [], theme = "dark" }) {
             <li key={`${item.label}-${idx}`} className="inline-flex items-center gap-1.5">
               <ChevronRight
                 className={`h-3.5 w-3.5 ${
-                  isLightText ? "text-white/45" : "text-ink-muted/55"
+                  isLightText ? "text-background/40" : "text-ink-subtle"
                 }`}
                 aria-hidden="true"
               />
@@ -37,7 +37,7 @@ export default function Breadcrumbs({ items = [], theme = "dark" }) {
                 <span
                   aria-current={isLast ? "page" : undefined}
                   className={
-                    isLightText ? "font-semibold text-white" : "font-semibold text-foreground"
+                    isLightText ? "font-semibold text-background" : "font-semibold text-foreground"
                   }
                 >
                   {item.label}
@@ -46,7 +46,7 @@ export default function Breadcrumbs({ items = [], theme = "dark" }) {
                 <Link
                   href={item.href}
                   className={`transition-colors ${
-                    isLightText ? "hover:text-white" : "hover:text-brand-primary"
+                    isLightText ? "hover:text-brand-ochre" : "hover:text-brand-primary"
                   }`}
                 >
                   {item.label}

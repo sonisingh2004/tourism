@@ -1,6 +1,7 @@
 import { BLOGS } from "@/data/blogs";
 import SectionHeading from "@/components/ui/SectionHeading";
 import BlogCard from "@/components/cards/BlogCard";
+import { EditorialReveal, ImageClipReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 export default function StoriesBlogsSection() {
   const leadStory = BLOGS[0];
@@ -8,25 +9,29 @@ export default function StoriesBlogsSection() {
 
   return (
     <section className="section-padding border-t border-border-warm bg-surface-warm">
-      <div className="container-tourism space-y-10">
-        <SectionHeading
-          eyebrow="Travel Journal"
-          title="Stories, Trails & Field Notes"
-          subtitle="In-depth articles covering seasonal glamping, living craft hamlets, culinary trails, and sacred festivals."
-          actionLabel="All Blogs & Stories"
-          actionHref="/blogs"
-        />
+      <div className="container-tourism space-y-11">
+        <EditorialReveal>
+          <SectionHeading
+            eyebrow="Travel Journal"
+            title="Stories, Trails & Field Notes"
+            subtitle="In-depth articles covering seasonal glamping, living craft hamlets, culinary trails, and sacred festivals."
+            actionLabel="All Blogs & Stories"
+            actionHref="/blogs"
+          />
+        </EditorialReveal>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <ImageClipReveal className="rounded-sm lg:col-span-6">
             <BlogCard post={leadStory} featured />
-          </div>
+          </ImageClipReveal>
 
-          <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+          <StaggerGroup className="flex flex-col justify-between gap-4 lg:col-span-6">
             {recentPosts.map((post) => (
-              <BlogCard key={post.slug} post={post} />
+              <StaggerItem key={post.slug}>
+                <BlogCard post={post} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </div>
     </section>

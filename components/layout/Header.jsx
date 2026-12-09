@@ -19,11 +19,48 @@ import MobileDrawer from "./MobileDrawer";
 import SearchModal from "./SearchModal";
 import LoginModal from "./LoginModal";
 
+function getActiveSectionId(pathname) {
+  if (!pathname || pathname === "/") return null;
+  if (pathname.startsWith("/destinations") || pathname.startsWith("/discover")) {
+    return "discover";
+  }
+  if (pathname.startsWith("/experiences")) {
+    return "experience";
+  }
+  if (
+    pathname.startsWith("/regions") ||
+    pathname.startsWith("/tourist-places") ||
+    pathname.startsWith("/travel-guides") ||
+    pathname.startsWith("/accommodation") ||
+    pathname.startsWith("/tourist-services")
+  ) {
+    return "plan";
+  }
+  if (
+    pathname.startsWith("/media") ||
+    pathname.startsWith("/blogs") ||
+    pathname.startsWith("/events")
+  ) {
+    return "media";
+  }
+  if (
+    pathname.startsWith("/about") ||
+    pathname.startsWith("/contact") ||
+    pathname.startsWith("/faqs") ||
+    pathname.startsWith("/site-map") ||
+    pathname.startsWith("/privacy-policy") ||
+    pathname.startsWith("/disclaimer")
+  ) {
+    return "about";
+  }
+  return null;
+}
+
 function BrandCrest({ light = false }) {
   return (
     <svg
       viewBox="0 0 40 40"
-      className="h-9 w-9 shrink-0"
+      className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
       aria-hidden="true"
     >
       <circle
@@ -31,14 +68,14 @@ function BrandCrest({ light = false }) {
         cy="20"
         r="18"
         fill="none"
-        stroke={light ? "#e4a84b" : "#b83b1d"}
-        strokeWidth="2"
+        stroke={light ? "#DFB782" : "#B66F4B"}
+        strokeWidth="1.6"
       />
       <circle
         cx="20"
         cy="20"
-        r="7"
-        fill={light ? "#e4a84b" : "#b83b1d"}
+        r="6.5"
+        fill={light ? "#DFB782" : "#B66F4B"}
       />
       {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
         <line
@@ -47,8 +84,8 @@ function BrandCrest({ light = false }) {
           y1="5"
           x2="20"
           y2="11"
-          stroke={light ? "#ffffff" : "#0f3d5e"}
-          strokeWidth="2"
+          stroke={light ? "#F7F5EF" : "#173D32"}
+          strokeWidth="1.8"
           strokeLinecap="round"
           transform={`rotate(${angle} 20 20)`}
         />
@@ -58,6 +95,7 @@ function BrandCrest({ light = false }) {
 }
 
 function HeaderInner({
+  pathname,
   scrolled,
   isHome,
   selectedLang,
@@ -70,6 +108,7 @@ function HeaderInner({
   const [langOpen, setLangOpen] = useState(false);
   const closeTimerRef = useRef(null);
 
+  const activeSectionId = getActiveSectionId(pathname);
   const activeMegaItem =
     HEADER_NAV.find((item) => item.id === activeMegaId) || null;
 
@@ -92,7 +131,7 @@ function HeaderInner({
     cancelCloseTimer();
     closeTimerRef.current = setTimeout(() => {
       setActiveMegaId(null);
-    }, 140);
+    }, 150);
   };
 
   useEffect(() => {
@@ -118,8 +157,8 @@ function HeaderInner({
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
           isOverlay
-            ? "text-white"
-            : "border-b border-border-warm text-foreground shadow-[0_10px_32px_-12px_rgba(15,61,94,0.14)]"
+            ? "text-background"
+            : "border-b border-border-warm text-foreground shadow-[0_12px_36px_-14px_rgba(23,61,50,0.14)]"
         }`}
         onMouseLeave={handleMouseLeaveNav}
       >
@@ -128,34 +167,36 @@ function HeaderInner({
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 -z-10 transition-all duration-300 ${
             isOverlay
-              ? "border-b border-white/15 bg-black/30 backdrop-blur-md"
+              ? "border-b border-white/15 bg-surface-dark/35 backdrop-blur-md"
               : activeMegaItem
-                ? "bg-white"
-                : "bg-white/92 backdrop-blur-xl"
+                ? "bg-background"
+                : "bg-background/94 backdrop-blur-xl"
           }`}
         />
+
         {/* Top Utility Bar */}
         <div
           className={`hidden border-b transition-all duration-200 lg:block ${
             scrolled
               ? "h-0 overflow-hidden border-transparent opacity-0"
               : isOverlay
-                ? "border-white/12 bg-black/25 text-white/90"
-                : "border-border-warm/80 bg-surface-warm text-ink-muted"
+                ? "border-white/12 bg-black/20 text-background/85"
+                : "border-border-warm/80 bg-surface-warm/90 text-ink-muted"
           }`}
         >
-          <div className="container-tourism flex h-9 items-center justify-between text-xs">
-            <div className="flex items-center gap-5">
-              <span className="font-medium tracking-wide">
-                {SITE_BRAND.department}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-semibold">
-                <Phone className="h-3.5 w-3.5 text-brand-ochre" />
-                <span>Helpline: {SITE_BRAND.helpline}</span>
-              </span>
+          <div className="container-tourism flex h-9 items-center justify-between text-[11px] tracking-wide">
+            <div className="flex items-center gap-6">
+              <span className="font-medium">{SITE_BRAND.department}</span>
+              <a
+                href={`tel:${SITE_BRAND.helpline.replace(/\s+/g, "")}`}
+                className="inline-flex items-center gap-1.5 font-semibold transition-colors hover:text-brand-primary"
+              >
+                <Phone className="h-3 w-3 text-brand-primary" />
+                <span>{SITE_BRAND.helpline}</span>
+              </a>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-5">
               <Link
                 href="/contact"
                 className="transition-colors hover:text-brand-primary"
@@ -187,7 +228,7 @@ function HeaderInner({
                   <div
                     role="listbox"
                     aria-label="Select portal language"
-                    className="absolute right-0 top-full z-50 mt-1 w-36 rounded-sm border border-border-warm bg-white py-1 text-foreground shadow-lg"
+                    className="absolute right-0 top-full z-50 mt-1 w-36 rounded-sm border border-border-warm bg-background py-1 text-foreground shadow-xl"
                   >
                     {SITE_BRAND.languages.map((lang) => (
                       <button
@@ -201,7 +242,7 @@ function HeaderInner({
                         }}
                         className={`flex w-full items-center justify-between px-3 py-1.5 text-left text-xs transition-colors hover:bg-surface-warm cursor-pointer ${
                           selectedLang === lang.code
-                            ? "font-bold text-brand-primary"
+                            ? "font-semibold text-brand-primary"
                             : "text-foreground"
                         }`}
                       >
@@ -227,22 +268,22 @@ function HeaderInner({
         </div>
 
         {/* Main Navigation Bar */}
-        <div className="container-tourism relative flex h-18 items-center justify-between gap-4">
+        <div className="container-tourism relative flex h-18 items-center justify-between gap-2 sm:gap-4">
           <Link
             href="/"
-            className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-brand-primary"
+            className="group flex min-w-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-brand-primary sm:gap-3"
           >
             <BrandCrest light={isOverlay} />
-            <div className="leading-tight">
+            <div className="min-w-0 leading-tight">
               <span
-                className={`block font-serif text-lg font-bold tracking-tight sm:text-xl ${
-                  isOverlay ? "text-white" : "text-brand-secondary"
+                className={`block truncate font-serif text-lg font-semibold tracking-tight sm:text-[1.45rem] ${
+                  isOverlay ? "text-background" : "text-brand-secondary"
                 }`}
               >
                 {SITE_BRAND.name}
               </span>
               <span
-                className={`block text-[10px] font-semibold uppercase tracking-[0.16em] ${
+                className={`block truncate text-[9px] font-semibold uppercase tracking-[0.16em] sm:text-[9.5px] sm:tracking-[0.2em] ${
                   isOverlay ? "text-brand-ochre" : "text-brand-primary"
                 }`}
               >
@@ -254,10 +295,11 @@ function HeaderInner({
           {/* Desktop Navigation Triggers */}
           <nav
             aria-label="Main Navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-2 lg:flex"
           >
             {HEADER_NAV.map((item) => {
-              const isActive = activeMegaId === item.id;
+              const isOpen = activeMegaId === item.id;
+              const isCurrentRoute = activeSectionId === item.id;
               return (
                 <div
                   key={item.id}
@@ -266,28 +308,40 @@ function HeaderInner({
                 >
                   <button
                     type="button"
-                    aria-expanded={isActive}
+                    aria-expanded={isOpen}
                     onClick={() =>
                       setActiveMegaId((prev) =>
                         prev === item.id ? null : item.id
                       )
                     }
-                    className={`inline-flex items-center gap-1 rounded-sm px-3.5 py-2 text-sm font-semibold tracking-wide transition-colors cursor-pointer ${
+                    className={`relative inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 text-[13px] font-medium tracking-[0.03em] transition-colors cursor-pointer ${
                       isOverlay
-                        ? isActive
-                          ? "bg-white/15 text-brand-ochre"
-                          : "text-white hover:bg-white/10"
-                        : isActive
+                        ? isOpen
+                          ? "bg-white/12 text-brand-ochre"
+                          : isCurrentRoute
+                            ? "text-brand-ochre"
+                            : "text-background/95 hover:text-brand-ochre"
+                        : isOpen
                           ? "bg-surface-warm text-brand-primary"
-                          : "text-foreground hover:text-brand-primary"
+                          : isCurrentRoute
+                            ? "text-brand-primary font-semibold"
+                            : "text-foreground hover:text-brand-primary"
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
                       className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                        isActive ? "rotate-180" : ""
+                        isOpen ? "rotate-180" : ""
                       }`}
                     />
+                    {isCurrentRoute || isOpen ? (
+                      <span
+                        aria-hidden="true"
+                        className={`absolute right-3.5 bottom-0.5 left-3.5 h-[2px] rounded-full ${
+                          isOverlay ? "bg-brand-ochre" : "bg-brand-primary"
+                        }`}
+                      />
+                    ) : null}
                   </button>
                 </div>
               );
@@ -295,14 +349,14 @@ function HeaderInner({
           </nav>
 
           {/* Right Utility Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Open search"
               className={`flex h-9 w-9 items-center justify-center rounded-sm border transition-colors cursor-pointer ${
                 isOverlay
-                  ? "border-white/30 text-white hover:bg-white/15"
+                  ? "border-white/30 text-background hover:border-brand-ochre hover:text-brand-ochre"
                   : "border-border-warm text-foreground hover:border-brand-primary hover:text-brand-primary"
               }`}
             >
@@ -313,7 +367,7 @@ function HeaderInner({
               href={SITE_BRAND.bookNowUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-sm bg-brand-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-primary-dark sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-sm bg-brand-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-primary-dark sm:inline-flex"
             >
               <span>{SITE_BRAND.bookNowLabel}</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -325,7 +379,7 @@ function HeaderInner({
               aria-label="Open navigation menu"
               className={`flex h-9 w-9 items-center justify-center rounded-sm border lg:hidden cursor-pointer ${
                 isOverlay
-                  ? "border-white/30 text-white hover:bg-white/15"
+                  ? "border-white/30 text-background hover:border-brand-ochre"
                   : "border-border-warm text-foreground hover:border-brand-primary"
               }`}
             >
@@ -344,6 +398,7 @@ function HeaderInner({
               <MegaMenu
                 key="mega-menu-panel"
                 activeItem={activeMegaItem}
+                currentPath={pathname}
                 onClose={() => setActiveMegaId(null)}
               />
             ) : null}
@@ -353,6 +408,7 @@ function HeaderInner({
 
       <MobileDrawer
         isOpen={mobileOpen}
+        currentPath={pathname}
         onClose={() => setMobileOpen(false)}
         selectedLang={selectedLang}
         onSelectLang={onSelectLang}
@@ -391,6 +447,7 @@ export default function Header() {
   return (
     <HeaderInner
       key={pathname}
+      pathname={pathname}
       scrolled={scrolled}
       isHome={isHome}
       selectedLang={selectedLang}

@@ -25,7 +25,7 @@ export default function NewsletterPage() {
 
       <NewsletterSection />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism space-y-8">
           <div className="space-y-2">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-primary">

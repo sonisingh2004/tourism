@@ -73,14 +73,25 @@ export default function GalleryLightbox({
             </div>
 
             {/* Image Stage */}
-            <div className="relative aspect-[16/10] w-full bg-black">
-              <Image
-                src={activeItem.src}
-                alt={activeItem.title || activeItem.caption || "Gallery image"}
-                fill
-                sizes="(max-width: 1200px) 95vw, 1024px"
-                className="object-contain"
-              />
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${activeItem.src}-${activeIndex}`}
+                  initial={{ opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.01 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src={activeItem.src}
+                    alt={activeItem.title || activeItem.caption || "Gallery image"}
+                    fill
+                    sizes="(max-width: 1200px) 95vw, 1024px"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
 
               {items.length > 1 ? (
                 <>

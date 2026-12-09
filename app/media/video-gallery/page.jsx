@@ -22,7 +22,7 @@ export default function VideoGalleryPage() {
         ]}
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism">
           <VideoGalleryClient videos={VIDEO_GALLERY} />
         </div>

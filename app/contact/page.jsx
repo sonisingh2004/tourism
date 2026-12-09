@@ -25,7 +25,7 @@ export default function ContactPage() {
         ]}
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left Office Details */}
           <div className="space-y-6 lg:col-span-5">
@@ -70,7 +70,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-sm border border-border-warm bg-white p-6 space-y-4">
+            <div className="space-y-4 rounded-sm border border-border-warm bg-surface-card p-6">
               <h3 className="font-serif text-xl font-bold text-foreground">
                 Offices & Direct Channels
               </h3>

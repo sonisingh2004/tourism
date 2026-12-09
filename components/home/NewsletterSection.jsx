@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
+import { EditorialReveal } from "@/components/ui/MotionPrimitives";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -25,35 +26,36 @@ export default function NewsletterSection() {
   return (
     <section
       aria-label="Newsletter Subscription"
-      className="relative overflow-hidden border-t border-white/10 bg-brand-secondary py-14 text-white sm:py-16"
+      className="relative overflow-hidden border-t border-white/10 bg-brand-secondary py-16 text-background sm:py-20"
     >
-      <KonarkWheelWatermark className="absolute -top-20 -right-16 h-72 w-72 text-brand-ochre opacity-[0.09]" />
+      <KonarkWheelWatermark className="absolute -top-20 -right-16 h-72 w-72 text-brand-ochre opacity-[0.08]" />
       <div className="container-tourism relative z-10">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-2.5 lg:col-span-6">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-ochre">
+        <EditorialReveal>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-6">
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-ochre">
               <Mail className="h-4 w-4" />
               <span>Seasonal Dispatch</span>
             </p>
-            <h2 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">
-              Receive Festival Dates, Eco Retreat Alerts & Travel Guides
+            <h2 className="font-serif text-3xl font-semibold leading-tight text-background sm:text-4xl lg:text-[2.6rem]">
+              Receive Festival Dates, Eco Retreat Alerts &amp; Travel Guides
             </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+            <p className="max-w-xl text-sm leading-relaxed text-background/75 sm:text-base">
               Stay updated on upcoming cultural festivals, migratory bird arrivals,
-              and new heritage trails across Odisha.
+              and curated heritage trails across Odisha.
             </p>
           </div>
 
           <div className="lg:col-span-6">
             {subscribedEmail ? (
-              <div className="flex flex-col gap-3 rounded-sm border border-emerald-300/30 bg-white/10 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-sm border border-brand-ochre/35 bg-white/10 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-ochre" />
                   <div className="text-sm">
-                    <p className="font-semibold text-white">
+                    <p className="font-semibold text-background">
                       Subscription preview confirmed for {subscribedEmail}
                     </p>
-                    <p className="text-xs text-white/75">
+                    <p className="text-xs text-background/75">
                       Frontend-only demonstration — no external mailing list request was sent.
                     </p>
                   </div>
@@ -61,7 +63,7 @@ export default function NewsletterSection() {
                 <button
                   type="button"
                   onClick={() => setSubscribedEmail("")}
-                  className="shrink-0 text-xs font-bold uppercase tracking-wider text-brand-ochre hover:text-white cursor-pointer"
+                  className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ochre hover:text-background cursor-pointer"
                 >
                   Change Email
                 </button>
@@ -78,7 +80,7 @@ export default function NewsletterSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="h-12 flex-1 rounded-sm border border-white/25 bg-white px-4 text-sm text-foreground placeholder:text-ink-muted focus:border-brand-ochre focus:outline-none"
+                    className="h-12 flex-1 rounded-sm border border-white/20 bg-background px-4 text-sm text-foreground placeholder:text-ink-muted focus:border-brand-ochre focus:outline-none"
                   />
                   <Button
                     type="submit"
@@ -91,16 +93,17 @@ export default function NewsletterSection() {
                   </Button>
                 </div>
                 {error ? (
-                  <p className="text-xs font-medium text-amber-300">{error}</p>
+                  <p className="text-xs font-medium text-brand-ochre">{error}</p>
                 ) : (
-                  <p className="text-[11px] text-white/60">
+                  <p className="text-[11px] text-background/65">
                     Quarterly curated tourism updates. Zero spam.
                   </p>
                 )}
               </form>
             )}
           </div>
-        </div>
+          </div>
+        </EditorialReveal>
       </div>
     </section>
   );

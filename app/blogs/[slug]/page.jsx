@@ -56,7 +56,7 @@ export default async function BlogDetailPage({ params }) {
         </div>
       </PageHero>
 
-      <article className="section-padding bg-white">
+      <article className="section-padding bg-background">
         <div className="container-tourism max-w-3xl space-y-8">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-border-warm">
             <Image

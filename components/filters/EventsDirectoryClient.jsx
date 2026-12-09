@@ -26,7 +26,7 @@ export default function EventsDirectoryClient({ events = [] }) {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-sm border border-border-warm bg-surface-warm p-5 space-y-4">
+      <div className="space-y-4 rounded-sm border border-border-warm bg-surface-warm p-5">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted" />
@@ -35,7 +35,7 @@ export default function EventsDirectoryClient({ events = [] }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search festivals, months, or venues (e.g., December, Konark, Puri)..."
-              className="h-11 w-full rounded-sm border border-border-warm bg-white pr-4 pl-10 text-sm text-foreground placeholder:text-ink-muted focus:border-brand-primary focus:outline-none"
+              className="h-11 w-full rounded-sm border border-border-warm bg-background pr-4 pl-10 text-sm text-foreground placeholder:text-ink-muted focus:border-brand-primary focus:outline-none"
             />
           </div>
           <button
@@ -44,7 +44,7 @@ export default function EventsDirectoryClient({ events = [] }) {
               setSearch("");
               setSelectedCategory("all");
             }}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-border-warm bg-white px-4 text-xs font-bold uppercase tracking-wider text-foreground hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-border-warm bg-background px-4 text-xs font-semibold uppercase tracking-[0.12em] text-foreground hover:border-brand-primary hover:text-brand-primary cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset</span>
@@ -59,10 +59,10 @@ export default function EventsDirectoryClient({ events = [] }) {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`shrink-0 rounded-sm px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-sm px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                   active
                     ? "bg-brand-primary text-white"
-                    : "border border-border-warm bg-white text-foreground hover:border-brand-primary"
+                    : "border border-border-warm bg-background text-foreground hover:border-brand-primary"
                 }`}
               >
                 {cat.label}
@@ -72,8 +72,8 @@ export default function EventsDirectoryClient({ events = [] }) {
         </div>
       </div>
 
-      <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-        {filtered.length} Festival{filtered.length === 1 ? "" : "s"} & Cultural Event
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+        {filtered.length} Festival{filtered.length === 1 ? "" : "s"} &amp; Cultural Event
         {filtered.length === 1 ? "" : "s"}
       </p>
 

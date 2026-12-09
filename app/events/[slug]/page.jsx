@@ -53,7 +53,7 @@ export default async function EventDetailPage({ params }) {
         </div>
       </PageHero>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Main Details */}
           <div className="space-y-8 lg:col-span-8">
@@ -88,7 +88,7 @@ export default async function EventDetailPage({ params }) {
                 <h2 className="font-serif text-2xl font-bold text-foreground">
                   Typical Daily Schedule
                 </h2>
-                <div className="divide-y divide-border-warm rounded-sm border border-border-warm bg-white">
+                <div className="divide-y divide-border-warm rounded-sm border border-border-warm bg-surface-card">
                   {event.schedule.map((slot) => (
                     <div
                       key={`${slot.time}-${slot.activity}`}

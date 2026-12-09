@@ -75,7 +75,7 @@ export default async function RegionPage({ params }) {
               {region.districts.map((dist) => (
                 <span
                   key={dist}
-                  className="rounded-sm border border-border-warm bg-white px-2.5 py-1 text-xs font-semibold text-foreground"
+                  className="rounded-sm border border-border-warm bg-background px-2.5 py-1 text-xs font-semibold text-foreground"
                 >
                   {dist}
                 </span>
@@ -83,7 +83,7 @@ export default async function RegionPage({ params }) {
             </div>
           </div>
 
-          <div className="rounded-sm border border-border-warm bg-white p-6 lg:col-span-5">
+          <div className="rounded-sm border border-border-warm border-t-4 border-t-brand-secondary bg-surface-card p-6 lg:col-span-5">
             <div className="mb-3 flex items-center justify-between border-b border-border-warm pb-2.5">
               <h2 className="font-serif text-lg font-bold text-foreground">
                 Regional Highlights
@@ -109,7 +109,7 @@ export default async function RegionPage({ params }) {
       </section>
 
       {/* Filtered Destinations in Region */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism space-y-8">
           <SectionHeading
             eyebrow="Explore Places"

@@ -67,17 +67,17 @@ export default function LoginModal({ isOpen, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+            className="fixed inset-0 bg-surface-dark/70 backdrop-blur-xs"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-md overflow-hidden rounded-sm border border-border-warm bg-white shadow-2xl"
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-md overflow-hidden rounded-sm border border-border-warm bg-background shadow-2xl"
           >
-            <div className="flex items-start justify-between bg-brand-secondary px-6 py-5 text-white">
+            <div className="flex items-start justify-between bg-brand-secondary px-6 py-5 text-background">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-ochre">
                   Visitor & Partner Portal
@@ -103,7 +103,7 @@ export default function LoginModal({ isOpen, onClose }) {
                 onClick={() => resetForm("signin")}
                 className={`py-3 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   mode === "signin"
-                    ? "border-b-2 border-brand-primary bg-white text-brand-primary"
+                    ? "border-b-2 border-brand-primary bg-background text-brand-primary"
                     : "text-ink-muted hover:text-foreground"
                 }`}
               >

@@ -22,7 +22,7 @@ export default function PhotoGalleryPage() {
         ]}
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism">
           <PhotoGalleryClient photos={PHOTO_GALLERY} />
         </div>

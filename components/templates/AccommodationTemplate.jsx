@@ -29,10 +29,10 @@ export default function AccommodationTemplate({
               <Link
                 key={cat.id}
                 href={href}
-                className={`rounded-sm px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
+                className={`rounded-sm px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                   isActive
                     ? "bg-brand-primary text-white"
-                    : "border border-white/25 bg-black/35 text-white/90 hover:border-brand-ochre hover:text-brand-ochre"
+                    : "border border-white/25 bg-surface-dark/55 text-background/90 backdrop-blur-xs hover:border-brand-ochre hover:text-brand-ochre"
                 }`}
               >
                 {cat.label}
@@ -42,7 +42,7 @@ export default function AccommodationTemplate({
         </div>
       </PageHero>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism">
           <AccommodationDirectoryClient
             accommodations={accommodations}

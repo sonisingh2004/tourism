@@ -7,10 +7,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import Button from "@/components/ui/Button";
 
 const emptySubscribe = () => () => {};
+const CHAPTER_DURATION_MS = 5200;
 
 const HERO_CHAPTERS = [
   {
     id: "history",
+    eyebrow: "Sacred Kalinga Heritage",
     line1: "Walk",
     line2: "Into History",
     caption:
@@ -20,6 +22,7 @@ const HERO_CHAPTERS = [
   },
   {
     id: "nature",
+    eyebrow: "Untamed Biospheres & Lagoons",
     line1: "Breathe",
     line2: "In Nature",
     caption:
@@ -29,6 +32,7 @@ const HERO_CHAPTERS = [
   },
   {
     id: "soul",
+    eyebrow: "Living Crafts & Coastlines",
     line1: "Feel",
     line2: "The Soul",
     caption:
@@ -50,11 +54,12 @@ export default function HeroSlider() {
   );
 
   useEffect(() => {
+    if (isPaused) return undefined;
     const timer = setInterval(() => {
       setChapterIndex((prev) => (prev + 1) % HERO_CHAPTERS.length);
-    }, 4500);
+    }, CHAPTER_DURATION_MS);
     return () => clearInterval(timer);
-  }, []);
+  }, [isPaused, chapterIndex]);
 
   const currentChapter = HERO_CHAPTERS[chapterIndex] || HERO_CHAPTERS[0];
 
@@ -73,122 +78,183 @@ export default function HeroSlider() {
   return (
     <section
       aria-label="Experience Odisha Hero Video Banner"
-      className="relative h-[92vh] min-h-[620px] max-h-[940px] w-full overflow-hidden bg-surface-dark"
+      className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-surface-dark sm:h-[100dvh] sm:min-h-[640px]"
     >
-      {/* Full-Screen Live-Action Video Background */}
-      {isClient ? (
-        <video
-          ref={videoRef}
-          src="/videos/odisha-hero.mp4"
-          poster="/images/hero-sun-temple.jpg"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      ) : (
-        <Image
-          src="/images/hero-sun-temple.jpg"
-          alt="Experience Odisha"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      )}
+      {/* Full-Screen Live-Action Video Background (Native 1:1 Crisp Playback) */}
+      <div className="absolute inset-0">
+        {isClient ? (
+          <video
+            ref={videoRef}
+            src="/videos/odisha-hero.mp4"
+            poster="/images/hero-sun-temple.jpg"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <Image
+            src="/images/hero-sun-temple.jpg"
+            alt="Experience Odisha"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        )}
+      </div>
 
-      {/* Subtle Editorial Scrims */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/35" />
+      {/* Minimal Neutral Readability Scrims (Keeps Video Crisp & True-to-Color) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/55 via-black/20 via-45% to-transparent sm:w-4/5"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/55 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent"
+      />
 
-      {/* Clean Hero Editorial Content */}
-      <div className="container-tourism relative z-10 flex h-full flex-col justify-end pt-28 pb-20 sm:justify-center sm:pb-16">
-        <div className="max-w-2xl space-y-5 text-white">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-ochre">
-            India&apos;s Best Kept Secret
-          </p>
+      {/* Editorial Typography & Staggered Content */}
+      <div className="container-tourism relative z-10 flex h-full flex-col justify-end pt-24 pb-20 sm:justify-center sm:pt-28 sm:pb-20">
+        <div className="max-w-3xl space-y-5 text-background sm:space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-brand-ochre"
+          >
+            <span className="h-px w-8 bg-brand-ochre/85" aria-hidden="true" />
+            <span>India&apos;s Best Kept Secret</span>
+          </motion.div>
 
-          <h1 className="font-serif text-4xl font-bold leading-[1.04] tracking-tight text-white drop-shadow-sm sm:text-6xl lg:text-7xl">
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif text-[2.85rem] font-semibold leading-[1.02] tracking-tight text-background drop-shadow-sm sm:text-6xl lg:text-[4.75rem]"
+          >
             Experience Odisha
-          </h1>
+          </motion.h1>
 
-          <div className="min-h-[96px] sm:min-h-[88px]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentChapter.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35 }}
-                className="space-y-2"
-              >
-                <p className="font-serif text-2xl font-medium tracking-wide text-brand-ochre sm:text-3xl">
+          {/* Synchronized Poetic Chapter Subtitle & CTA */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentChapter.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-6"
+            >
+              <div className="min-h-[82px] space-y-2 sm:min-h-[90px] sm:space-y-2.5">
+                <p className="font-serif text-2xl font-medium italic tracking-wide text-brand-ochre sm:text-3xl lg:text-[2.1rem]">
                   {currentChapter.line1}{" "}
-                  <span className="text-white">{currentChapter.line2}</span>
+                  <span className="not-italic font-semibold text-background">
+                    {currentChapter.line2}
+                  </span>
                 </p>
-                <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+                <p className="max-w-xl text-sm leading-relaxed text-background/85 sm:text-base lg:text-lg">
                   {currentChapter.caption}
                 </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button href="/destinations" variant="primary" size="lg">
-              <span>Explore Destinations</span>
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button href={currentChapter.ctaHref} variant="outlineLight" size="lg">
-              <span>{currentChapter.ctaLabel}</span>
-            </Button>
-          </div>
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Button href="/destinations" variant="primary" size="lg">
+                  <span>Explore Destinations</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button
+                  href={currentChapter.ctaHref}
+                  variant="outlineLight"
+                  size="lg"
+                >
+                  <span>{currentChapter.ctaLabel}</span>
+                </Button>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Minimal Subtle Bottom Scroll Cue & Ambient Video Toggle */}
-      <div className="container-tourism pointer-events-none absolute inset-x-0 bottom-6 z-20 flex items-center justify-between">
-        {/* Subtle Dot Progress */}
-        <div className="pointer-events-auto flex items-center gap-2">
-          {HERO_CHAPTERS.map((ch, idx) => (
-            <button
-              key={ch.id}
-              type="button"
-              onClick={() => setChapterIndex(idx)}
-              aria-label={`${ch.line1} ${ch.line2}`}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === chapterIndex
-                  ? "w-7 bg-brand-ochre"
-                  : "w-2 bg-white/45 hover:bg-white/75"
-              }`}
-            />
-          ))}
+      {/* Minimal Bottom Bar: Progress Indicators, Scroll Prompt, Ambient Video Toggle */}
+      <div className="container-tourism pointer-events-none absolute inset-x-0 bottom-7 z-20 flex items-center justify-between gap-4">
+        {/* Animated Progress-Style Chapter Indicators */}
+        <div
+          className="pointer-events-auto flex items-center gap-3"
+          role="tablist"
+          aria-label="Hero chapters"
+        >
+          {HERO_CHAPTERS.map((ch, idx) => {
+            const active = idx === chapterIndex;
+            return (
+              <button
+                key={ch.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`${ch.line1} ${ch.line2}`}
+                onClick={() => setChapterIndex(idx)}
+                className="group flex flex-col gap-1.5 text-left cursor-pointer"
+              >
+                <span
+                  className={`hidden text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors sm:block ${
+                    active
+                      ? "text-brand-ochre"
+                      : "text-background/55 group-hover:text-background/85"
+                  }`}
+                >
+                  0{idx + 1} · {ch.line1} {ch.line2}
+                </span>
+                <span className="relative block h-[2px] w-11 overflow-hidden rounded-full bg-background/30 sm:w-28">
+                  {active ? (
+                    <motion.span
+                      key={`${ch.id}-${isPaused ? "paused" : "running"}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: isPaused ? 0.45 : 1 }}
+                      transition={{
+                        duration: isPaused ? 0.3 : CHAPTER_DURATION_MS / 1000,
+                        ease: "linear",
+                      }}
+                      style={{ transformOrigin: "left center" }}
+                      className="absolute inset-0 bg-brand-ochre"
+                    />
+                  ) : null}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Center Scroll Prompt */}
-        <a
-          href="#upcoming-events"
-          aria-label="Scroll to Upcoming Events"
-          className="pointer-events-auto hidden items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white sm:inline-flex"
-        >
-          <span>Discover More</span>
-          <ArrowDown className="h-3.5 w-3.5" />
-        </a>
+        {/* Center / Right Scroll Cue + Video Toggle */}
+        <div className="pointer-events-auto flex items-center gap-5">
+          <a
+            href="#upcoming-events"
+            aria-label="Scroll to Upcoming Events"
+            className="hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-background/75 transition-colors hover:text-brand-ochre md:inline-flex"
+          >
+            <span>Scroll to Explore</span>
+            <ArrowDown className="h-3.5 w-3.5" />
+          </a>
 
-        {/* Clean Minimal Video Pause/Play Toggle */}
-        <button
-          type="button"
-          onClick={togglePlayPause}
-          aria-label={isPaused ? "Play hero video" : "Pause hero video"}
-          className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white/90 backdrop-blur-xs transition-colors hover:border-white hover:bg-black/50 cursor-pointer"
-        >
-          {isPaused ? (
-            <Play className="ml-0.5 h-3.5 w-3.5 fill-white" />
-          ) : (
-            <Pause className="h-3.5 w-3.5" />
-          )}
-        </button>
+          <button
+            type="button"
+            onClick={togglePlayPause}
+            aria-label={isPaused ? "Play hero video" : "Pause hero video"}
+            className="glass-surface-dark flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-background transition-colors hover:border-brand-ochre hover:text-brand-ochre cursor-pointer"
+          >
+            {isPaused ? (
+              <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+            ) : (
+              <Pause className="h-3.5 w-3.5" />
+            )}
+          </button>
+        </div>
       </div>
     </section>
   );

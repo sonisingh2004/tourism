@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Badge from "@/components/ui/Badge";
+import { ParallaxHeroMedia } from "@/components/ui/MotionPrimitives";
 
 export default function PageHero({
   eyebrow,
@@ -12,19 +13,21 @@ export default function PageHero({
   children,
 }) {
   return (
-    <section className="relative overflow-hidden bg-brand-secondary-dark pt-32 pb-14 text-white sm:pt-36 sm:pb-20">
+    <section className="relative overflow-hidden bg-brand-secondary-dark pt-26 pb-12 text-background sm:pt-30 sm:pb-16 lg:pt-40 lg:pb-22">
       {image ? (
         <>
-          <Image
-            src={image}
-            alt={title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45" />
+          <ParallaxHeroMedia>
+            <Image
+              src={image}
+              alt={title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </ParallaxHeroMedia>
+          <div className="overlay-editorial-left absolute inset-0" />
+          <div className="overlay-editorial-bottom absolute inset-0" />
         </>
       ) : (
         <div className="absolute inset-0 bg-gradient-to-br from-brand-secondary-dark via-brand-secondary to-surface-dark" />
@@ -35,22 +38,23 @@ export default function PageHero({
           <Breadcrumbs items={breadcrumbs} theme="dark" />
         ) : null}
 
-        <div className="max-w-3xl space-y-3 pt-1">
-          <div className="flex flex-wrap items-center gap-2.5">
+        <div className="max-w-3xl space-y-3.5 pt-1">
+          <div className="flex flex-wrap items-center gap-3">
             {eyebrow ? (
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-ochre">
+              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-ochre">
+                <span className="h-px w-6 bg-brand-ochre/80" aria-hidden="true" />
                 {eyebrow}
               </span>
             ) : null}
             {badge ? <Badge variant="dark">{badge}</Badge> : null}
           </div>
 
-          <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+          <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-background sm:text-5xl lg:text-[3.35rem]">
             {title}
           </h1>
 
           {subtitle ? (
-            <p className="max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-background/85 sm:text-lg">
               {subtitle}
             </p>
           ) : null}

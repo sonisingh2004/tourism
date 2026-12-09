@@ -31,7 +31,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, y: 14 }}
           transition={{ duration: 0.2 }}
           aria-label="Back to top"
-          className="fixed right-5 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-sm border border-white/20 bg-brand-secondary text-white shadow-lg transition-colors hover:bg-brand-primary cursor-pointer"
+          className="fixed right-5 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-sm border border-brand-gold/40 bg-brand-secondary text-background shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary cursor-pointer"
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>

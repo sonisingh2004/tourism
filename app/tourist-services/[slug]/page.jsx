@@ -57,7 +57,7 @@ export default async function TouristServicePage({ params }) {
         </div>
       </PageHero>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism space-y-10">
           <p className="max-w-3xl font-serif text-xl leading-relaxed text-foreground sm:text-2xl">
             {service.intro}

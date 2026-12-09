@@ -83,7 +83,7 @@ export default function ContactFormClient() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Full name"
-            className="h-11 w-full rounded-sm border border-border-warm bg-white px-3.5 text-sm focus:border-brand-primary focus:outline-none"
+            className="h-11 w-full rounded-sm border border-border-warm bg-background px-3.5 text-sm focus:border-brand-primary focus:outline-none"
           />
         </div>
 
@@ -100,7 +100,7 @@ export default function ContactFormClient() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="h-11 w-full rounded-sm border border-border-warm bg-white px-3.5 text-sm focus:border-brand-primary focus:outline-none"
+            className="h-11 w-full rounded-sm border border-border-warm bg-background px-3.5 text-sm focus:border-brand-primary focus:outline-none"
           />
         </div>
       </div>
@@ -116,7 +116,7 @@ export default function ContactFormClient() {
           id="contact-topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          className="h-11 w-full rounded-sm border border-border-warm bg-white px-3.5 text-sm font-medium focus:border-brand-primary focus:outline-none"
+          className="h-11 w-full rounded-sm border border-border-warm bg-background px-3.5 text-sm font-medium focus:border-brand-primary focus:outline-none"
         >
           <option>Itinerary & Travel Info</option>
           <option>Accommodation & Eco Retreats</option>
@@ -139,7 +139,7 @@ export default function ContactFormClient() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us about your travel dates, circuit interests, or question..."
-          className="w-full rounded-sm border border-border-warm bg-white p-3.5 text-sm focus:border-brand-primary focus:outline-none"
+          className="w-full rounded-sm border border-border-warm bg-background p-3.5 text-sm focus:border-brand-primary focus:outline-none"
         />
       </div>
 

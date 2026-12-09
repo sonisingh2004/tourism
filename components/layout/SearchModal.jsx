@@ -128,15 +128,15 @@ export default function SearchModal({ isOpen, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+            className="fixed inset-0 bg-surface-dark/70 backdrop-blur-xs"
           />
 
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-2xl overflow-hidden rounded-sm border border-border-warm bg-white shadow-2xl"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-2xl overflow-hidden rounded-sm border border-border-warm bg-background shadow-2xl"
           >
             {/* Search Input Header */}
             <div className="flex items-center gap-3 border-b border-border-warm px-4 py-3.5 sm:px-5">
@@ -172,7 +172,7 @@ export default function SearchModal({ isOpen, onClose }) {
                         key={term}
                         type="button"
                         onClick={() => setQuery(term)}
-                        className="rounded-sm border border-border-warm bg-surface-warm px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+                        className="rounded-sm border border-border-warm bg-surface-warm px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-primary hover:bg-white hover:text-brand-primary cursor-pointer"
                       >
                         {term}
                       </button>

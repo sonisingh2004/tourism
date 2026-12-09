@@ -25,7 +25,7 @@ export default function BrochuresPage() {
         ]}
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism grid grid-cols-1 gap-6 md:grid-cols-2">
           {BROCHURES.map((doc) => (
             <article

@@ -15,7 +15,7 @@ export default function VideoGalleryClient({ videos = [] }) {
         {videos.map((vid) => (
           <article
             key={vid.id}
-            className="group overflow-hidden rounded-sm border border-border-warm bg-white transition-shadow hover:shadow-lg"
+            className="card-editorial group overflow-hidden rounded-sm border border-border-warm bg-surface-card"
           >
             <button
               type="button"

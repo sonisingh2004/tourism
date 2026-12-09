@@ -22,7 +22,7 @@ export default function BlogsPage() {
         ]}
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism">
           <BlogsDirectoryClient posts={BLOGS} />
         </div>

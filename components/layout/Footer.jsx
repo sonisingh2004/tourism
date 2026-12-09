@@ -15,10 +15,10 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="bg-surface-dark text-white">
+    <footer className="bg-surface-dark text-background">
       {/* Top Portal Quick Assistance Strip */}
       <div className="border-b border-white/10 bg-brand-secondary-dark">
-        <div className="container-tourism grid grid-cols-1 gap-4 py-6 md:grid-cols-3 md:items-center">
+        <div className="container-tourism grid grid-cols-1 gap-5 py-6 md:grid-cols-3 md:items-center">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-white/10 text-brand-ochre">
               <Phone className="h-5 w-5" />
@@ -71,10 +71,10 @@ export default function Footer() {
                 <Compass className="h-6 w-6" />
               </div>
               <div>
-                <p className="font-serif text-xl font-bold text-white">
+                <p className="font-serif text-2xl font-semibold tracking-tight text-background">
                   {SITE_BRAND.name}
                 </p>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ochre">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-ochre">
                   {SITE_BRAND.tagline}
                 </p>
               </div>
@@ -121,16 +121,16 @@ export default function Footer() {
           {/* 4 Navigation Columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
             {FOOTER_COLUMNS.map((col) => (
-              <div key={col.title} className="space-y-3.5">
-                <h3 className="border-b border-white/10 pb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-ochre">
+              <div key={col.title} className="space-y-4">
+                <h3 className="border-b border-white/10 pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-ochre">
                   {col.title}
                 </h3>
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {col.links.map((link) => (
                     <li key={`${col.title}-${link.href}-${link.label}`}>
                       <Link
                         href={link.href}
-                        className="text-xs text-white/75 transition-colors hover:text-white sm:text-sm"
+                        className="text-xs text-background/75 transition-colors hover:text-brand-ochre sm:text-sm"
                       >
                         {link.label}
                       </Link>

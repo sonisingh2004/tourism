@@ -36,7 +36,7 @@ export default function TouristPlacesPage() {
         </div>
       </PageHero>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism">
           <DestinationDirectoryClient destinations={DESTINATIONS} />
         </div>

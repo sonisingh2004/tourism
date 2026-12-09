@@ -24,7 +24,7 @@ export default function SitemapPage() {
         ]}
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism space-y-12">
           {/* Primary Navigation Trees */}
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -72,7 +72,7 @@ export default function SitemapPage() {
                 <Link
                   key={dest.slug}
                   href={`/destinations/${dest.slug}`}
-                  className="inline-flex items-center gap-2 rounded-sm bg-white px-3.5 py-2.5 text-sm font-medium text-foreground border border-border-warm hover:border-brand-primary hover:text-brand-primary"
+                  className="inline-flex items-center gap-2 rounded-sm border border-border-warm bg-surface-card px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-brand-primary hover:text-brand-primary"
                 >
                   <ArrowRight className="h-3.5 w-3.5 text-brand-primary" />
                   <span>{dest.name}</span>

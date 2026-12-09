@@ -24,7 +24,7 @@ export default function ExperiencesOverviewPage() {
         breadcrumbs={[{ label: "Experiences" }]}
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism space-y-10">
           <SectionHeading
             eyebrow="Eight Signature Themes"
@@ -37,7 +37,7 @@ export default function ExperiencesOverviewPage() {
               <Link
                 key={exp.slug}
                 href={`/experiences/${exp.slug}`}
-                className="group flex flex-col overflow-hidden rounded-sm border border-border-warm bg-white transition-shadow duration-300 hover:shadow-lg"
+                className="card-editorial group flex flex-col overflow-hidden rounded-sm border border-border-warm bg-surface-card"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <Image

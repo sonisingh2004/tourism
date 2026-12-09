@@ -15,7 +15,7 @@ export default function EventsTemplate({ events = [] }) {
         ]}
       />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-background">
         <div className="container-tourism">
           <EventsDirectoryClient events={events} />
         </div>

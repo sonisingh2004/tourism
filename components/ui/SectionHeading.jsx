@@ -16,22 +16,22 @@ export default function SectionHeading({
 
   return (
     <div
-      className={`flex flex-col gap-4 ${
+      className={`flex flex-col gap-5 ${
         isCentered
-          ? "items-center text-center max-w-2xl mx-auto"
+          ? "mx-auto max-w-2xl items-center text-center"
           : "md:flex-row md:items-end md:justify-between"
       } ${className}`}
     >
-      <div className={isCentered ? "space-y-2.5" : "max-w-2xl space-y-2.5"}>
+      <div className={isCentered ? "space-y-3" : "max-w-2xl space-y-3"}>
         {eyebrow ? (
           <div
-            className={`inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] ${
+            className={`inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] ${
               isDark ? "text-brand-ochre" : "text-brand-primary"
             }`}
           >
             <span
-              className={`h-[2px] w-6 ${
-                isDark ? "bg-brand-ochre" : "bg-brand-primary"
+              className={`h-px w-7 ${
+                isDark ? "bg-brand-ochre/80" : "bg-brand-primary"
               }`}
               aria-hidden="true"
             />
@@ -46,8 +46,8 @@ export default function SectionHeading({
         ) : null}
 
         <h2
-          className={`font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl ${
-            isDark ? "text-white" : "text-foreground"
+          className={`font-serif text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.75rem] ${
+            isDark ? "text-background" : "text-foreground"
           }`}
         >
           {title}
@@ -55,8 +55,8 @@ export default function SectionHeading({
 
         {subtitle ? (
           <p
-            className={`text-base leading-relaxed ${
-              isDark ? "text-white/75" : "text-ink-muted"
+            className={`text-sm leading-relaxed sm:text-base ${
+              isDark ? "text-background/75" : "text-ink-muted"
             }`}
           >
             {subtitle}
@@ -67,14 +67,14 @@ export default function SectionHeading({
       {actionLabel && actionHref ? (
         <Link
           href={actionHref}
-          className={`group inline-flex shrink-0 items-center gap-2 text-sm font-semibold tracking-wide transition-colors ${
+          className={`group relative inline-flex shrink-0 items-center gap-2 border-b pb-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
             isDark
-              ? "text-brand-ochre hover:text-white"
-              : "text-brand-secondary hover:text-brand-primary"
+              ? "border-brand-ochre/40 text-brand-ochre hover:border-background hover:text-background"
+              : "border-brand-secondary/30 text-brand-secondary hover:border-brand-primary hover:text-brand-primary"
           }`}
         >
           <span>{actionLabel}</span>
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
       ) : null}
     </div>
