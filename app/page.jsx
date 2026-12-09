@@ -13,9 +13,9 @@ import StoriesBlogsSection from "@/components/home/StoriesBlogsSection";
 import NewsletterSection from "@/components/home/NewsletterSection";
 
 export const metadata = {
-  title: "Odisha Tourism — India's Best Kept Secret",
+  title: "Odisha Vacations — Explore Odisha, India's Best Kept Secret",
   description:
-    "Official-style multi-page tourism showcase featuring Odisha heritage temples, beaches, wildlife sanctuaries, tribal culture, festivals, and travel guides.",
+    "Curated Odisha tour packages, heritage temples, beaches, wildlife sanctuaries, tribal culture, festivals, and travel guides by Odisha Vacations Services Pvt. Ltd.",
 };
 
 export default function HomePage() {

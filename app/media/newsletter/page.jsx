@@ -6,7 +6,7 @@ import { NEWSLETTER_ARCHIVE } from "@/data/galleries";
 export const metadata = {
   title: "Newsletter & Dispatches",
   description:
-    "Subscribe to seasonal Odisha Tourism updates and browse recent festival, wildlife, and circuit bulletins.",
+    "Subscribe to seasonal Odisha Vacations updates and browse recent festival, wildlife, and circuit bulletins.",
 };
 
 export default function NewsletterPage() {
@@ -14,7 +14,7 @@ export default function NewsletterPage() {
     <div>
       <PageHero
         eyebrow="Media & Updates"
-        title="Odisha Tourism Newsletter"
+        title="Odisha Vacations Newsletter"
         subtitle="Seasonal travel advisories, Eco Retreat dates, wildlife openings, and cultural festival dispatches."
         image="/images/coastal-beach-sunrise.jpg"
         breadcrumbs={[

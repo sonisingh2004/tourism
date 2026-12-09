@@ -5,14 +5,19 @@ import { EVENTS } from "@/data/events";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Badge from "@/components/ui/Badge";
 import EventCard from "@/components/cards/EventCard";
+import { KalingaBorderDivider, KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
 
 export default function UpcomingEventsSection() {
   const leadEvent = EVENTS[0];
   const secondaryEvents = EVENTS.slice(1, 4);
 
   return (
-    <section className="section-padding bg-surface-warm">
-      <div className="container-tourism space-y-10">
+    <section
+      id="upcoming-events"
+      className="section-padding bg-heritage-texture relative overflow-hidden"
+    >
+      <KonarkWheelWatermark className="absolute -top-24 -right-24 h-80 w-80 text-brand-primary opacity-[0.06]" />
+      <div className="container-tourism relative z-10 space-y-10">
         <SectionHeading
           eyebrow="Cultural Highlights"
           title="Upcoming Events & Festivals"
@@ -23,7 +28,7 @@ export default function UpcomingEventsSection() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Spotlight Lead Event */}
-          <article className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-sm border border-border-warm lg:col-span-5">
+          <article className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-sm border border-brand-gold/40 shadow-md lg:col-span-5">
             <Image
               src={leadEvent.image}
               alt={leadEvent.title}
@@ -76,6 +81,8 @@ export default function UpcomingEventsSection() {
             ))}
           </div>
         </div>
+
+        <KalingaBorderDivider className="pt-2" />
       </div>
     </section>
   );

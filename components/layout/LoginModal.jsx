@@ -60,7 +60,7 @@ export default function LoginModal({ isOpen, onClose }) {
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Odisha Tourism Portal Login"
+          aria-label="Odisha Vacations Portal Login"
         >
           <motion.div
             initial={{ opacity: 0 }}

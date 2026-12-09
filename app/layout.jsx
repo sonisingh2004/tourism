@@ -24,11 +24,11 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: {
-    default: "Odisha Tourism — India's Best Kept Secret",
-    template: "%s | Odisha Tourism",
+    default: "Odisha Vacations — India's Best Kept Secret",
+    template: "%s | Odisha Vacations",
   },
   description:
-    "Explore ancient Kalinga heritage, Blue Flag beaches, Chilika Lagoon, Eastern Ghats hill retreats, living crafts, and vibrant festivals across Odisha.",
+    "Explore ancient Kalinga heritage, Blue Flag beaches, Chilika Lagoon, Eastern Ghats hill retreats, living crafts, and curated tours across Odisha with Odisha Vacations.",
 };
 
 export default function RootLayout({ children }) {

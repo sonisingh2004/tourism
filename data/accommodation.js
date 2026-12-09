@@ -20,7 +20,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Iconic sea-facing government hospitality property steps from Puri's Golden Beach and minutes from Shree Jagannath Temple.",
     amenities: ["Sea View Rooms", "In-House Odia Dining", "Beach Access", "Travel Desk", "Parking"],
-    bookingUrl: "https://bookodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-panthanivas-barkul",
@@ -35,7 +35,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Lakeside hotel overlooking tranquil Chilika waters with direct boating jetty access to Kalijai Island and Nalabana.",
     amenities: ["Lagoon Frontage", "Boating Jetty", "Seafood Restaurant", "Conference Hall", "Garden Lawns"],
-    bookingUrl: "https://bookodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-eco-retreat-konark",
@@ -50,7 +50,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Flagship luxury glamping resort featuring private ocean-breeze cottages, fine coastal dining, water sports, and evening performances.",
     amenities: ["Luxury Tented Suites", "All Meals Included", "Beach Lounge", "Guided Sun Temple Tour", "Water Sports"],
-    bookingUrl: "https://bookodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-gopalpur-palm-resort",
@@ -65,7 +65,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Lush coconut-grove coastal resort overlooking the quiet Bay of Bengal shoreline with spa wellness and lagoon excursions.",
     amenities: ["Infinity Pool", "Ayurveda Spa", "Private Beach Lawn", "Tampara Kayaking", "Multi-Cuisine Dining"],
-    bookingUrl: "https://bookodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-satkosia-nature-camp",
@@ -80,7 +80,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Community-managed riverfront cottages and Swiss tents along white Mahanadi sandbanks inside Satkosia Gorge.",
     amenities: ["River Gorge Views", "Guided Forest Walk", "Boating Safari", "All Meals", "Solar Power"],
-    bookingUrl: "https://ecotourodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-dangmal-bhitarkanika",
@@ -95,7 +95,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Eco-cottages set right inside the mangrove delta, offering effortless morning creek safaris and nature interpretation trails.",
     amenities: ["Mangrove Boat Safari", "Naturalist Guide", "Home-Style Cuisine", "Canopy Watchtower"],
-    bookingUrl: "https://ecotourodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-similipal-jamuani",
@@ -110,7 +110,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Serene timber cottages nestled amid dense Sal forest clearings with easy access to Barehipani and Joranda waterfalls.",
     amenities: ["Entry Permit Support", "Tribal Folk Cuisine", "Birding Trails", "Bonfire Courtyard"],
-    bookingUrl: "https://ecotourodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-dhenkanal-palace",
@@ -125,7 +125,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Restored 19th-century hilltop royal residence surrounded by forested hills, offering curated Dhokra craft and Kapilash excursions.",
     amenities: ["Royal Heritage Suites", "Heirloom Dining", "Artisan Village Tours", "Hillside Verandas"],
-    bookingUrl: "https://bookodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-belgadia-palace",
@@ -140,7 +140,7 @@ export const ACCOMMODATIONS = [
     summary:
       "Boutique brick-and-stucco royal estate championing community artisans, Mayurbhanj Chhau, and Similipal conservation trails.",
     amenities: ["Boutique Suites", "Chhau Cultural Evenings", "Similipal Safari Concierge", "Heritage Library"],
-    bookingUrl: "https://bookodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
   {
     id: "acc-daringbadi-hills",
@@ -155,6 +155,6 @@ export const ACCOMMODATIONS = [
     summary:
       "Elevated hillside cottages wrapped in pine mist overlooking spice farms and cool Eastern Ghats ridges.",
     amenities: ["Valley View Balconies", "Coffee Estate Walk", "Campfire", "Organic Local Dining"],
-    bookingUrl: "https://bookodisha.com",
+    bookingUrl: "https://www.odishavacations.com/",
   },
 ];

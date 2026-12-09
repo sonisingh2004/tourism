@@ -121,7 +121,7 @@ export default function SearchModal({ isOpen, onClose }) {
           className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 sm:pt-24"
           role="dialog"
           aria-modal="true"
-          aria-label="Search Odisha Tourism"
+          aria-label="Search Odisha Vacations"
         >
           <motion.div
             initial={{ opacity: 0 }}

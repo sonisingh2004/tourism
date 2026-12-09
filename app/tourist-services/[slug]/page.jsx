@@ -98,7 +98,7 @@ export default async function TouristServicePage({ params }) {
                 Need Direct Help?
               </p>
               <h2 className="font-serif text-2xl font-bold">
-                Toll-Free Tourist Helpline: 1800-208-1414
+                Travel Helpline: +91 93383 82999 / +0674 2727999
               </h2>
             </div>
             <Button href="/contact" variant="gold">

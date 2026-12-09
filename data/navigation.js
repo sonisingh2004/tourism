@@ -1,10 +1,16 @@
 export const SITE_BRAND = {
-  name: "Odisha Tourism",
+  name: "Odisha Vacations",
+  legalName: "Odisha Vacations Services Pvt. Ltd.",
   tagline: "India's Best Kept Secret",
-  department: "Department of Tourism, Government of Odisha",
-  helpline: "1800-208-1414",
-  email: "info@odishatourism.example",
-  bookNowUrl: "https://bookodisha.com",
+  department: "Odisha Vacations Services Pvt. Ltd.",
+  helpline: "+91 93383 82999",
+  landline: "+0674 2727999",
+  email: "booking@odishavacations.com",
+  headOffice:
+    "Plot No - 308C, 2nd Floor, Upper ICICI Bank, Mahanee Complex, Chandrasekharpur, Bhubaneswar, Odisha 751016",
+  corporateOffice:
+    "L/62, Nandan Enclave, Nandan Vihar, Patia, Bhubaneswar, Odisha 751024",
+  bookNowUrl: "https://www.odishavacations.com/",
   bookNowLabel: "Book Now",
   languages: [
     { code: "en", label: "English", native: "English" },
@@ -274,10 +280,10 @@ export const HEADER_NAV = [
     label: "About",
     href: "/about",
     featured: {
-      eyebrow: "Institutional Portal",
-      title: "Department of Tourism, Odisha",
+      eyebrow: "About Odisha Vacations",
+      title: "Odisha Vacations Services Pvt. Ltd.",
       description:
-        "Committed to sustainable heritage preservation, community-led ecotourism, and world-class visitor hospitality.",
+        "Committed to sustainable heritage preservation, curated Odisha tour packages, and world-class visitor hospitality.",
       ctaLabel: "About Us",
       ctaHref: "/about",
       image: "/images/temple-city-heritage.jpg",

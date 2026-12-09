@@ -16,7 +16,7 @@ export default function SitemapPage() {
       <PageHero
         eyebrow="Portal Directory"
         title="Website Sitemap"
-        subtitle="Navigate every destination, experience vertical, travel guide, service, media archive, and policy page across Odisha Tourism."
+        subtitle="Navigate every destination, experience vertical, travel guide, service, media archive, and policy page across Odisha Vacations."
         image="/images/temple-city-heritage.jpg"
         breadcrumbs={[
           { label: "About", href: "/about" },

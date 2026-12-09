@@ -6,7 +6,7 @@ import { CONTACT_INFO } from "@/data/pages";
 export const metadata = {
   title: "Contact Us",
   description:
-    "Reach Odisha Tourism headquarters, regional reception desks, and the 24x7 toll-free tourist helpline.",
+    "Reach Odisha Vacations Services Pvt. Ltd. offices in Chandrasekharpur and Patia, Bhubaneswar, or call +91 93383 82999 / +0674 2727999.",
 };
 
 export default function ContactPage() {
@@ -39,17 +39,29 @@ export default function ContactPage() {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
                   <span>{hq.address}</span>
                 </p>
+                {hq.corporateAddress ? (
+                  <p className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-secondary" />
+                    <span>{hq.corporateAddress}</span>
+                  </p>
+                ) : null}
                 <p className="flex items-center gap-3 font-semibold text-brand-secondary">
                   <Phone className="h-4 w-4 shrink-0 text-brand-primary" />
-                  <span>Helpline: {hq.helpline}</span>
+                  <a href={`tel:${hq.helpline.replace(/\s+/g, "")}`} className="hover:text-brand-primary">
+                    Mobile: {hq.helpline}
+                  </a>
                 </p>
                 <p className="flex items-center gap-3">
                   <Phone className="h-4 w-4 shrink-0 text-brand-secondary" />
-                  <span>Office: {hq.phone}</span>
+                  <a href={`tel:${hq.phone.replace(/\s+/g, "")}`} className="hover:text-brand-primary">
+                    Landline: {hq.phone}
+                  </a>
                 </p>
                 <p className="flex items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-brand-secondary" />
-                  <span>{hq.email}</span>
+                  <a href={`mailto:${hq.email}`} className="hover:text-brand-primary">
+                    {hq.email}
+                  </a>
                 </p>
                 <p className="flex items-center gap-3 text-ink-muted">
                   <Clock className="h-4 w-4 shrink-0 text-brand-primary" />
@@ -60,7 +72,7 @@ export default function ContactPage() {
 
             <div className="rounded-sm border border-border-warm bg-white p-6 space-y-4">
               <h3 className="font-serif text-xl font-bold text-foreground">
-                Regional Tourist Reception Desks
+                Offices & Direct Channels
               </h3>
               <div className="divide-y divide-border-warm">
                 {CONTACT_INFO.regionalDesks.map((desk) => (

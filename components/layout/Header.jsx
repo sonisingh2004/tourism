@@ -116,21 +116,32 @@ function HeaderInner({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
           isOverlay
-            ? "bg-gradient-to-b from-black/75 via-black/45 to-transparent text-white"
-            : "border-b border-border-warm bg-white/98 text-foreground shadow-sm backdrop-blur-md"
+            ? "text-white"
+            : "border-b border-border-warm text-foreground shadow-[0_10px_32px_-12px_rgba(15,61,94,0.14)]"
         }`}
         onMouseLeave={handleMouseLeaveNav}
       >
+        {/* Dedicated Header Backdrop Layer (kept as sibling so MegaMenu backdrop-filter never nests) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 -z-10 transition-all duration-300 ${
+            isOverlay
+              ? "border-b border-white/15 bg-black/30 backdrop-blur-md"
+              : activeMegaItem
+                ? "bg-white"
+                : "bg-white/92 backdrop-blur-xl"
+          }`}
+        />
         {/* Top Utility Bar */}
         <div
           className={`hidden border-b transition-all duration-200 lg:block ${
             scrolled
               ? "h-0 overflow-hidden border-transparent opacity-0"
               : isOverlay
-                ? "border-white/15 bg-black/25 text-white/90"
-                : "border-border-warm bg-surface-warm text-ink-muted"
+                ? "border-white/12 bg-black/25 text-white/90"
+                : "border-border-warm/80 bg-surface-warm text-ink-muted"
           }`}
         >
           <div className="container-tourism flex h-9 items-center justify-between text-xs">
@@ -331,7 +342,7 @@ function HeaderInner({
           <AnimatePresence>
             {activeMegaItem ? (
               <MegaMenu
-                key={activeMegaItem.id}
+                key="mega-menu-panel"
                 activeItem={activeMegaItem}
                 onClose={() => setActiveMegaId(null)}
               />

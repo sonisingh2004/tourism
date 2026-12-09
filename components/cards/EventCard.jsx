@@ -6,7 +6,7 @@ import Badge from "@/components/ui/Badge";
 export default function EventCard({ event, layout = "vertical" }) {
   if (layout === "horizontal") {
     return (
-      <article className="group flex flex-col overflow-hidden rounded-sm border border-border-warm bg-white transition-shadow duration-300 hover:shadow-md sm:flex-row">
+      <article className="card-editorial group flex flex-col overflow-hidden rounded-sm border border-border-warm bg-white sm:flex-row">
         <Link
           href={`/events/${event.slug}`}
           className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-44 md:w-48"
@@ -55,7 +55,7 @@ export default function EventCard({ event, layout = "vertical" }) {
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-border-warm bg-white transition-shadow duration-300 hover:shadow-lg">
+    <article className="card-editorial group flex h-full flex-col overflow-hidden rounded-sm border border-border-warm bg-white">
       <Link
         href={`/events/${event.slug}`}
         className="relative block aspect-[16/10] w-full overflow-hidden"

@@ -48,7 +48,7 @@ export const FAQS = [
     category: "stays",
     question: "How do I book government-run Panthanivas or Ecotourism cottages?",
     answer:
-      "Bookings for OTDC Panthanivas properties, Eco Retreats, and Ecotourism Nature Camps are routed through official reservation portals such as bookodisha.com and ecotourodisha.com. Our Accommodation pages provide direct preview details and external booking links.",
+      "Bookings for curated Odisha hotels, Panthanivas stays, Eco Retreats, and Ecotourism Nature Camps can be coordinated directly via odishavacations.com or our Bhubaneswar booking desk (+91 93383 82999 / booking@odishavacations.com).",
   },
   {
     id: "faq-7",

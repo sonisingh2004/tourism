@@ -193,7 +193,7 @@ export default function MobileDrawer({
                 onClick={onClose}
                 className="flex w-full items-center justify-center gap-2 rounded-sm bg-brand-primary px-4 py-3 text-sm font-semibold text-white hover:bg-brand-primary-dark"
               >
-                <span>{SITE_BRAND.bookNowLabel} on BookOdisha</span>
+                <span>{SITE_BRAND.bookNowLabel} on Odisha Vacations</span>
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>

@@ -2,11 +2,20 @@ import Link from "next/link";
 import { CalendarDays, Sparkles } from "lucide-react";
 import { CULTURAL_CALENDAR } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { KalingaBorderDivider, KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
+
+const QUARTER_ACCENTS = [
+  "border-t-brand-secondary",
+  "border-t-brand-gold",
+  "border-t-emerald-700",
+  "border-t-brand-primary",
+];
 
 export default function CulturalCalendarSection() {
   return (
-    <section className="section-padding border-y border-border-warm bg-surface-sand/60">
-      <div className="container-tourism space-y-10">
+    <section className="section-padding bg-heritage-texture relative overflow-hidden border-y border-border-warm">
+      <KonarkWheelWatermark className="absolute -bottom-20 -right-20 h-72 w-72 text-brand-gold opacity-[0.08]" />
+      <div className="container-tourism relative z-10 space-y-10">
         <SectionHeading
           eyebrow="Year-Round Celebrations"
           title="Festival & Cultural Calendar"
@@ -19,7 +28,9 @@ export default function CulturalCalendarSection() {
           {CULTURAL_CALENDAR.map((slot, idx) => (
             <article
               key={slot.month}
-              className="flex flex-col justify-between rounded-sm border border-border-warm bg-white p-6 transition-shadow duration-200 hover:shadow-md"
+              className={`card-editorial flex flex-col justify-between rounded-sm border border-border-warm border-t-4 ${
+                QUARTER_ACCENTS[idx % QUARTER_ACCENTS.length]
+              } bg-white p-6`}
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-border-warm pb-3">
@@ -27,7 +38,7 @@ export default function CulturalCalendarSection() {
                     <CalendarDays className="h-4 w-4" />
                     {slot.month}
                   </span>
-                  <span className="font-mono text-xs font-semibold text-ink-muted">
+                  <span className="rounded-sm bg-surface-warm px-2 py-0.5 font-mono text-xs font-bold text-brand-secondary">
                     Q{idx + 1}
                   </span>
                 </div>
@@ -63,6 +74,8 @@ export default function CulturalCalendarSection() {
             </article>
           ))}
         </div>
+
+        <KalingaBorderDivider className="pt-2" />
       </div>
     </section>
   );

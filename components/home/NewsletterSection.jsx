@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -24,9 +25,10 @@ export default function NewsletterSection() {
   return (
     <section
       aria-label="Newsletter Subscription"
-      className="border-t border-white/10 bg-brand-secondary py-14 text-white sm:py-16"
+      className="relative overflow-hidden border-t border-white/10 bg-brand-secondary py-14 text-white sm:py-16"
     >
-      <div className="container-tourism">
+      <KonarkWheelWatermark className="absolute -top-20 -right-16 h-72 w-72 text-brand-ochre opacity-[0.09]" />
+      <div className="container-tourism relative z-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="space-y-2.5 lg:col-span-6">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-ochre">

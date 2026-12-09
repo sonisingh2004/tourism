@@ -1,5 +1,17 @@
 export const HERO_SLIDES = [
   {
+    id: "slide-film",
+    eyebrow: "Official Destination Showcase",
+    title: "India's Best Kept Secret",
+    subtitle:
+      "Journey from monumental 13th-century Kalinga sandstone chariots and Blue Flag shores to emerald mangrove deltas and misty Eastern Ghats.",
+    location: "Across 30 Districts of Odisha",
+    image: "/images/hero-sun-temple.jpg",
+    video: "/videos/odisha-hero.mp4",
+    ctaPrimary: { label: "Explore Destinations", href: "/destinations" },
+    ctaSecondary: { label: "30-District Map", href: "/travel-guides/tourist-map" },
+  },
+  {
     id: "slide-konark",
     eyebrow: "UNESCO World Heritage Site",
     title: "The Eternal Chariot of Stone",
@@ -31,17 +43,6 @@ export const HERO_SLIDES = [
     image: "/images/coastal-beach-sunrise.jpg",
     ctaPrimary: { label: "Coastal Escapes", href: "/discover/beaches-and-coastal" },
     ctaSecondary: { label: "Book Eco Retreats", href: "/accommodation/resorts" },
-  },
-  {
-    id: "slide-highlands",
-    eyebrow: "Eastern Ghats & Living Heritage",
-    title: "Misty Valleys & Ancient Rhythms",
-    subtitle:
-      "Journey into emerald biosphere reserves, cascading waterfalls, and centuries-old classical dance and handloom traditions.",
-    location: "Similipal & Daringbadi",
-    image: "/images/waterfall-forest.jpg",
-    ctaPrimary: { label: "Wildlife & Nature", href: "/discover/wildlife-and-nature" },
-    ctaSecondary: { label: "Cultural Calendar", href: "/events" },
   },
 ];
 

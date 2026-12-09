@@ -25,9 +25,11 @@ export default function Footer() {
             </div>
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-white/65">
-                24x7 Toll-Free Tourist Helpline
+                Travel Helpline & Booking Desk
               </p>
-              <p className="text-base font-bold text-white">{SITE_BRAND.helpline}</p>
+              <p className="text-base font-bold text-white">
+                {SITE_BRAND.helpline} / {SITE_BRAND.landline}
+              </p>
             </div>
           </div>
 
@@ -52,7 +54,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-sm bg-brand-primary px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-primary-dark"
             >
-              <span>Reserve Panthanivas & Eco Retreats</span>
+              <span>Book Odisha Tours & Stays</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -79,19 +81,39 @@ export default function Footer() {
             </div>
 
             <p className="max-w-sm text-sm leading-relaxed text-white/70">
-              Official style travel & heritage guide highlighting Kalinga monuments,
-              sacred coastal corridors, mangrove deltas, Eastern Ghats retreats, and
-              living artisan communities across Odisha.
+              Curated travel experiences, holiday packages, heritage tours, and
+              wildlife retreats across Odisha by {SITE_BRAND.legalName}.
             </p>
 
-            <div className="space-y-2 text-xs text-white/75">
+            <div className="space-y-2.5 text-xs text-white/75">
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-ochre" />
-                <span>Paryatan Bhawan, Lewis Road, Bhubaneswar – 751014</span>
+                <span>
+                  <strong className="text-white">Head Office:</strong>{" "}
+                  {SITE_BRAND.headOffice}
+                </span>
+              </p>
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-ochre" />
+                <span>
+                  <strong className="text-white">Corporate Office:</strong>{" "}
+                  {SITE_BRAND.corporateOffice}
+                </span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="h-4 w-4 shrink-0 text-brand-ochre" />
+                <span>
+                  {SITE_BRAND.helpline} • {SITE_BRAND.landline}
+                </span>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-brand-ochre" />
-                <span>{SITE_BRAND.email}</span>
+                <a
+                  href={`mailto:${SITE_BRAND.email}`}
+                  className="transition-colors hover:text-white"
+                >
+                  {SITE_BRAND.email}
+                </a>
               </p>
             </div>
           </div>
@@ -125,7 +147,7 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-black/25">
         <div className="container-tourism flex flex-col gap-3 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 {SITE_BRAND.department}. Frontend Portal Showcase.
+            © 2026 {SITE_BRAND.department}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             {FOOTER_LEGAL_LINKS.map((link) => (

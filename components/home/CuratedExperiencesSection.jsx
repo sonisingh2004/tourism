@@ -8,14 +8,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { EXPERIENCES } from "@/data/experiences";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
+import { KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
 
 export default function CuratedExperiencesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeExp = EXPERIENCES[activeIndex] || EXPERIENCES[0];
 
   return (
-    <section className="section-padding bg-brand-secondary-dark text-white">
-      <div className="container-tourism space-y-10">
+    <section className="section-padding relative overflow-hidden bg-brand-secondary-dark text-white">
+      <KonarkWheelWatermark className="absolute -bottom-28 -left-24 h-96 w-96 text-brand-ochre opacity-[0.06]" />
+      <div className="container-tourism relative z-10 space-y-10">
         <SectionHeading
           eyebrow="Curated Journeys"
           title="Experiences That Define Odisha"
@@ -73,11 +75,12 @@ export default function CuratedExperiencesSection() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeExp.slug}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
-                className="flex h-full flex-col overflow-hidden rounded-sm border border-white/15 bg-surface-dark"
+                initial={{ opacity: 0, y: 8, rotateY: -3 }}
+                animate={{ opacity: 1, y: 0, rotateY: 0 }}
+                exit={{ opacity: 0, y: -8, rotateY: 3 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1100 }}
+                className="flex h-full flex-col overflow-hidden rounded-sm border border-white/15 bg-surface-dark shadow-2xl"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden">
                   <Image
@@ -88,7 +91,7 @@ export default function CuratedExperiencesSection() {
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-surface-dark via-black/25 to-transparent" />
-                  <div className="absolute bottom-4 left-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-ochre">
+                  <div className="glass-surface-dark absolute bottom-4 left-5 flex items-center gap-2 rounded-sm border border-white/20 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-ochre">
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>{activeExp.eyebrow}</span>
                   </div>

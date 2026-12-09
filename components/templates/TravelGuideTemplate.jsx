@@ -166,8 +166,8 @@ export default function TravelGuideTemplate({
                   Need Assistance While Traveling?
                 </h3>
                 <p className="text-sm leading-relaxed text-white/80">
-                  Access district reception desks, registered tour agencies, and
-                  24x7 toll-free travel support at 1800-208-1414.
+                  Access our Bhubaneswar offices, registered tour desk, and travel
+                  support at +91 93383 82999 or +0674 2727999.
                 </p>
                 <div className="space-y-2 pt-2 text-sm font-semibold">
                   <Link

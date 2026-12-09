@@ -1,15 +1,15 @@
 export const INFO_PAGES = {
   about: {
     slug: "about",
-    title: "About Odisha Tourism",
-    eyebrow: "Department of Tourism, Government of Odisha",
+    title: "About Odisha Vacations",
+    eyebrow: "Odisha Vacations Services Pvt. Ltd.",
     subtitle:
-      "Showcasing India's Best Kept Secret through heritage conservation, community ecotourism, and world-class visitor hospitality.",
+      "Showcasing India's Best Kept Secret through curated heritage circuits, community ecotourism, and dedicated visitor hospitality.",
     heroImage: "/images/hero-sun-temple.jpg",
     sections: [
       {
         heading: "Custodians of Living Heritage",
-        body: "Situated along India's scenic eastern seaboard, Odisha unites 2,000 years of architectural mastery with lush Eastern Ghats rainforests and vibrant indigenous cultures. The Department of Tourism works alongside heritage conservation agencies, local communities, and hospitality partners to curate authentic, sustainable travel experiences.",
+        body: "Situated along India's scenic eastern seaboard, Odisha unites 2,000 years of architectural mastery with lush Eastern Ghats rainforests and vibrant indigenous cultures. Odisha Vacations Services Pvt. Ltd. collaborates with regional hospitality partners, licensed naturalists, and local communities to curate authentic, seamless travel experiences.",
       },
       {
         heading: "Key Strategic Pillars",
@@ -78,7 +78,7 @@ export const INFO_PAGES = {
     sections: [
       {
         heading: "Homestay & Operator Registration",
-        body: "Hospitality units, local tour operators, and heritage guides operating within Odisha Tourism circuits adhere to transparent safety, hygiene, and pricing display standards.",
+        body: "Hospitality units, tour guides, and transport partners operating across Odisha Vacations circuits adhere to transparent safety, hygiene, and pricing standards.",
       },
       {
         heading: "Monument & Sanctuary Filming",
@@ -89,7 +89,7 @@ export const INFO_PAGES = {
       { label: "Safety Standard", value: "Verified Operators" },
       { label: "Coastal Care", value: "CRZ Compliant" },
       { label: "Wildlife Ethics", value: "Zero Disturbance" },
-      { label: "Visitor Desk", value: "1800-208-1414" },
+      { label: "Visitor Desk", value: "+91 93383 82999" },
     ],
   },
   "privacy-policy": {
@@ -105,7 +105,7 @@ export const INFO_PAGES = {
       },
       {
         heading: "External Reservation Portals",
-        body: "Links routing to external booking engines (such as bookodisha.com or ecotourodisha.com) are governed by their respective official privacy notices and terms of service.",
+        body: "Links routing to external reservation pages (such as odishavacations.com) are governed by their respective privacy notices and terms of service.",
       },
     ],
   },
@@ -130,21 +130,42 @@ export const INFO_PAGES = {
 
 export const CONTACT_INFO = {
   title: "Contact Us",
-  eyebrow: "Visitor Support & Department Desk",
-  subtitle: "Reach our travel facilitation desks, regional tourist offices, or toll-free helpline.",
+  eyebrow: "Odisha Vacations Services Pvt. Ltd.",
+  subtitle: "Reach our Bhubaneswar Head Office, Corporate Office, or travel assistance helpline.",
   heroImage: "/images/temple-city-heritage.jpg",
   headquarters: {
-    name: "Department of Tourism, Government of Odisha",
-    address: "Paryatan Bhawan, Lewis Road, Bhubaneswar – 751014, Odisha, India",
-    helpline: "1800-208-1414 (Toll-Free)",
-    phone: "+91-674-2432177",
-    email: "info@odishatourism.example",
-    hours: "Monday – Saturday, 10:00 AM – 5:30 PM IST",
+    name: "Odisha Vacations Services Pvt. Ltd.",
+    address:
+      "Head Office: Plot No - 308C, 2nd Floor, Upper ICICI Bank, Mahanee Complex, Chandrasekharpur, Bhubaneswar, Odisha 751016",
+    corporateAddress:
+      "Corporate Office: L/62, Nandan Enclave, Nandan Vihar, Patia, Bhubaneswar, Odisha 751024",
+    helpline: "+91 93383 82999",
+    phone: "+0674 2727999",
+    email: "booking@odishavacations.com",
+    hours: "Monday – Saturday, 10:00 AM – 7:00 PM IST",
   },
   regionalDesks: [
-    { city: "Bhubaneswar Airport Desk", detail: "Arrival Hall, BBI Airport", phone: "1800-208-1414" },
-    { city: "Puri Regional Office", detail: "Station Road, Puri", phone: "+91-6752-222664" },
-    { city: "Sambalpur Regional Office", detail: "Panthanivas Complex, Sambalpur", phone: "+91-663-2411282" },
-    { city: "Koraput Regional Office", detail: "District Tourism Desk, Koraput", phone: "+91-6852-250318" },
+    {
+      city: "Head Office — Chandrasekharpur",
+      detail:
+        "Plot No - 308C, 2nd Floor, Upper ICICI Bank, Mahanee Complex, Bhubaneswar 751016",
+      phone: "+91 93383 82999",
+    },
+    {
+      city: "Corporate Office — Patia",
+      detail:
+        "L/62, Nandan Enclave, Nandan Vihar, Patia, Bhubaneswar, Odisha 751024",
+      phone: "+0674 2727999",
+    },
+    {
+      city: "Booking & Tour Desk",
+      detail: "Custom Golden Triangle, Puri, Konark & Chilika Tour Packages",
+      phone: "booking@odishavacations.com",
+    },
+    {
+      city: "Online Portal",
+      detail: "Official Odisha Vacations Website",
+      phone: "www.odishavacations.com",
+    },
   ],
 };

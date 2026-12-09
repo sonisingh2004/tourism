@@ -25,13 +25,19 @@ export default function SectionHeading({
       <div className={isCentered ? "space-y-2.5" : "max-w-2xl space-y-2.5"}>
         {eyebrow ? (
           <div
-            className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${
+            className={`inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] ${
               isDark ? "text-brand-ochre" : "text-brand-primary"
             }`}
           >
             <span
               className={`h-[2px] w-6 ${
                 isDark ? "bg-brand-ochre" : "bg-brand-primary"
+              }`}
+              aria-hidden="true"
+            />
+            <span
+              className={`h-1.5 w-1.5 rotate-45 ${
+                isDark ? "bg-brand-ochre" : "bg-brand-gold"
               }`}
               aria-hidden="true"
             />

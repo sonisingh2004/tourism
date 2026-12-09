@@ -256,7 +256,7 @@ export const TRAVEL_GUIDES = [
     summary:
       "Travel with confidence using official tourism assistance counters, Blue Flag lifeguard flags, and registered transit services.",
     highlights: [
-      { label: "Tourism Helpline", value: "1800-208-1414 (Toll-Free Support)" },
+      { label: "Travel Helpline", value: "+91 93383 82999 / +0674 2727999" },
       { label: "Emergency Police / Fire / Med", value: "112 (Unified Emergency Response)" },
       { label: "Marine Safety", value: "Swim only inside flagged lifeguard corridors" },
       { label: "Boat Safety", value: "Always wear life jackets on Chilika & river safaris" },
@@ -279,17 +279,19 @@ export const TOURIST_SERVICES = [
     subtitle: "State & district tourism facilitation desks at airports, stations & heritage hubs",
     heroImage: "/images/temple-city-heritage.jpg",
     intro:
-      "Dedicated Odisha Tourism Reception Centres across major transit gateways and districts provide verified brochures, circuit maps, guide referrals, and hospitality support.",
+      "Dedicated Odisha Vacations & regional tourist reception desks across major transit gateways provide circuit maps, tour assistance, and hospitality support.",
     cards: [
       {
-        name: "Bhubaneswar Head Office & Paryatan Bhawan",
-        detail: "Lewis Road, Bhubaneswar — Mon–Sat, 10:00 AM – 5:30 PM",
-        contact: "+91-674-2432177",
+        name: "Odisha Vacations — Head Office (Chandrasekharpur)",
+        detail:
+          "Plot No - 308C, 2nd Floor, Upper ICICI Bank, Mahanee Complex, Bhubaneswar 751016",
+        contact: "+91 93383 82999",
       },
       {
-        name: "Biju Patnaik International Airport Desk",
-        detail: "Arrival Terminal, Bhubaneswar — 24x7 Flight Arrival Coverage",
-        contact: "1800-208-1414",
+        name: "Odisha Vacations — Corporate Office (Patia)",
+        detail:
+          "L/62, Nandan Enclave, Nandan Vihar, Patia, Bhubaneswar, Odisha 751024",
+        contact: "+0674 2727999",
       },
       {
         name: "Puri Tourist Reception Centre",
@@ -313,9 +315,9 @@ export const TOURIST_SERVICES = [
       "Choose registered destination management companies and specialized naturalists experienced in wildlife permits, Eastern Ghats logistics, and multilingual guiding.",
     cards: [
       {
-        name: "OTDC Package Tours Desk",
-        detail: "Daily Golden Triangle, Chilika & Custom Heritage Coaches",
-        contact: "bookodisha.com",
+        name: "Odisha Vacations Custom Tours Desk",
+        detail: "Daily Golden Triangle, Chilika, Tribal & Wildlife Package Tours",
+        contact: "odishavacations.com",
       },
       {
         name: "Coastal & Heritage Circuit Specialists",
@@ -375,9 +377,9 @@ export const TOURIST_SERVICES = [
       "Whether verifying permit timings, recovering lost property, or requesting immediate roadside assistance, state tourist support teams respond round the clock.",
     cards: [
       {
-        name: "Odisha Tourism Toll-Free Helpline",
-        detail: "Multilingual travel information & assistance desk",
-        contact: "1800-208-1414",
+        name: "Odisha Vacations Travel Helpline",
+        detail: "Dedicated tour planning, booking & assistance desk",
+        contact: "+91 93383 82999",
       },
       {
         name: "Unified Emergency Services",

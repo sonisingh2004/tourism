@@ -105,6 +105,49 @@ body {
   scrollbar-width: none;
 }
 
+/* Subtle heritage sandstone background dot/diamond texture */
+.bg-heritage-texture {
+  background-color: var(--surface-warm);
+  background-image: radial-gradient(rgba(184, 59, 29, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Editorial card hover lift & crisp gold accent */
+.card-editorial {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.card-editorial:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -12px rgba(15, 61, 94, 0.14);
+  border-color: rgba(201, 138, 44, 0.55);
+}
+
+/* Editorial 3D photo depth & understated frosted glass */
+.glass-surface-light {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass-surface-dark {
+  background: rgba(15, 22, 30, 0.48);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+
+.tilt-depth-layer {
+  transform: translateZ(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
+
 /* Custom Swiper overrides matching tourism editorial palette */
 .tourism-swiper .swiper-pagination-bullet {
   width: 10px;
