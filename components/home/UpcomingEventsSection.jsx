@@ -6,7 +6,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Badge from "@/components/ui/Badge";
 import EventCard from "@/components/cards/EventCard";
 import { KalingaBorderDivider, KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { EditorialReveal, ImageClipReveal, ParallaxMedia, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { ImageReveal, ParallaxMedia, SlideReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 export default function UpcomingEventsSection() {
   const leadEvent = EVENTS[0];
@@ -19,7 +19,7 @@ export default function UpcomingEventsSection() {
     >
       <KonarkWheelWatermark className="absolute -top-24 -right-24 h-80 w-80 text-brand-secondary opacity-[0.045]" />
       <div className="container-tourism relative z-10 space-y-11">
-        <EditorialReveal>
+        <SlideReveal from="left">
           <SectionHeading
             eyebrow="Cultural Highlights"
             title="Upcoming Events & Festivals"
@@ -27,20 +27,22 @@ export default function UpcomingEventsSection() {
             actionLabel="View All Events"
             actionHref="/events"
           />
-        </EditorialReveal>
+        </SlideReveal>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Spotlight Lead Event */}
-          <ImageClipReveal className="rounded-sm lg:col-span-5">
+          <SlideReveal from="left" className="rounded-sm lg:col-span-5">
             <article className="group relative flex h-full min-h-[450px] flex-col justify-between overflow-hidden rounded-sm border border-border-warm shadow-md">
             <ParallaxMedia className="absolute inset-0" strength={5}>
-              <Image
-                src={leadEvent.image}
-                alt={leadEvent.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
+              <ImageReveal className="absolute inset-0" delay={0.15}>
+                <Image
+                  src={leadEvent.image}
+                  alt={leadEvent.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </ImageReveal>
             </ParallaxMedia>
             <div className="overlay-editorial-bottom absolute inset-0" />
 
@@ -89,13 +91,13 @@ export default function UpcomingEventsSection() {
               </Link>
             </div>
           </article>
-          </ImageClipReveal>
+          </SlideReveal>
 
           {/* Horizontal List of Upcoming Events */}
           <StaggerGroup className="flex flex-col justify-between gap-4 lg:col-span-7">
-            {secondaryEvents.map((event) => (
-              <StaggerItem key={event.slug}>
-                <EventCard event={event} layout="horizontal" />
+            {secondaryEvents.map((event, idx) => (
+              <StaggerItem key={event.slug} x={48}>
+                <EventCard event={event} layout="horizontal" imageDelay={0.3 + idx * 0.12} />
               </StaggerItem>
             ))}
           </StaggerGroup>

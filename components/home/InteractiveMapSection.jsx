@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ODISHA_DISTRICTS, getDistrictById } from "@/data/odishaDistricts";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
-import { EditorialReveal } from "@/components/ui/MotionPrimitives";
+import { SlideReveal } from "@/components/ui/MotionPrimitives";
 import RegionTabs from "./explorer/RegionTabs";
 import DistrictCombobox from "./explorer/DistrictCombobox";
 import OdishaDistrictMap from "./explorer/OdishaDistrictMap";
@@ -77,8 +77,8 @@ export default function InteractiveMapSection({ embedded = false }) {
       <div className="relative z-30 border-b border-border-warm bg-surface-card px-4 py-3.5 sm:px-6 sm:py-4">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div className="min-w-0 space-y-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
-              Filter the atlas by region
+            <p className="text-xs font-medium text-ink-muted">
+              Filter by region
             </p>
             <RegionTabs
               value={regionFilter}
@@ -88,7 +88,7 @@ export default function InteractiveMapSection({ embedded = false }) {
           </div>
 
           <div className="w-full space-y-1.5 xl:w-[22rem]">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
+            <p className="text-xs font-medium text-ink-muted">
               {regionFilter === "all"
                 ? "Search all 30 districts"
                 : "Search districts in this region"}
@@ -104,8 +104,8 @@ export default function InteractiveMapSection({ embedded = false }) {
       </div>
 
       {/* Connected map + editorial district/weather explorer */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 xl:items-start">
-        <div className="bg-surface-warm xl:sticky xl:top-24 xl:col-span-7">
+      <div className="grid grid-cols-1 xl:grid-cols-12 xl:items-stretch">
+        <div className="bg-surface-warm xl:col-span-7">
           <OdishaDistrictMap
             selectedId={selectedDistrict.id}
             hoveredId={hoveredId}
@@ -171,80 +171,66 @@ export default function InteractiveMapSection({ embedded = false }) {
                 onRetry={retryWeather}
               />
 
-              {/* Editorial places showcase with site-specific weather */}
-              <div className="space-y-3.5 p-4 sm:p-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-ink-subtle">
-                    Featured Places in {selectedDistrict.name}
-                  </h4>
-                  <span className="text-[10px] text-ink-subtle">
-                    Weather shown per destination site
-                  </span>
-                </div>
-
-                {selectedDistrict.places.length > 0 ? (
-                  <div className="space-y-3.5">
-                    <AttractionShowcaseCard
-                      place={selectedDistrict.places[0]}
-                      districtName={selectedDistrict.name}
-                      weather={weatherData?.placesWeather?.[0] || null}
-                      weatherStatus={weatherStatus}
-                      index={0}
-                      variant="lead"
-                    />
-
-                    {selectedDistrict.places.length > 1 ? (
-                      <div
-                        className={
-                          selectedDistrict.places.length === 2
-                            ? "space-y-3.5"
-                            : "grid grid-cols-1 gap-3.5 sm:grid-cols-2"
-                        }
-                      >
-                        {selectedDistrict.places.slice(1).map((place, offset) => {
-                          const idx = offset + 1;
-                          return (
-                            <AttractionShowcaseCard
-                              key={place.name}
-                              place={place}
-                              districtName={selectedDistrict.name}
-                              weather={weatherData?.placesWeather?.[idx] || null}
-                              weatherStatus={weatherStatus}
-                              index={idx}
-                              variant={
-                                selectedDistrict.places.length === 2
-                                  ? "split"
-                                  : "grid"
-                              }
-                            />
-                          );
-                        })}
-                      </div>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div>
-
-              {/* District footer */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-warm bg-surface-warm px-5 py-4">
-                <Button
-                  href={`/regions/${selectedDistrict.region}`}
-                  variant="primary"
-                  size="sm"
-                >
-                  <span>Explore {selectedDistrict.regionLabel}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Button>
-                <Link
-                  href="/tourist-places"
-                  className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-secondary transition-colors hover:text-brand-primary"
-                >
-                  All Tourist Places →
-                </Link>
-              </div>
             </motion.div>
           </AnimatePresence>
         </div>
+      </div>
+
+      <div className="border-t border-border-warm">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedDistrict.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+          >
+            {/* Featured places for the selected district */}
+            <div className="space-y-3.5 p-4 sm:p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 className="text-sm font-semibold text-foreground">
+                  Featured places in {selectedDistrict.name}
+                </h4>
+                <span className="text-[11px] text-ink-subtle">
+                  Live weather at each site
+                </span>
+              </div>
+
+              {selectedDistrict.places.length > 0 ? (
+                <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:-mx-5 sm:px-5">
+                  {selectedDistrict.places.map((place, idx) => (
+                    <AttractionShowcaseCard
+                      key={place.name}
+                      place={place}
+                      districtName={selectedDistrict.name}
+                      weather={weatherData?.placesWeather?.[idx] || null}
+                      weatherStatus={weatherStatus}
+                      index={idx}
+                    />
+                  ))}
+                </div>
+              ) : null}
+            </div>
+
+            {/* District footer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-warm bg-surface-warm px-5 py-4">
+              <Button
+                href={`/regions/${selectedDistrict.region}`}
+                variant="primary"
+                size="sm"
+              >
+                <span>Explore {selectedDistrict.regionLabel}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+              <Link
+                href="/tourist-places"
+                className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-secondary transition-colors hover:text-brand-primary"
+              >
+                All Tourist Places →
+              </Link>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );
@@ -256,7 +242,7 @@ export default function InteractiveMapSection({ embedded = false }) {
   return (
     <section className="section-padding bg-background">
       <div className="container-tourism space-y-9">
-        <EditorialReveal>
+        <SlideReveal from="left">
           <SectionHeading
             eyebrow="Odisha Travel & Weather Explorer"
             title="Explore Odisha, District by District"
@@ -264,8 +250,10 @@ export default function InteractiveMapSection({ embedded = false }) {
             actionLabel="Open Full Tourist Map"
             actionHref="/travel-guides/tourist-map"
           />
-        </EditorialReveal>
-        {content}
+        </SlideReveal>
+        <SlideReveal from="up" delay={0.1}>
+          {content}
+        </SlideReveal>
       </div>
     </section>
   );

@@ -23,17 +23,19 @@ export default function HomePage() {
     <>
       <HeroSlider />
       <AnnouncementTicker />
-      <UpcomingEventsSection />
-      <DestinationDiscoverySection />
-      <TrendingDestinationsSection />
-      <CuratedExperiencesSection />
-      <CategoryDiscoverySection />
-      <RegionalExplorerSection />
-      <InteractiveMapSection />
-      <CulturalCalendarSection />
-      <SocialGallerySection />
-      <StoriesBlogsSection />
-      <NewsletterSection />
+      <div className="overflow-x-clip">
+        <UpcomingEventsSection />
+        <DestinationDiscoverySection />
+        <TrendingDestinationsSection />
+        <CuratedExperiencesSection />
+        <CategoryDiscoverySection />
+        <RegionalExplorerSection />
+        <InteractiveMapSection />
+        <CulturalCalendarSection />
+        <SocialGallerySection />
+        <StoriesBlogsSection />
+        <NewsletterSection />
+      </div>
     </>
   );
 }

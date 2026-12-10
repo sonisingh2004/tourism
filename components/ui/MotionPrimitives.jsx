@@ -161,6 +161,62 @@ export function ImageClipReveal({
   );
 }
 
+/**
+ * Fades an image in with a settling zoom. Replays each time the image scrolls
+ * back into view. Avoids clip-path so the image stays observable and loads.
+ */
+export function ImageReveal({ children, className = "", delay = 0, amount = 0.25 }) {
+  const reduced = useReducedMotion();
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 1.12 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ amount }}
+      transition={{ duration: 1.1, delay, ease: EASE_EDITORIAL }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Slides a block in from the chosen side once, the first time it enters view.
+ */
+export function SlideReveal({
+  children,
+  className = "",
+  from = "left",
+  distance = 56,
+  delay = 0,
+  duration = 0.9,
+  amount = 0.2,
+}) {
+  const reduced = useReducedMotion();
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+  const offset = {
+    left: { x: -distance, y: 0 },
+    right: { x: distance, y: 0 },
+    up: { x: 0, y: distance },
+  }[from];
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.97, ...offset }}
+      whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount }}
+      transition={{ duration, delay, ease: EASE_EDITORIAL }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export function ParallaxHeroMedia({ children, className = "", strength = 10 }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();

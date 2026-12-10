@@ -3,7 +3,7 @@ import { CalendarDays, Sparkles } from "lucide-react";
 import { CULTURAL_CALENDAR } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { KalingaBorderDivider, KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { EditorialReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { SlideReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 const QUARTER_ACCENTS = [
   "border-t-brand-secondary",
@@ -17,7 +17,7 @@ export default function CulturalCalendarSection() {
     <section className="section-padding bg-heritage-texture relative overflow-hidden border-y border-border-warm">
       <KonarkWheelWatermark className="absolute -bottom-20 -right-20 h-72 w-72 text-brand-gold opacity-[0.07]" />
       <div className="container-tourism relative z-10 space-y-11">
-        <EditorialReveal>
+        <SlideReveal from="left">
           <SectionHeading
             eyebrow="Year-Round Celebrations"
             title="Festival & Cultural Calendar"
@@ -25,7 +25,7 @@ export default function CulturalCalendarSection() {
             actionLabel="Full Events Guide"
             actionHref="/events"
           />
-        </EditorialReveal>
+        </SlideReveal>
 
         {/* Editorial Seasonal Timeline */}
         <div className="relative">
@@ -37,7 +37,7 @@ export default function CulturalCalendarSection() {
 
           <StaggerGroup className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {CULTURAL_CALENDAR.map((slot, idx) => (
-              <StaggerItem key={slot.month} className="space-y-4">
+              <StaggerItem key={slot.month} className="space-y-4" x={idx % 2 === 0 ? -48 : 48}>
                 {/* Timeline Node */}
                 <div className="relative hidden items-center gap-3 xl:flex">
                   <span className="z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border-warm bg-background font-mono text-xs font-semibold text-brand-secondary shadow-xs">

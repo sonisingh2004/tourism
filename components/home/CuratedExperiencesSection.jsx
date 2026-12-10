@@ -9,7 +9,7 @@ import { EXPERIENCES } from "@/data/experiences";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { EditorialReveal } from "@/components/ui/MotionPrimitives";
+import { SlideReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 export default function CuratedExperiencesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -19,7 +19,7 @@ export default function CuratedExperiencesSection() {
     <section className="section-padding relative overflow-hidden bg-brand-secondary-dark text-background">
       <KonarkWheelWatermark className="absolute -bottom-28 -left-24 h-96 w-96 text-brand-ochre opacity-[0.055]" />
       <div className="container-tourism relative z-10 space-y-11">
-        <EditorialReveal>
+        <SlideReveal from="left">
           <SectionHeading
             eyebrow="Curated Journeys"
             title="Experiences That Define Odisha"
@@ -28,53 +28,54 @@ export default function CuratedExperiencesSection() {
             actionHref="/experiences"
             theme="dark"
           />
-        </EditorialReveal>
+        </SlideReveal>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Interactive Experience Index */}
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          <StaggerGroup className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             {EXPERIENCES.map((exp, idx) => {
               const isSelected = idx === activeIndex;
               return (
-                <button
-                  key={exp.slug}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className={`group flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? "border-brand-ochre/65 border-l-4 border-l-brand-ochre bg-white/10 text-background"
-                      : "border-white/10 bg-white/[0.03] text-background/75 hover:translate-x-0.5 hover:border-white/25 hover:bg-white/[0.07] hover:text-background"
-                  }`}
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span
-                      className={`font-mono text-xs font-semibold ${
-                        isSelected ? "text-brand-ochre" : "text-background/45"
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <div>
-                      <p className="font-serif text-lg font-semibold leading-snug">
-                        {exp.title}
-                      </p>
-                      <p className="text-[11px] text-background/55">{exp.eyebrow}</p>
-                    </div>
-                  </div>
-                  <ArrowRight
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                <StaggerItem key={exp.slug} x={idx % 2 === 0 ? -48 : 48}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`group flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-all duration-300 cursor-pointer ${
                       isSelected
-                        ? "translate-x-0 text-brand-ochre"
-                        : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                        ? "border-brand-ochre/65 border-l-4 border-l-brand-ochre bg-white/10 text-background"
+                        : "border-white/10 bg-white/[0.03] text-background/75 hover:translate-x-0.5 hover:border-white/25 hover:bg-white/[0.07] hover:text-background"
                     }`}
-                  />
-                </button>
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span
+                        className={`font-mono text-xs font-semibold ${
+                          isSelected ? "text-brand-ochre" : "text-background/45"
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <div>
+                        <p className="font-serif text-lg font-semibold leading-snug">
+                          {exp.title}
+                        </p>
+                        <p className="text-[11px] text-background/55">{exp.eyebrow}</p>
+                      </div>
+                    </div>
+                    <ArrowRight
+                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                        isSelected
+                          ? "translate-x-0 text-brand-ochre"
+                          : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                      }`}
+                    />
+                  </button>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
 
           {/* Spotlight Stage */}
-          <div className="lg:col-span-7">
+          <SlideReveal from="right" delay={0.1} className="lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeExp.slug}
@@ -139,7 +140,7 @@ export default function CuratedExperiencesSection() {
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </SlideReveal>
         </div>
       </div>
     </section>

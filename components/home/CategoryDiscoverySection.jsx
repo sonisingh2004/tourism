@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { DESTINATIONS } from "@/data/destinations";
 import { DESTINATION_CATEGORY_TABS } from "@/data/categories";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { EditorialReveal } from "@/components/ui/MotionPrimitives";
+import { SlideReveal } from "@/components/ui/MotionPrimitives";
 
 export default function CategoryDiscoverySection() {
   const [activeTab, setActiveTab] = useState("all");
@@ -21,7 +21,7 @@ export default function CategoryDiscoverySection() {
   return (
     <section className="section-padding bg-background">
       <div className="container-tourism space-y-9">
-        <EditorialReveal>
+        <SlideReveal from="left">
           <SectionHeading
             eyebrow="Curated Index"
             title="Explore Destinations by Category"
@@ -29,7 +29,7 @@ export default function CategoryDiscoverySection() {
             actionLabel="View Full Directory"
             actionHref="/destinations"
           />
-        </EditorialReveal>
+        </SlideReveal>
 
         {/* Refined Underline Category Tabs */}
         <div
@@ -66,6 +66,7 @@ export default function CategoryDiscoverySection() {
         </div>
 
         {/* Distinct Compact 2-Column Editorial Index Layout */}
+        <SlideReveal from="up" delay={0.12}>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -138,6 +139,7 @@ export default function CategoryDiscoverySection() {
             ))}
           </motion.div>
         </AnimatePresence>
+        </SlideReveal>
       </div>
     </section>
   );

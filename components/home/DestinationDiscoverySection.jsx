@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DISCOVERY_FEATURED_BLOCKS } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
 import TiltPhotoFrame from "@/components/ui/TiltPhotoFrame";
-import { EditorialReveal, ImageClipReveal, ParallaxMedia } from "@/components/ui/MotionPrimitives";
+import { ParallaxMedia, SlideReveal } from "@/components/ui/MotionPrimitives";
 
 export default function DestinationDiscoverySection() {
   const [primaryBlock, secondBlock, thirdBlock, fourthBlock] =
@@ -13,7 +13,7 @@ export default function DestinationDiscoverySection() {
   return (
     <section className="section-padding bg-background">
       <div className="container-tourism space-y-11">
-        <EditorialReveal>
+        <SlideReveal from="left">
           <SectionHeading
             eyebrow="Discover Odisha"
             title="Landscapes Carved by Time & Coastline"
@@ -21,12 +21,12 @@ export default function DestinationDiscoverySection() {
             actionLabel="Explore All Themes"
             actionHref="/destinations"
           />
-        </EditorialReveal>
+        </SlideReveal>
 
         {/* Editorial Asymmetric Mosaic */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left Tall Feature */}
-          <ImageClipReveal className="rounded-sm lg:col-span-5">
+          <SlideReveal from="left" className="rounded-sm lg:col-span-5">
             <TiltPhotoFrame
               maxTilt={3.2}
               className="h-full overflow-hidden rounded-sm border border-border-warm shadow-sm"
@@ -63,12 +63,12 @@ export default function DestinationDiscoverySection() {
                 </div>
               </Link>
             </TiltPhotoFrame>
-          </ImageClipReveal>
+          </SlideReveal>
 
           {/* Right Staggered Grid */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
             {/* Wide Top Card */}
-            <ImageClipReveal delay={0.08} className="rounded-sm sm:col-span-2">
+            <SlideReveal from="right" delay={0.1} className="rounded-sm sm:col-span-2">
               <TiltPhotoFrame
                 maxTilt={2.8}
                 className="overflow-hidden rounded-sm border border-border-warm shadow-sm"
@@ -105,46 +105,51 @@ export default function DestinationDiscoverySection() {
                   </div>
                 </Link>
               </TiltPhotoFrame>
-            </ImageClipReveal>
+            </SlideReveal>
 
             {/* Bottom Two Cards */}
             {[thirdBlock, fourthBlock].map((block, idx) => (
-              <ImageClipReveal key={block.id} delay={0.12 + idx * 0.06} className="rounded-sm">
-              <TiltPhotoFrame
-                maxTilt={3.6}
-                className="overflow-hidden rounded-sm border border-border-warm shadow-sm"
+              <SlideReveal
+                key={block.id}
+                from={idx === 0 ? "left" : "right"}
+                delay={0.2 + idx * 0.12}
+                className="rounded-sm"
               >
-                <Link
-                  href={block.href}
-                  className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-sm"
+                <TiltPhotoFrame
+                  maxTilt={3.6}
+                  className="overflow-hidden rounded-sm border border-border-warm shadow-sm"
                 >
-                  <Image
-                    src={block.image}
-                    alt={block.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 28vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="overlay-editorial-bottom absolute inset-0" />
-                  <div className="glass-surface-dark tilt-depth-layer relative z-10 m-3.5 space-y-1.5 rounded-sm border border-white/18 p-4 text-background">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-ochre">
-                        {block.tag}
-                      </span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-white/15 transition-colors group-hover:bg-brand-primary">
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </span>
+                  <Link
+                    href={block.href}
+                    className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-sm"
+                  >
+                    <Image
+                      src={block.image}
+                      alt={block.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 28vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="overlay-editorial-bottom absolute inset-0" />
+                    <div className="glass-surface-dark tilt-depth-layer relative z-10 m-3.5 space-y-1.5 rounded-sm border border-white/18 p-4 text-background">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-ochre">
+                          {block.tag}
+                        </span>
+                        <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-white/15 transition-colors group-hover:bg-brand-primary">
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+                      <h3 className="font-serif text-xl font-semibold leading-snug">
+                        {block.title}
+                      </h3>
+                      <p className="line-clamp-2 text-xs leading-relaxed text-background/85">
+                        {block.description}
+                      </p>
                     </div>
-                    <h3 className="font-serif text-xl font-semibold leading-snug">
-                      {block.title}
-                    </h3>
-                    <p className="line-clamp-2 text-xs leading-relaxed text-background/85">
-                      {block.description}
-                    </p>
-                  </div>
-                </Link>
-              </TiltPhotoFrame>
-              </ImageClipReveal>
+                  </Link>
+                </TiltPhotoFrame>
+              </SlideReveal>
             ))}
           </div>
         </div>

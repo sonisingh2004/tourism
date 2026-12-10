@@ -108,40 +108,34 @@ export default function OdishaDistrictMap({
     <div
       className={
         embeddedInFrame
-          ? "bg-surface-warm"
+          ? "flex h-full flex-col bg-surface-warm"
           : "overflow-hidden rounded-sm border border-border-warm bg-surface-warm shadow-[0_20px_50px_-38px_rgba(18,33,28,0.55)]"
       }
     >
-      {/* Map top control strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-warm bg-background/65 px-4 py-3 sm:px-6">
-        <span className="inline-flex items-center gap-2 text-[11px] font-medium text-brand-secondary">
-          <Compass className="h-4 w-4 text-brand-primary" />
-          <span className="hidden sm:inline">
-            Click any of Odisha&apos;s 30 districts to explore live weather &amp; sights
-          </span>
-          <span className="sm:hidden">Tap any district on the map</span>
-        </span>
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={hoveredDistrict?.id || selectedDistrict.id}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{
-              duration: reduced ? 0 : 0.18,
-              ease: EASE_EDITORIAL,
-            }}
-            className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border-warm bg-surface-card px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.02em] text-brand-secondary"
-          >
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />
-            <span className="truncate">{statusLabel}</span>
-          </motion.span>
-        </AnimatePresence>
-      </div>
-
       {/* Cartographic Relief Stage */}
-      <div className="relative overflow-hidden bg-[radial-gradient(ellipse_at_45%_42%,#FAF7F0_0%,#EDE7D8_70%,#E4DEC9_100%)] px-1.5 pb-2 pt-3 sm:px-4 sm:pb-4 sm:pt-4">
+      <div className="relative flex flex-1 flex-col justify-center overflow-hidden bg-[radial-gradient(ellipse_at_45%_42%,#FAF7F0_0%,#EDE7D8_70%,#E4DEC9_100%)] px-1.5 pb-2 pt-3 sm:px-4 sm:pb-4 sm:pt-4">
+        <div className="pointer-events-none absolute left-3 top-3 z-10 max-w-[70%] sm:left-5 sm:top-5">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={hoveredDistrict?.id || selectedDistrict.id}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{
+                duration: reduced ? 0 : 0.18,
+                ease: EASE_EDITORIAL,
+              }}
+              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border-warm bg-surface-card/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-brand-secondary shadow-sm"
+            >
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />
+              <span className="truncate">{statusLabel}</span>
+            </motion.span>
+          </AnimatePresence>
+          <p className="mt-2 hidden items-center gap-1.5 text-[11px] text-ink-muted sm:inline-flex">
+            <Compass className="h-3.5 w-3.5 text-brand-primary" />
+            Click any district to explore its weather and sights
+          </p>
+        </div>
         {/* Soft horizon studio glow */}
         <div
           aria-hidden="true"
@@ -168,7 +162,7 @@ export default function OdishaDistrictMap({
           <svg
             viewBox="0 -22 1000 872"
             preserveAspectRatio="xMidYMid meet"
-            className="h-auto w-full select-none overflow-visible"
+            className="mx-auto h-auto w-full max-w-[640px] select-none overflow-visible"
             role="group"
             aria-label="Interactive 3D raised-relief district map of Odisha with all 30 districts"
           >
@@ -343,8 +337,8 @@ export default function OdishaDistrictMap({
                 <path
                   key={`slab-deep-${district.id}`}
                   d={district.path}
-                  fill="#15352B"
-                  stroke="#15352B"
+                  fill="#1F4036"
+                  stroke="#1F4036"
                   strokeWidth="2.4"
                   strokeLinejoin="round"
                 />
@@ -428,17 +422,17 @@ export default function OdishaDistrictMap({
               );
             })}
 
-            {/* District Labels on the flat surface (skip hovered & selected; they render lifted below) */}
+            {/* Region labels show only while a region is filtered; hovered and selected districts render lifted below */}
             <g className="hidden md:block" style={{ pointerEvents: "none" }}>
               {ODISHA_DISTRICTS.map((district) => {
                 if (
+                  regionFilter === "all" ||
+                  district.region !== regionFilter ||
                   district.id === selectedDistrict.id ||
                   district.id === hoveredDistrict?.id
                 ) {
                   return null;
                 }
-                const isDimmed =
-                  regionFilter !== "all" && district.region !== regionFilter;
 
                 return (
                   <text
@@ -454,7 +448,7 @@ export default function OdishaDistrictMap({
                     stroke="#FBF8F1"
                     strokeWidth="2.8"
                     paintOrder="stroke"
-                    opacity={isDimmed ? 0.25 : 0.92}
+                    opacity={0.92}
                   >
                     {shortName(district.name)}
                   </text>

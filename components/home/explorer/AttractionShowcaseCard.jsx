@@ -90,9 +90,9 @@ function AttractionWeatherSummary({
           type="button"
           aria-expanded={expanded}
           onClick={onToggleExpand}
-          className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-secondary transition-colors hover:text-brand-primary cursor-pointer"
+          className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-secondary transition-colors hover:text-brand-primary cursor-pointer"
         >
-          <span>{expanded ? "Hide" : "Site Info"}</span>
+          <span>{expanded ? "Hide" : "Site info"}</span>
           <ChevronDown
             className={`h-3 w-3 transition-transform duration-200 ${
               expanded ? "rotate-180" : ""
@@ -110,7 +110,7 @@ function AttractionWeatherSummary({
             transition={{ duration: reduced ? 0 : 0.2, ease: EASE_EDITORIAL }}
             className="overflow-hidden"
           >
-            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-sm border border-border-warm bg-surface-warm/75 px-2.5 py-2 text-[10.5px] text-ink-muted tabular-nums">
+            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-sm border border-border-warm bg-surface-warm/75 px-2.5 py-2 text-[11px] text-ink-muted tabular-nums">
               <span className="inline-flex items-center gap-1">
                 <Thermometer className="h-3 w-3 text-brand-primary" />
                 Feels {formatTemp(current.feelsLikeC)}
@@ -141,48 +141,32 @@ export default function AttractionShowcaseCard({
   weather,
   weatherStatus,
   index = 0,
-  variant = "grid", // "lead" | "split" | "grid"
 }) {
   const [expanded, setExpanded] = useState(false);
   const reduced = useReducedMotion();
 
   const current = weather?.current;
-  const isLead = variant === "lead";
-  const isSplit = variant === "split";
 
   return (
     <motion.article
-      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, x: 16 }}
+      animate={{ opacity: 1, x: 0 }}
       transition={{
         duration: reduced ? 0 : 0.34,
         delay: reduced ? 0 : index * 0.06,
         ease: EASE_EDITORIAL,
       }}
-      className={`group flex flex-col overflow-hidden rounded-sm border border-border-warm bg-background/60 transition-colors hover:border-brand-primary/50 ${
-        isSplit ? "sm:flex-row" : ""
-      }`}
+      className="group flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-sm border border-border-warm bg-background/70 transition-colors hover:border-brand-primary/50"
     >
-      {/* Prominent editorial photography */}
       <Link
         href={place.href}
-        className={`relative block shrink-0 overflow-hidden bg-surface-warm ${
-          isLead
-            ? "aspect-[16/9] w-full"
-            : isSplit
-              ? "aspect-[16/10] w-full sm:aspect-auto sm:w-44"
-              : "aspect-[16/10] w-full"
-        }`}
+        className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-surface-warm"
       >
         <Image
           src={place.image}
           alt={`${place.name} in ${districtName}`}
           fill
-          sizes={
-            isLead
-              ? "(max-width: 1280px) 100vw, 520px"
-              : "(max-width: 640px) 100vw, 260px"
-          }
+          sizes="(max-width: 640px) 80vw, 280px"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />
         <span
@@ -190,12 +174,10 @@ export default function AttractionShowcaseCard({
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
         />
 
-        {/* Category label over photography */}
-        <span className="absolute left-3 top-3 rounded-full bg-surface-dark/80 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-background backdrop-blur-xs">
+        <span className="absolute left-3 top-3 rounded-full bg-surface-dark/80 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-background backdrop-blur-xs">
           {place.category}
         </span>
 
-        {/* Distinct attraction-site live temperature badge */}
         {current ? (
           <span
             title={`Live weather at ${place.name}`}
@@ -211,31 +193,20 @@ export default function AttractionShowcaseCard({
         ) : null}
       </Link>
 
-      {/* Editorial content */}
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-medium text-ink-muted">
-            <span className="inline-flex items-center gap-1">
-              <Calendar className="h-3 w-3 text-brand-primary" />
-              Best: {place.bestTime}
-            </span>
-          </div>
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted">
+            <Calendar className="h-3 w-3 text-brand-primary" />
+            Best {place.bestTime}
+          </span>
 
           <Link href={place.href} className="mt-1 block">
-            <h4
-              className={`font-serif font-semibold leading-snug text-foreground transition-colors group-hover:text-brand-primary ${
-                isLead ? "text-xl" : "text-lg"
-              }`}
-            >
+            <h4 className="font-serif text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-brand-primary">
               {place.name}
             </h4>
           </Link>
 
-          <p
-            className={`mt-1 text-xs leading-relaxed text-ink-muted ${
-              isLead ? "line-clamp-2" : "line-clamp-3"
-            }`}
-          >
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">
             {place.description}
           </p>
 
@@ -250,9 +221,9 @@ export default function AttractionShowcaseCard({
 
         <Link
           href={place.href}
-          className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary transition-colors hover:text-brand-primary"
+          className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-secondary transition-colors hover:text-brand-primary"
         >
-          <span>Explore Destination</span>
+          <span>View destination</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
         </Link>
       </div>

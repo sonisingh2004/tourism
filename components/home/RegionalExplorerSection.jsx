@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { REGIONS } from "@/data/categories";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
-import { EditorialReveal } from "@/components/ui/MotionPrimitives";
+import { SlideReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 export default function RegionalExplorerSection() {
   const [selectedSlug, setSelectedSlug] = useState(REGIONS[0].slug);
@@ -17,7 +17,7 @@ export default function RegionalExplorerSection() {
   return (
     <section className="section-padding border-t border-border-warm bg-surface-warm">
       <div className="container-tourism space-y-9">
-        <EditorialReveal>
+        <SlideReveal from="left">
           <SectionHeading
             eyebrow="Regional Navigation"
             title="Five Regions, Thirty Districts"
@@ -25,48 +25,52 @@ export default function RegionalExplorerSection() {
             actionLabel="Explore All Places"
             actionHref="/tourist-places"
           />
-        </EditorialReveal>
+        </SlideReveal>
 
         {/* Region Selector Strip */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <StaggerGroup className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {REGIONS.map((region, idx) => {
             const active = region.slug === activeRegion.slug;
             return (
-              <button
+              <StaggerItem
                 key={region.slug}
-                type="button"
-                onClick={() => setSelectedSlug(region.slug)}
-                className={`rounded-sm border p-3.5 text-left transition-all duration-300 cursor-pointer sm:p-4 ${
-                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
-                } ${
-                  active
-                    ? "border-brand-secondary bg-brand-secondary text-background shadow-sm"
-                    : "border-border-warm bg-background text-foreground hover:-translate-y-0.5 hover:border-brand-primary/60 hover:shadow-sm"
-                }`}
+                x={idx % 2 === 0 ? -40 : 40}
+                className={`h-full ${idx === 4 ? "col-span-2 sm:col-span-1" : ""}`}
               >
-                <span
-                  className={`font-mono text-[10px] font-semibold uppercase tracking-widest ${
-                    active ? "text-brand-ochre" : "text-ink-subtle"
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlug(region.slug)}
+                  className={`h-full w-full rounded-sm border p-3.5 text-left transition-all duration-300 cursor-pointer sm:p-4 ${
+                    active
+                      ? "border-brand-secondary bg-brand-secondary text-background shadow-sm"
+                      : "border-border-warm bg-background text-foreground hover:-translate-y-0.5 hover:border-brand-primary/60 hover:shadow-sm"
                   }`}
                 >
-                  0{idx + 1}
-                </span>
-                <p className="mt-0.5 font-serif text-lg font-semibold sm:text-xl">
-                  {region.name}
-                </p>
-                <p
-                  className={`mt-0.5 text-[11px] ${
-                    active ? "text-background/75" : "text-ink-muted"
-                  }`}
-                >
-                  {region.districts.length} Key Districts
-                </p>
-              </button>
+                  <span
+                    className={`font-mono text-[10px] font-semibold uppercase tracking-widest ${
+                      active ? "text-brand-ochre" : "text-ink-subtle"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <p className="mt-0.5 font-serif text-lg font-semibold sm:text-xl">
+                    {region.name}
+                  </p>
+                  <p
+                    className={`mt-0.5 text-[11px] ${
+                      active ? "text-background/75" : "text-ink-muted"
+                    }`}
+                  >
+                    {region.districts.length} Key Districts
+                  </p>
+                </button>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
 
         {/* Region Detail Card with Smooth Transition */}
+        <SlideReveal from="right" delay={0.1}>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeRegion.slug}
@@ -154,6 +158,7 @@ export default function RegionalExplorerSection() {
             </div>
           </motion.div>
         </AnimatePresence>
+        </SlideReveal>
       </div>
     </section>
   );

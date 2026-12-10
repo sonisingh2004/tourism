@@ -39,7 +39,10 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${dmSans.variable} ${cormorant.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground selection:bg-brand-secondary selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="flex min-h-full flex-col bg-background text-foreground selection:bg-brand-secondary selection:text-white"
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-sm focus:bg-brand-secondary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-background focus:shadow-lg focus:outline-2 focus:outline-brand-gold"

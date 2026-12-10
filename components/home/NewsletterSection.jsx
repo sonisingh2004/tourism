@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { EditorialReveal } from "@/components/ui/MotionPrimitives";
+import { SlideReveal } from "@/components/ui/MotionPrimitives";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -30,9 +30,8 @@ export default function NewsletterSection() {
     >
       <KonarkWheelWatermark className="absolute -top-20 -right-16 h-72 w-72 text-brand-ochre opacity-[0.08]" />
       <div className="container-tourism relative z-10">
-        <EditorialReveal>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-6">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <SlideReveal from="left" className="space-y-3 lg:col-span-6">
             <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-ochre">
               <Mail className="h-4 w-4" />
               <span>Seasonal Dispatch</span>
@@ -44,9 +43,9 @@ export default function NewsletterSection() {
               Stay updated on upcoming cultural festivals, migratory bird arrivals,
               and curated heritage trails across Odisha.
             </p>
-          </div>
+          </SlideReveal>
 
-          <div className="lg:col-span-6">
+          <SlideReveal from="right" delay={0.12} className="lg:col-span-6">
             {subscribedEmail ? (
               <div className="flex flex-col gap-3 rounded-sm border border-brand-ochre/35 bg-white/10 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
@@ -101,9 +100,8 @@ export default function NewsletterSection() {
                 )}
               </form>
             )}
-          </div>
-          </div>
-        </EditorialReveal>
+          </SlideReveal>
+        </div>
       </div>
     </section>
   );
