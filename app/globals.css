@@ -187,6 +187,43 @@ body {
   will-change: transform;
 }
 
+/* Continuous, transform-only cinematic drift for hero video and page imagery */
+@keyframes kenburns-drift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.075);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns-drift 30s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  will-change: transform;
+}
+
+.animate-kenburns-slow {
+  animation: kenburns-drift 44s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes map-marker-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.map-marker-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-marker-ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @keyframes gentle-float {
   0%, 100% { transform: translateY(0); opacity: 0.75; }
   50% { transform: translateY(4px); opacity: 1; }
@@ -221,7 +258,10 @@ textarea:focus-visible {
   }
   .animate-ticker,
   .animate-hero-zoom,
-  .animate-gentle-float {
+  .animate-gentle-float,
+  .animate-kenburns,
+  .animate-kenburns-slow,
+  .map-marker-ping {
     animation: none !important;
   }
 }

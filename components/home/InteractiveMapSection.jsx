@@ -242,15 +242,13 @@ export default function InteractiveMapSection({ embedded = false }) {
   return (
     <section className="section-padding bg-background">
       <div className="container-tourism space-y-9">
-        <SlideReveal from="left">
-          <SectionHeading
-            eyebrow="Odisha Travel & Weather Explorer"
-            title="Explore Odisha, District by District"
-            subtitle="Select any of Odisha's 30 districts on the living map to inspect live local weather, 24-hour and 3-day forecasts, and curated attractions."
-            actionLabel="Open Full Tourist Map"
-            actionHref="/travel-guides/tourist-map"
-          />
-        </SlideReveal>
+        <SectionHeading
+          eyebrow="Odisha Travel & Weather Explorer"
+          title="Explore Odisha, District by District"
+          subtitle="Select any of Odisha's 30 districts on the living map to inspect live local weather, 24-hour and 3-day forecasts, and curated attractions."
+          actionLabel="Open Full Tourist Map"
+          actionHref="/travel-guides/tourist-map"
+        />
         <SlideReveal from="up" delay={0.1}>
           {content}
         </SlideReveal>

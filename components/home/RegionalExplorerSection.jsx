@@ -17,15 +17,13 @@ export default function RegionalExplorerSection() {
   return (
     <section className="section-padding border-t border-border-warm bg-surface-warm">
       <div className="container-tourism space-y-9">
-        <SlideReveal from="left">
-          <SectionHeading
-            eyebrow="Regional Navigation"
-            title="Five Regions, Thirty Districts"
-            subtitle="Plan seamlessly across Odisha's coastal East, temple-studded Central, forested North, handloom West, and highland South."
-            actionLabel="Explore All Places"
-            actionHref="/tourist-places"
-          />
-        </SlideReveal>
+        <SectionHeading
+          eyebrow="Regional Navigation"
+          title="Five Regions, Thirty Districts"
+          subtitle="Plan seamlessly across Odisha's coastal East, temple-studded Central, forested North, handloom West, and highland South."
+          actionLabel="Explore All Places"
+          actionHref="/tourist-places"
+        />
 
         {/* Region Selector Strip */}
         <StaggerGroup className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -81,7 +79,12 @@ export default function RegionalExplorerSection() {
             className="grid grid-cols-1 overflow-hidden rounded-sm border border-border-warm bg-surface-card shadow-sm lg:grid-cols-12"
           >
             <div className="relative min-h-[290px] overflow-hidden lg:col-span-5 lg:min-h-[400px]">
-              <motion.div className="absolute inset-0" initial={{ scale: 1.02 }} animate={{ scale: 1 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.div
+                className="absolute inset-0"
+                initial={{ scale: 1.04, clipPath: "inset(0% 0% 100% 0%)" }}
+                animate={{ scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              >
               <Image
                 src={activeRegion.image}
                 alt={activeRegion.name}

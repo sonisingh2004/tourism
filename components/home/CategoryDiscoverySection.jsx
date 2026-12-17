@@ -21,15 +21,13 @@ export default function CategoryDiscoverySection() {
   return (
     <section className="section-padding bg-background">
       <div className="container-tourism space-y-9">
-        <SlideReveal from="left">
-          <SectionHeading
-            eyebrow="Curated Index"
-            title="Explore Destinations by Category"
-            subtitle="Filter by interest to discover lesser-known spiritual sites, mangrove reserves, and highland valleys."
-            actionLabel="View Full Directory"
-            actionHref="/destinations"
-          />
-        </SlideReveal>
+        <SectionHeading
+          eyebrow="Curated Index"
+          title="Explore Destinations by Category"
+          subtitle="Filter by interest to discover lesser-known spiritual sites, mangrove reserves, and highland valleys."
+          actionLabel="View Full Directory"
+          actionHref="/destinations"
+        />
 
         {/* Refined Underline Category Tabs */}
         <div

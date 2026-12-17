@@ -1,9 +1,14 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import { CalendarDays, Sparkles } from "lucide-react";
 import { CULTURAL_CALENDAR } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { KalingaBorderDivider, KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { SlideReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import useGsapScope from "@/components/ui/useGsapScope";
 
 const QUARTER_ACCENTS = [
   "border-t-brand-secondary",
@@ -13,26 +18,67 @@ const QUARTER_ACCENTS = [
 ];
 
 export default function CulturalCalendarSection() {
+  const timelineRef = useRef(null);
+
+  useGsapScope(timelineRef, (scope) => {
+    const progress = scope.querySelector("[data-timeline-progress]");
+    if (progress) {
+      gsap.fromTo(
+        progress,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: scope,
+            start: "top 72%",
+            end: "bottom 58%",
+            scrub: 0.6,
+          },
+        }
+      );
+    }
+
+    scope.querySelectorAll("[data-timeline-node]").forEach((node) => {
+      gsap.to(node, {
+        backgroundColor: "#173D32",
+        borderColor: "#173D32",
+        color: "#F7F5EF",
+        scale: 1.08,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: node,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
+    });
+  });
+
   return (
     <section className="section-padding bg-heritage-texture relative overflow-hidden border-y border-border-warm">
       <KonarkWheelWatermark className="absolute -bottom-20 -right-20 h-72 w-72 text-brand-gold opacity-[0.07]" />
       <div className="container-tourism relative z-10 space-y-11">
-        <SlideReveal from="left">
-          <SectionHeading
-            eyebrow="Year-Round Celebrations"
-            title="Festival & Cultural Calendar"
-            subtitle="Time your journey with sacred chariot processions, winter open-air classical stages, and harvest folk fairs."
-            actionLabel="Full Events Guide"
-            actionHref="/events"
-          />
-        </SlideReveal>
+        <SectionHeading
+          eyebrow="Year-Round Celebrations"
+          title="Festival & Cultural Calendar"
+          subtitle="Time your journey with sacred chariot processions, winter open-air classical stages, and harvest folk fairs."
+          actionLabel="Full Events Guide"
+          actionHref="/events"
+        />
 
         {/* Editorial Seasonal Timeline */}
-        <div className="relative">
+        <div className="relative" ref={timelineRef}>
           {/* Desktop Timeline Connector Line */}
           <div
             aria-hidden="true"
             className="absolute top-5 right-10 left-10 hidden h-px bg-border-warm xl:block"
+          />
+          <div
+            aria-hidden="true"
+            data-timeline-progress
+            className="absolute top-5 right-10 left-10 hidden h-px origin-left bg-brand-primary xl:block"
           />
 
           <StaggerGroup className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -40,7 +86,10 @@ export default function CulturalCalendarSection() {
               <StaggerItem key={slot.month} className="space-y-4" x={idx % 2 === 0 ? -48 : 48}>
                 {/* Timeline Node */}
                 <div className="relative hidden items-center gap-3 xl:flex">
-                  <span className="z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border-warm bg-background font-mono text-xs font-semibold text-brand-secondary shadow-xs">
+                  <span
+                    data-timeline-node
+                    className="z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border-warm bg-background font-mono text-xs font-semibold text-brand-secondary shadow-xs"
+                  >
                     Q{idx + 1}
                   </span>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-primary">

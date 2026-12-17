@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import gsap from "gsap";
 import Button from "@/components/ui/Button";
+import { HeadingReveal } from "@/components/ui/MotionPrimitives";
+import useGsapScope from "@/components/ui/useGsapScope";
 
 const CHAPTER_DURATION_MS = 5200;
 
@@ -45,6 +48,7 @@ const EASE = [0.22, 1, 0.36, 1];
 export default function HeroSlider() {
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
+  const copyRef = useRef(null);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const reduced = useReducedMotion();
@@ -58,6 +62,20 @@ export default function HeroSlider() {
     [0, 1],
     ["0%", reduced ? "0%" : "5%"]
   );
+
+  useGsapScope(sectionRef, (scope) => {
+    gsap.to(copyRef.current, {
+      yPercent: -14,
+      opacity: 0.18,
+      ease: "none",
+      scrollTrigger: {
+        trigger: scope,
+        start: "top top",
+        end: "62% top",
+        scrub: true,
+      },
+    });
+  });
 
   const attachVideoRef = useCallback((node) => {
     videoRef.current = node;
@@ -119,7 +137,7 @@ export default function HeroSlider() {
             onCanPlay={(event) => {
               event.currentTarget.style.opacity = "1";
             }}
-            className="h-full w-full object-cover opacity-0 transition-opacity duration-700 ease-out"
+            className="animate-kenburns h-full w-full object-cover opacity-0 transition-opacity duration-700 ease-out"
           />
         </motion.div>
       </div>
@@ -139,7 +157,10 @@ export default function HeroSlider() {
       />
 
       {/* Editorial content */}
-      <div className="container-tourism relative z-10 flex h-full flex-col justify-end pt-24 pb-20 sm:justify-center sm:pt-28 sm:pb-20">
+      <div
+        ref={copyRef}
+        className="container-tourism relative z-10 flex h-full flex-col justify-end pt-24 pb-20 sm:justify-center sm:pt-28 sm:pb-20"
+      >
         <div className="max-w-3xl space-y-5 text-background sm:space-y-6">
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 14 }}
@@ -151,14 +172,14 @@ export default function HeroSlider() {
             <span>India&apos;s Best Kept Secret</span>
           </motion.div>
 
-          <motion.h1
-            initial={reduced ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.1, ease: EASE }}
+          <HeadingReveal
+            as="h1"
+            trigger="mount"
+            text="Experience Odisha"
+            delay={0.25}
+            stagger={0.11}
             className="font-serif text-[2.85rem] font-semibold leading-[1.02] tracking-tight text-background drop-shadow-sm sm:text-6xl lg:text-[4.75rem]"
-          >
-            Experience Odisha
-          </motion.h1>
+          />
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -170,12 +191,17 @@ export default function HeroSlider() {
               className="space-y-6"
             >
               <div className="min-h-[82px] space-y-2 sm:min-h-[90px] sm:space-y-2.5">
-                <p className="font-serif text-2xl font-medium italic tracking-wide text-brand-ochre sm:text-3xl lg:text-[2.1rem]">
+                <motion.p
+                  initial={reduced ? false : { clipPath: "inset(-30% 100% -30% -10%)" }}
+                  animate={{ clipPath: "inset(-30% -10% -30% -10%)" }}
+                  transition={{ duration: 0.9, delay: 0.12, ease: EASE }}
+                  className="font-serif text-2xl font-medium italic tracking-wide text-brand-ochre sm:text-3xl lg:text-[2.1rem]"
+                >
                   {currentChapter.line1}{" "}
                   <span className="font-semibold not-italic text-background">
                     {currentChapter.line2}
                   </span>
-                </p>
+                </motion.p>
                 <p className="max-w-xl text-sm leading-relaxed text-background/86 sm:text-base lg:text-lg">
                   {currentChapter.caption}
                 </p>

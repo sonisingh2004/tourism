@@ -7,7 +7,7 @@ import { PHOTO_GALLERY } from "@/data/galleries";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GalleryLightbox from "@/components/ui/GalleryLightbox";
 import TiltPhotoFrame from "@/components/ui/TiltPhotoFrame";
-import { SlideReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { StaggerClipItem, StaggerGroup } from "@/components/ui/MotionPrimitives";
 
 export default function SocialGallerySection() {
   const galleryItems = PHOTO_GALLERY.slice(0, 8);
@@ -16,23 +16,21 @@ export default function SocialGallerySection() {
   return (
     <section className="section-padding bg-background">
       <div className="container-tourism space-y-11">
-        <SlideReveal from="left">
-          <SectionHeading
-            eyebrow="Visual Chronicle"
-            title="Captured Across Coast, Forest & Temple"
-            subtitle="Editorial photography from our coastal estuaries, sacred courtyards, and highland valleys—click any frame for fullscreen view."
-            actionLabel="Full Photo Gallery"
-            actionHref="/media/photo-gallery"
-          />
-        </SlideReveal>
+        <SectionHeading
+          eyebrow="Visual Chronicle"
+          title="Captured Across Coast, Forest & Temple"
+          subtitle="Editorial photography from our coastal estuaries, sacred courtyards, and highland valleys—click any frame for fullscreen view."
+          actionLabel="Full Photo Gallery"
+          actionHref="/media/photo-gallery"
+        />
 
         <StaggerGroup stagger={0.055} className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4">
           {galleryItems.map((item, idx) => {
             const isWide = idx === 0 || idx === 5;
             return (
-              <StaggerItem
+              <StaggerClipItem
                 key={item.id}
-                x={idx % 2 === 0 ? -40 : 40}
+                variant={idx % 3 === 1 ? "down" : "up"}
                 className={isWide ? "col-span-2 sm:col-span-2" : ""}
               >
               <TiltPhotoFrame
@@ -74,7 +72,7 @@ export default function SocialGallerySection() {
                   </div>
                 </button>
               </TiltPhotoFrame>
-              </StaggerItem>
+              </StaggerClipItem>
             );
           })}
         </StaggerGroup>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -301,6 +302,139 @@ export function ParallaxMedia({
         {children}
       </motion.div>
     </div>
+  );
+}
+
+// Percent-only insets keep start and end values in the same unit so Framer can interpolate them.
+const CLIP_OPEN = "inset(-14% -14% -14% -14% round 14px)";
+
+export const CLIP_START = {
+  up: "inset(100% -14% -14% -14% round 14px)",
+  down: "inset(-14% -14% 100% -14% round 14px)",
+  left: "inset(-14% 100% -14% -14% round 14px)",
+  right: "inset(-14% -14% -14% 100% round 14px)",
+  center: "inset(50% 50% 50% 50% round 14px)",
+};
+
+/**
+ * Reveals a block with a directional clip-path wipe. The open state extends
+ * past the box so shadows and focus rings are never cut off after the reveal.
+ */
+export function ClipReveal({
+  children,
+  className = "",
+  variant = "up",
+  delay = 0,
+  duration = 1,
+}) {
+  const reduced = useReducedMotion();
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+  const start = CLIP_START[variant] || CLIP_START.up;
+  return (
+    <div ref={ref} className={className}>
+      <motion.div
+        initial={{ clipPath: start }}
+        animate={{ clipPath: inView ? CLIP_OPEN : start }}
+        transition={{ duration, delay, ease: EASE_EDITORIAL }}
+        className="h-full"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Child of a StaggerGroup that wipes in on its own, for card grids that should
+ * feel different from the slide-in StaggerItem.
+ */
+export function StaggerClipItem({ children, className = "", variant = "up" }) {
+  const reduced = useReducedMotion();
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+  return (
+    <motion.div
+      variants={{
+        hidden: { clipPath: CLIP_START[variant] || CLIP_START.up },
+        visible: {
+          clipPath: CLIP_OPEN,
+          transition: { duration: 0.95, ease: EASE_EDITORIAL },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Splits a heading into words that rise out of a hidden mask, one after another.
+ * `trigger="mount"` plays on load (hero); the default plays when scrolled into view.
+ */
+export function HeadingReveal({
+  as = "h2",
+  text,
+  className = "",
+  delay = 0,
+  stagger = 0.075,
+  trigger = "view",
+}) {
+  const reduced = useReducedMotion();
+  const Tag = motion[as] || motion.h2;
+
+  if (reduced || typeof text !== "string") {
+    const Plain = as;
+    return <Plain className={className}>{text}</Plain>;
+  }
+
+  const words = text.split(" ");
+  const motionProps =
+    trigger === "mount"
+      ? { initial: "hidden", animate: "visible" }
+      : {
+          initial: "hidden",
+          whileInView: "visible",
+          viewport: { once: true, amount: 0.6 },
+        };
+
+  return (
+    <Tag
+      {...motionProps}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: { staggerChildren: stagger, delayChildren: delay },
+        },
+      }}
+      className={className}
+    >
+      {words.map((word, idx) => (
+        <span
+          key={`${word}-${idx}`}
+          className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-top"
+        >
+          <motion.span
+            variants={{
+              hidden: { y: "108%" },
+              visible: {
+                y: "0%",
+                transition: { duration: 0.85, ease: EASE_EDITORIAL },
+              },
+            }}
+            className="inline-block"
+          >
+            {word}
+          </motion.span>
+          {idx < words.length - 1 ? "\u00A0" : null}
+        </span>
+      ))}
+    </Tag>
   );
 }
 

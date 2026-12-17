@@ -46,7 +46,7 @@ export default function PageHero({
               fill
               priority
               sizes="100vw"
-              className="object-cover"
+              className="animate-kenburns-slow object-cover"
             />
           </ParallaxHeroMedia>
           <div className="overlay-editorial-left absolute inset-0" />

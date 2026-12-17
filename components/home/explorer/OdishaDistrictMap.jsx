@@ -565,6 +565,13 @@ export default function OdishaDistrictMap({
                 <circle
                   cx={selectedDistrict.labelX}
                   cy={selectedDistrict.labelY + SELECTED_LIFT_Y - 17}
+                  r="7"
+                  fill="#B66F4B"
+                  className="map-marker-ping"
+                />
+                <circle
+                  cx={selectedDistrict.labelX}
+                  cy={selectedDistrict.labelY + SELECTED_LIFT_Y - 17}
                   r="4.5"
                   fill="#F7F5EF"
                   stroke="#173D32"

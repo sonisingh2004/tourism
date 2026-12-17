@@ -19,16 +19,14 @@ export default function CuratedExperiencesSection() {
     <section className="section-padding relative overflow-hidden bg-brand-secondary-dark text-background">
       <KonarkWheelWatermark className="absolute -bottom-28 -left-24 h-96 w-96 text-brand-ochre opacity-[0.055]" />
       <div className="container-tourism relative z-10 space-y-11">
-        <SlideReveal from="left">
-          <SectionHeading
-            eyebrow="Curated Journeys"
-            title="Experiences That Define Odisha"
-            subtitle="Select a theme to preview immersive cultural, culinary, ecotourism, and outdoor experiences."
-            actionLabel="All Experiences"
-            actionHref="/experiences"
-            theme="dark"
-          />
-        </SlideReveal>
+        <SectionHeading
+          eyebrow="Curated Journeys"
+          title="Experiences That Define Odisha"
+          subtitle="Select a theme to preview immersive cultural, culinary, ecotourism, and outdoor experiences."
+          actionLabel="All Experiences"
+          actionHref="/experiences"
+          theme="dark"
+        />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Interactive Experience Index */}
@@ -86,7 +84,12 @@ export default function CuratedExperiencesSection() {
                 className="flex h-full flex-col overflow-hidden rounded-sm border border-white/15 bg-surface-dark shadow-2xl"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden">
-                  <motion.div className="absolute inset-0" initial={{scale:1.03}} animate={{scale:1}} transition={{duration:1.1, ease:[0.22,1,0.36,1]}}>
+                  <motion.div
+                    className="absolute inset-0"
+                    initial={{ scale: 1.06, clipPath: "inset(0% 100% 0% 0%)" }}
+                    animate={{ scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                  >
                   <Image
                     src={activeExp.heroImage}
                     alt={activeExp.title}

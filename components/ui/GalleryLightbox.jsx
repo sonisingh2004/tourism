@@ -114,10 +114,10 @@ export default function GalleryLightbox({
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${activeItem.src}-${activeIndex}`}
-                  initial={{ opacity: 0, scale: 0.985 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.01 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0.6, scale: 1.03, clipPath: "inset(10% 10% 10% 10% round 12px)" }}
+                  animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 0px)" }}
+                  exit={{ opacity: 0, scale: 1.01, transition: { duration: 0.22 } }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                   className="relative h-full w-full"
                 >
                   <Image

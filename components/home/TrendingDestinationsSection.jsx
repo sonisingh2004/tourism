@@ -9,7 +9,7 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import { DESTINATIONS } from "@/data/destinations";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { SlideReveal } from "@/components/ui/MotionPrimitives";
+import { ClipReveal } from "@/components/ui/MotionPrimitives";
 
 const emptySubscribe = () => () => {};
 
@@ -78,7 +78,7 @@ export default function TrendingDestinationsSection() {
   return (
     <section className="section-padding border-y border-border-warm bg-surface-warm">
       <div className="container-tourism space-y-10">
-        <SlideReveal from="left">
+        <div>
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="Traveler Favorites"
@@ -105,7 +105,7 @@ export default function TrendingDestinationsSection() {
               </button>
             </div>
           </div>
-        </SlideReveal>
+        </div>
 
         {isClient ? (
           <Swiper
@@ -125,9 +125,9 @@ export default function TrendingDestinationsSection() {
           >
             {trendingDestinations.map((dest, idx) => (
               <SwiperSlide key={dest.slug} className="!h-auto">
-                <SlideReveal from={idx % 2 === 0 ? "left" : "right"} delay={idx * 0.06} className="h-full">
+                <ClipReveal variant={idx % 2 === 0 ? "up" : "down"} delay={idx * 0.08} className="h-full">
                   <EditorialShowcaseCard destination={dest} tall={idx % 2 === 0} />
-                </SlideReveal>
+                </ClipReveal>
               </SwiperSlide>
             ))}
           </Swiper>

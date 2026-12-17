@@ -6,7 +6,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Badge from "@/components/ui/Badge";
 import EventCard from "@/components/cards/EventCard";
 import { KalingaBorderDivider, KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { ImageReveal, ParallaxMedia, SlideReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { ClipReveal, ImageReveal, ParallaxMedia, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 
 export default function UpcomingEventsSection() {
   const leadEvent = EVENTS[0];
@@ -19,19 +19,17 @@ export default function UpcomingEventsSection() {
     >
       <KonarkWheelWatermark className="absolute -top-24 -right-24 h-80 w-80 text-brand-secondary opacity-[0.045]" />
       <div className="container-tourism relative z-10 space-y-11">
-        <SlideReveal from="left">
-          <SectionHeading
-            eyebrow="Cultural Highlights"
-            title="Upcoming Events & Festivals"
-            subtitle="Experience Odisha's celebrated classical dance stages, coastal glamping seasons, and sacred temple festivals."
-            actionLabel="View All Events"
-            actionHref="/events"
-          />
-        </SlideReveal>
+        <SectionHeading
+          eyebrow="Cultural Highlights"
+          title="Upcoming Events & Festivals"
+          subtitle="Experience Odisha's celebrated classical dance stages, coastal glamping seasons, and sacred temple festivals."
+          actionLabel="View All Events"
+          actionHref="/events"
+        />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Spotlight Lead Event */}
-          <SlideReveal from="left" className="rounded-sm lg:col-span-5">
+          <ClipReveal variant="left" className="rounded-sm lg:col-span-5">
             <article className="group relative flex h-full min-h-[450px] flex-col justify-between overflow-hidden rounded-sm border border-border-warm shadow-md">
             <ParallaxMedia className="absolute inset-0" strength={5}>
               <ImageReveal className="absolute inset-0" delay={0.15}>
@@ -91,7 +89,7 @@ export default function UpcomingEventsSection() {
               </Link>
             </div>
           </article>
-          </SlideReveal>
+          </ClipReveal>
 
           {/* Horizontal List of Upcoming Events */}
           <StaggerGroup className="flex flex-col justify-between gap-4 lg:col-span-7">

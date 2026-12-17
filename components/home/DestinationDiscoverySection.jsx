@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DISCOVERY_FEATURED_BLOCKS } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
 import TiltPhotoFrame from "@/components/ui/TiltPhotoFrame";
-import { ParallaxMedia, SlideReveal } from "@/components/ui/MotionPrimitives";
+import { ClipReveal, ParallaxMedia } from "@/components/ui/MotionPrimitives";
 
 export default function DestinationDiscoverySection() {
   const [primaryBlock, secondBlock, thirdBlock, fourthBlock] =
@@ -13,20 +13,18 @@ export default function DestinationDiscoverySection() {
   return (
     <section className="section-padding bg-background">
       <div className="container-tourism space-y-11">
-        <SlideReveal from="left">
-          <SectionHeading
-            eyebrow="Discover Odisha"
-            title="Landscapes Carved by Time & Coastline"
-            subtitle="From soaring Kalinga temple spires and mangrove creeks to living handloom clusters and pine ridges."
-            actionLabel="Explore All Themes"
-            actionHref="/destinations"
-          />
-        </SlideReveal>
+        <SectionHeading
+          eyebrow="Discover Odisha"
+          title="Landscapes Carved by Time & Coastline"
+          subtitle="From soaring Kalinga temple spires and mangrove creeks to living handloom clusters and pine ridges."
+          actionLabel="Explore All Themes"
+          actionHref="/destinations"
+        />
 
         {/* Editorial Asymmetric Mosaic */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left Tall Feature */}
-          <SlideReveal from="left" className="rounded-sm lg:col-span-5">
+          <ClipReveal variant="up" className="rounded-sm lg:col-span-5">
             <TiltPhotoFrame
               maxTilt={3.2}
               className="h-full overflow-hidden rounded-sm border border-border-warm shadow-sm"
@@ -63,12 +61,12 @@ export default function DestinationDiscoverySection() {
                 </div>
               </Link>
             </TiltPhotoFrame>
-          </SlideReveal>
+          </ClipReveal>
 
           {/* Right Staggered Grid */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
             {/* Wide Top Card */}
-            <SlideReveal from="right" delay={0.1} className="rounded-sm sm:col-span-2">
+            <ClipReveal variant="right" delay={0.1} className="rounded-sm sm:col-span-2">
               <TiltPhotoFrame
                 maxTilt={2.8}
                 className="overflow-hidden rounded-sm border border-border-warm shadow-sm"
@@ -105,13 +103,13 @@ export default function DestinationDiscoverySection() {
                   </div>
                 </Link>
               </TiltPhotoFrame>
-            </SlideReveal>
+            </ClipReveal>
 
             {/* Bottom Two Cards */}
             {[thirdBlock, fourthBlock].map((block, idx) => (
-              <SlideReveal
+              <ClipReveal
                 key={block.id}
-                from={idx === 0 ? "left" : "right"}
+                variant={idx === 0 ? "up" : "down"}
                 delay={0.2 + idx * 0.12}
                 className="rounded-sm"
               >
@@ -149,7 +147,7 @@ export default function DestinationDiscoverySection() {
                     </div>
                   </Link>
                 </TiltPhotoFrame>
-              </SlideReveal>
+              </ClipReveal>
             ))}
           </div>
         </div>

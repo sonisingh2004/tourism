@@ -320,7 +320,7 @@ function HeaderInner({
                         prev === item.id ? null : item.id
                       )
                     }
-                    className={`relative inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 text-[13px] font-medium tracking-[0.03em] transition-colors cursor-pointer ${
+                    className={`relative inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 text-[13px] font-medium tracking-[0.03em] transition-colors cursor-pointer after:absolute after:inset-x-3.5 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:after:transition-none after:content-[''] hover:after:scale-x-100 ${
                       isOverlay
                         ? isOpen
                           ? "bg-white/12 text-brand-ochre"

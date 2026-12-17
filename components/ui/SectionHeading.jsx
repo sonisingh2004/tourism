@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { HeadingReveal } from "@/components/ui/MotionPrimitives";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -36,7 +37,12 @@ export default function SectionHeading({
               isDark ? "text-brand-ochre" : "text-brand-primary"
             }`}
           >
-            <span
+            <motion.span
+              initial={reduced ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease: EASE }}
+              style={{ transformOrigin: "left center" }}
               className={`h-px w-7 ${
                 isDark ? "bg-brand-ochre/80" : "bg-brand-primary"
               }`}
@@ -52,13 +58,13 @@ export default function SectionHeading({
           </div>
         ) : null}
 
-        <h2
+        <HeadingReveal
+          as="h2"
+          text={title}
           className={`font-serif text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.75rem] ${
             isDark ? "text-background" : "text-foreground"
           }`}
-        >
-          {title}
-        </h2>
+        />
 
         {subtitle ? (
           <p
