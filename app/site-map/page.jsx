@@ -37,26 +37,36 @@ export default function SitemapPage() {
                   {section.label}
                 </h2>
                 <div className="space-y-4">
-                  {section.columns.map((col) => (
-                    <div key={col.heading} className="space-y-1.5">
-                      <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-primary">
-                        {col.heading}
-                      </h3>
-                      <ul className="space-y-1">
-                        {col.links.map((link) => (
-                          <li key={`${col.heading}-${link.href}-${link.label}`}>
-                            <Link
-                              href={link.href}
-                              className="inline-flex items-center gap-1.5 text-sm text-foreground hover:text-brand-primary"
-                            >
-                              <ArrowRight className="h-3 w-3 text-ink-muted" />
-                              <span>{link.label}</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+                  {section.columns?.length ? (
+                    section.columns.map((col) => (
+                      <div key={col.heading} className="space-y-1.5">
+                        <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-primary">
+                          {col.heading}
+                        </h3>
+                        <ul className="space-y-1">
+                          {col.links.map((link) => (
+                            <li key={`${col.heading}-${link.href}-${link.label}`}>
+                              <Link
+                                href={link.href}
+                                className="inline-flex items-center gap-1.5 text-sm text-foreground hover:text-brand-primary"
+                              >
+                                <ArrowRight className="h-3 w-3 text-ink-muted" />
+                                <span>{link.label}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))
+                  ) : (
+                    <Link
+                      href={section.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-brand-primary"
+                    >
+                      <ArrowRight className="h-3 w-3 text-ink-muted" />
+                      <span>Contact Us</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}

@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { SlideReveal } from "@/components/ui/MotionPrimitives";
+import {
+  EditorialReveal,
+  HeadingReveal,
+} from "@/components/ui/MotionPrimitives";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -25,50 +28,94 @@ export default function NewsletterSection() {
 
   return (
     <section
-      aria-label="Newsletter Subscription"
-      className="relative overflow-hidden border-t border-white/10 bg-brand-secondary py-16 text-background sm:py-20"
+      id="newsletter"
+      aria-label="Newsletter subscription"
+      className="relative isolate overflow-hidden bg-brand-secondary-dark py-20 text-white sm:py-24 lg:py-28"
     >
-      <KonarkWheelWatermark className="absolute -top-20 -right-16 h-72 w-72 text-brand-ochre opacity-[0.08]" />
-      <div className="container-tourism relative z-10">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <SlideReveal from="left" className="space-y-3 lg:col-span-6">
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-ochre">
-              <Mail className="h-4 w-4" />
-              <span>Seasonal Dispatch</span>
-            </p>
-            <h2 className="font-serif text-3xl font-semibold leading-tight text-background sm:text-4xl lg:text-[2.6rem]">
-              Receive Festival Dates, Eco Retreat Alerts &amp; Travel Guides
-            </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-background/75 sm:text-base">
-              Stay updated on upcoming cultural festivals, migratory bird arrivals,
-              and curated heritage trails across Odisha.
-            </p>
-          </SlideReveal>
+      {/* Cinematic background */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Image
+          src="/images/coastal-beach-sunrise.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-85 saturate-[1.1]"
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        className="glow-orb animate-glow-pulse top-[6%] right-[16%] h-80 w-80 bg-[#F29E5C]/35 mix-blend-screen"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-[#04101A]/82 via-[#071B2A]/82 to-[#04101A]/92"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_18%,rgba(4,16,26,0.5)_100%)]"
+      />
 
-          <SlideReveal from="right" delay={0.12} className="lg:col-span-6">
+      <div className="container-tourism relative z-10">
+        <div className="mx-auto max-w-4xl text-center">
+          <EditorialReveal>
+            <p className="glass-pill inline-flex items-center justify-center gap-2.5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold-bright">
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Begin Your Journey</span>
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-brand-gold-bright to-brand-primary-bright shadow-[0_0_10px_rgba(242,196,120,0.9)]"
+              />
+            </p>
+          </EditorialReveal>
+
+          <HeadingReveal
+            as="h2"
+            text="Your Next Unforgettable Journey Starts Here."
+            delay={0.05}
+            className="mx-auto mt-5 max-w-4xl font-serif text-[clamp(2.4rem,1.8rem+3.1vw,4.35rem)] font-medium leading-[1.05] tracking-[-0.02em] text-white"
+          />
+
+          <EditorialReveal delay={0.12}>
+            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-white/82 sm:text-lg">
+              Get inspired by Odisha&apos;s destinations, cultural celebrations
+              and extraordinary travel experiences.
+            </p>
+          </EditorialReveal>
+
+          <EditorialReveal delay={0.2} className="mx-auto mt-8 max-w-xl">
             {subscribedEmail ? (
-              <div className="flex flex-col gap-3 rounded-sm border border-brand-ochre/35 bg-white/10 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div
+                role="status"
+                aria-live="polite"
+                className="glass-dark-strong flex flex-col gap-4 rounded-3xl p-5 text-left sm:flex-row sm:items-center sm:justify-between sm:p-6"
+              >
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-ochre" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-bright" />
                   <div className="text-sm">
-                    <p className="font-semibold text-background">
-                      Subscription preview confirmed for {subscribedEmail}
+                    <p className="font-medium text-white">
+                      Subscription preview confirmed for{" "}
+                      <span className="text-brand-gold-bright">{subscribedEmail}</span>
                     </p>
-                    <p className="text-xs text-background/75">
-                      Frontend-only demonstration — no external mailing list request was sent.
+                    <p className="mt-1 text-xs leading-relaxed text-white/68">
+                      Frontend-only demonstration — no external mailing list
+                      request was sent.
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSubscribedEmail("")}
-                  className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ochre hover:text-background cursor-pointer"
+                  className="shrink-0 cursor-pointer self-start rounded-full border border-white/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright transition-colors hover:border-white/50 hover:text-white sm:self-center"
                 >
                   Change Email
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} noValidate className="space-y-2.5">
+              <form
+                onSubmit={handleSubscribe}
+                noValidate
+                className="glass-dark-strong space-y-3 rounded-3xl p-4 sm:p-5"
+              >
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <label htmlFor="newsletter-email" className="sr-only">
                     Email Address
@@ -79,28 +126,40 @@ export default function NewsletterSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="h-12 flex-1 rounded-sm border border-white/20 bg-background px-4 text-sm text-foreground placeholder:text-ink-muted focus:border-brand-ochre focus:outline-none"
+                    aria-invalid={error ? "true" : undefined}
+                    aria-describedby={error ? "newsletter-error" : "newsletter-hint"}
+                    className="h-[52px] flex-1 rounded-full border border-white/70 bg-white/95 px-5 text-sm text-foreground shadow-[inset_0_1px_2px_rgba(21,43,60,0.08)] placeholder:text-ink-muted/80 transition-colors focus:border-brand-primary-bright focus:outline-none"
                   />
                   <Button
                     type="submit"
                     variant="primary"
                     size="lg"
-                    className="h-12 shrink-0"
+                    className="h-[52px] shrink-0 px-7"
                   >
                     <span>Subscribe</span>
                     <Send className="h-4 w-4" />
                   </Button>
                 </div>
                 {error ? (
-                  <p className="text-xs font-medium text-brand-ochre">{error}</p>
+                  <p
+                    id="newsletter-error"
+                    role="alert"
+                    className="px-2 text-left text-xs font-medium text-brand-gold-bright"
+                  >
+                    {error}
+                  </p>
                 ) : (
-                  <p className="text-[11px] text-background/65">
-                    Quarterly curated tourism updates. Zero spam.
+                  <p
+                    id="newsletter-hint"
+                    className="px-2 text-left text-[11px] text-white/60 sm:text-center"
+                  >
+                    Seasonal dispatches on festivals, eco retreats and curated
+                    travel guides. No spam.
                   </p>
                 )}
               </form>
             )}
-          </SlideReveal>
+          </EditorialReveal>
         </div>
       </div>
     </section>

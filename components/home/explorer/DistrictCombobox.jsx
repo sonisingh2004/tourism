@@ -150,7 +150,7 @@ export default function DistrictCombobox({
         aria-controls={open ? listboxId : undefined}
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
-        className="group flex h-11 w-full items-center justify-between gap-3 rounded-sm border border-border-warm bg-background px-3.5 text-left transition-colors hover:border-brand-primary/60 focus-visible:border-brand-primary cursor-pointer"
+        className="group flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-full border border-white/90 bg-white/85 px-4 text-left shadow-[0_10px_24px_-18px_rgba(21,43,60,0.4)] backdrop-blur-md transition-all hover:border-brand-primary/40 focus-visible:border-brand-primary"
       >
         <span className="flex min-w-0 items-center gap-2.5">
           <MapPin className="h-4 w-4 shrink-0 text-brand-primary" />
@@ -158,7 +158,7 @@ export default function DistrictCombobox({
             {selected ? selected.name : "Choose a district"}
           </span>
           {selected ? (
-            <span className="hidden shrink-0 rounded-full border border-border-warm bg-surface-warm px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-secondary sm:inline">
+            <span className="hidden shrink-0 rounded-full border border-brand-teal/20 bg-brand-teal-soft px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-teal-dark sm:inline">
               {selected.regionLabel.replace(" Region", "")}
             </span>
           ) : null}
@@ -180,9 +180,9 @@ export default function DistrictCombobox({
               duration: reduced ? 0 : 0.18,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-sm border border-border-warm bg-surface-card shadow-[0_24px_48px_-24px_rgba(18,33,28,0.45)]"
+            className="absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-2xl border border-white/85 bg-white/92 shadow-[0_28px_60px_-26px_rgba(21,43,60,0.5)] backdrop-blur-xl"
           >
-            <div className="flex items-center gap-2 border-b border-border-warm bg-surface-warm/70 px-3">
+            <div className="flex items-center gap-2 border-b border-brand-primary/10 bg-brand-teal-soft/35 px-3.5">
               <Search className="h-4 w-4 shrink-0 text-ink-muted" />
               <input
                 ref={inputRef}
@@ -214,7 +214,7 @@ export default function DistrictCombobox({
                     setActiveIndex(0);
                     inputRef.current?.focus();
                   }}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-background hover:text-brand-secondary cursor-pointer"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-background hover:text-brand-teal-dark cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -247,14 +247,14 @@ export default function DistrictCombobox({
                       aria-selected={isSelected}
                       onMouseEnter={() => setActiveIndex(index)}
                       onClick={() => commit(district)}
-                      className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 transition-colors ${
-                        isActive ? "bg-surface-warm" : "bg-transparent"
+                      className={`flex cursor-pointer items-center gap-3 px-3.5 py-2.5 transition-colors ${
+                        isActive ? "bg-brand-teal-soft/50" : "bg-transparent"
                       }`}
                     >
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                           isSelected
-                            ? "border-brand-secondary bg-brand-secondary text-background"
+                            ? "border-transparent bg-gradient-to-br from-brand-teal to-brand-teal-bright text-white shadow-sm"
                             : "border-border-warm bg-background text-transparent"
                         }`}
                       >

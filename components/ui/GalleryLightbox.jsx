@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import useBodyScrollLock from "@/components/ui/useBodyScrollLock";
+
+const EASE = [0.22, 1, 0.36, 1];
+const emptySubscribe = () => () => {};
 
 export default function GalleryLightbox({
   items = [],
@@ -16,11 +20,16 @@ export default function GalleryLightbox({
   const activeItem = isOpen ? items[activeIndex] : null;
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   useBodyScrollLock(isOpen);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return undefined;
     const onKeyDown = (e) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onChangeIndex((activeIndex + 1) % items.length);
@@ -50,9 +59,9 @@ export default function GalleryLightbox({
   }, [isOpen, activeIndex, items.length, onClose, onChangeIndex]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return undefined;
     const previouslyFocused = document.activeElement;
-    const timer = setTimeout(() => closeButtonRef.current?.focus(), 30);
+    const timer = setTimeout(() => closeButtonRef.current?.focus(), 40);
     return () => {
       clearTimeout(timer);
       if (previouslyFocused && typeof previouslyFocused.focus === "function") {
@@ -61,12 +70,14 @@ export default function GalleryLightbox({
     };
   }, [isOpen]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {activeItem ? (
         <div
           ref={dialogRef}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
@@ -76,26 +87,30 @@ export default function GalleryLightbox({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/88 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#06121C]/95 backdrop-blur-xs"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            className="relative z-10 flex w-full max-w-5xl flex-col overflow-hidden rounded-sm bg-surface-dark shadow-2xl"
+            initial={{ opacity: 0, scale: 0.97, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 6 }}
+            transition={{ duration: 0.28, ease: EASE }}
+            className="relative z-10 flex w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#07141F]/78 shadow-[0_40px_100px_-28px_rgba(240,154,86,0.28),0_36px_90px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
           >
-            {/* Top Controls */}
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-white">
+            {/* Top bar */}
+            <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-4 py-3 text-white sm:px-6">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-ochre">
-                  {activeIndex + 1} / {items.length}
+                <span className="rounded-full border border-brand-gold-bright/35 bg-brand-gold-bright/15 px-2.5 py-0.5 font-mono text-[10.5px] font-bold tracking-[0.12em] text-brand-gold-bright">
+                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(items.length).padStart(2, "0")}
                 </span>
                 {activeItem.category ? (
-                  <span className="rounded-sm bg-white/10 px-2 py-0.5 text-[11px] font-semibold">
-                    {activeItem.category}
-                  </span>
+                  <>
+                    <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-background/65">
+                      {activeItem.category}
+                    </span>
+                  </>
                 ) : null}
               </div>
               <button
@@ -103,32 +118,34 @@ export default function GalleryLightbox({
                 type="button"
                 onClick={onClose}
                 aria-label="Close lightbox"
-                className="rounded-sm p-1.5 text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-ochre cursor-pointer"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/85 backdrop-blur-md transition-colors hover:border-brand-gold-bright/60 hover:text-brand-gold-bright"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Image Stage */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${activeItem.src}-${activeIndex}`}
-                  initial={{ opacity: 0.6, scale: 1.03, clipPath: "inset(10% 10% 10% 10% round 12px)" }}
-                  animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 0px)" }}
-                  exit={{ opacity: 0, scale: 1.01, transition: { duration: 0.22 } }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src={activeItem.src}
-                    alt={activeItem.title || activeItem.caption || "Gallery image"}
-                    fill
-                    sizes="(max-width: 1200px) 95vw, 1024px"
-                    className="object-contain"
-                  />
-                </motion.div>
-              </AnimatePresence>
+            {/* Image stage */}
+            <div className="relative flex max-h-[72vh] min-h-[240px] w-full items-center justify-center overflow-hidden bg-black/60 p-2 sm:p-3">
+              <div className="relative aspect-[16/10] max-h-[72vh] w-full overflow-hidden rounded-2xl">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`${activeItem.src}-${activeIndex}`}
+                    initial={{ opacity: 0.35, scale: 1.025 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, transition: { duration: 0.18 } }}
+                    transition={{ duration: 0.55, ease: EASE }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={activeItem.src}
+                      alt={activeItem.title || activeItem.caption || "Gallery image"}
+                      fill
+                      sizes="(max-width: 1200px) 95vw, 1152px"
+                      className="object-contain"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
               {items.length > 1 ? (
                 <>
@@ -138,17 +155,15 @@ export default function GalleryLightbox({
                       onChangeIndex((activeIndex - 1 + items.length) % items.length)
                     }
                     aria-label="Previous image"
-                    className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-sm bg-black/60 text-white hover:bg-brand-primary cursor-pointer"
+                    className="glass-pill absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-all hover:border-brand-gold-bright/60 hover:bg-white/20 sm:left-5"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      onChangeIndex((activeIndex + 1) % items.length)
-                    }
+                    onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
                     aria-label="Next image"
-                    className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-sm bg-black/60 text-white hover:bg-brand-primary cursor-pointer"
+                    className="glass-pill absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center text-white transition-all hover:border-brand-gold-bright/60 hover:bg-white/20 sm:right-5"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -156,21 +171,27 @@ export default function GalleryLightbox({
               ) : null}
             </div>
 
-            {/* Caption Bar */}
-            <div className="flex flex-col gap-1 border-t border-white/10 px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
-              <h3 className="font-serif text-lg font-medium">
-                {activeItem.title || activeItem.caption}
-              </h3>
-              {activeItem.location ? (
-                <p className="inline-flex items-center gap-1.5 text-xs text-white/75">
-                  <MapPin className="h-3.5 w-3.5 text-brand-ochre" />
-                  <span>{activeItem.location}</span>
-                </p>
-              ) : null}
+            {/* Caption bar */}
+            <div className="flex flex-col gap-2 border-t border-white/10 bg-white/[0.04] px-4 py-4 text-white sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div className="space-y-1">
+                <h3 className="font-serif text-xl font-medium leading-tight sm:text-2xl">
+                  {activeItem.title || activeItem.caption}
+                </h3>
+                {activeItem.location ? (
+                  <p className="inline-flex items-center gap-1.5 text-[11px] text-background/60">
+                    <MapPin className="h-3 w-3 text-brand-gold-bright" />
+                    <span>{activeItem.location}</span>
+                  </p>
+                ) : null}
+              </div>
+              <p className="hidden text-[9.5px] font-semibold uppercase tracking-[0.18em] text-background/40 sm:block">
+                ← → Navigate · Esc Close
+              </p>
             </div>
           </motion.div>
         </div>
       ) : null}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

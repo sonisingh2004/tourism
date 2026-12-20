@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ODISHA_DISTRICTS, getDistrictById } from "@/data/odishaDistricts";
+import { DESTINATIONS } from "@/data/destinations";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { SlideReveal } from "@/components/ui/MotionPrimitives";
@@ -41,6 +43,17 @@ export default function InteractiveMapSection({ embedded = false }) {
     [regionFilter]
   );
 
+  const districtDestination = DESTINATIONS.find(
+    (destination) => destination.slug === selectedDistrict.destinationSlug
+  );
+  const districtImage =
+    districtDestination?.heroImage ||
+    selectedDistrict.places?.[0]?.image ||
+    "/images/temple-city-heritage.jpg";
+  const districtHref = selectedDistrict.destinationSlug
+    ? `/destinations/${selectedDistrict.destinationSlug}`
+    : `/regions/${selectedDistrict.region}`;
+
   // Selecting a district outside the active filter reveals the whole atlas so
   // the search list and the map always agree with the current selection.
   const selectDistrict = (nextId) => {
@@ -72,96 +85,112 @@ export default function InteractiveMapSection({ embedded = false }) {
   };
 
   const content = (
-    <div className="overflow-x-clip rounded-sm border border-border-warm bg-surface-card shadow-[0_28px_65px_-44px_rgba(18,33,28,0.58)]">
-      {/* Unified explorer control bar */}
-      <div className="relative z-30 border-b border-border-warm bg-surface-card px-4 py-3.5 sm:px-6 sm:py-4">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-          <div className="min-w-0 space-y-2">
-            <p className="text-xs font-medium text-ink-muted">
-              Filter by region
-            </p>
-            <RegionTabs
-              value={regionFilter}
-              onChange={handleRegionFilter}
-              layoutId="explorer-region-pill"
-            />
+    <div className="relative rounded-3xl border border-white/75 bg-white/55 shadow-[0_38px_90px_-52px_rgba(21,43,60,0.6)] backdrop-blur-xl">
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-start">
+        {/* LEFT — Interactive atlas */}
+        <div className="flex min-w-0 flex-col rounded-t-3xl border-b border-white/70 bg-gradient-to-br from-white/88 via-[#FBF7F0]/80 to-brand-teal-soft/55 backdrop-blur-xl lg:sticky lg:top-[88px] lg:col-span-7 lg:self-start lg:rounded-l-3xl lg:rounded-tr-none lg:border-b-0">
+          <div className="border-b border-white/70 bg-white/60 px-4 py-4 backdrop-blur-xl sm:px-6 sm:py-5 lg:rounded-tl-3xl">
+            <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+              <div className="min-w-0 space-y-2">
+                <p className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+                  Filter by region
+                </p>
+                <RegionTabs
+                  value={regionFilter}
+                  onChange={handleRegionFilter}
+                  layoutId="explorer-region-pill"
+                />
+              </div>
+
+              <div className="w-full space-y-1.5 xl:w-[21rem]">
+                <p className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+                  {regionFilter === "all"
+                    ? "Search all 30 districts"
+                    : "Search districts in this region"}
+                </p>
+                <DistrictCombobox
+                  districts={filteredDistricts}
+                  value={selectedId}
+                  onSelect={selectDistrict}
+                  label="Jump to a district"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="w-full space-y-1.5 xl:w-[22rem]">
-            <p className="text-xs font-medium text-ink-muted">
-              {regionFilter === "all"
-                ? "Search all 30 districts"
-                : "Search districts in this region"}
-            </p>
-            <DistrictCombobox
-              districts={filteredDistricts}
-              value={selectedId}
+          <div className="flex flex-1 flex-col">
+            <OdishaDistrictMap
+              selectedId={selectedDistrict.id}
+              hoveredId={hoveredId}
+              regionFilter={regionFilter}
               onSelect={selectDistrict}
-              label="Jump to a district"
+              onHover={setHoveredId}
+              onStepDistrict={stepDistrict}
+              embeddedInFrame
             />
           </div>
         </div>
-      </div>
 
-      {/* Connected map + editorial district/weather explorer */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 xl:items-stretch">
-        <div className="bg-surface-warm xl:col-span-7">
-          <OdishaDistrictMap
-            selectedId={selectedDistrict.id}
-            hoveredId={hoveredId}
-            regionFilter={regionFilter}
-            onSelect={selectDistrict}
-            onHover={setHoveredId}
-            onStepDistrict={stepDistrict}
-            embeddedInFrame
-          />
-        </div>
-
-        <div className="border-t border-border-warm bg-surface-card xl:col-span-5 xl:border-l xl:border-t-0">
+        {/* RIGHT — Selected district story, live weather & attractions */}
+        <div className="flex min-w-0 flex-col rounded-b-3xl border-t border-white/70 bg-white/78 backdrop-blur-xl lg:col-span-5 lg:rounded-r-3xl lg:rounded-bl-none lg:border-l lg:border-t-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedDistrict.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+              transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+              className="flex h-full flex-col"
             >
-              {/* District header */}
-              <div className="relative overflow-hidden border-b border-border-warm bg-brand-secondary p-5 text-background sm:p-6">
+              {/* District photograph & title */}
+              <div className="relative h-56 w-full overflow-hidden bg-surface-dark sm:h-64 lg:rounded-tr-3xl">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={districtImage}
+                    initial={{ opacity: 0, scale: 1.05 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={districtImage}
+                      alt={`${selectedDistrict.name} district, Odisha`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 38vw"
+                      className="img-vivid object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border border-white/10"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 -top-4 h-24 w-24 rounded-full border border-brand-ochre/20"
+                  className="absolute inset-0 bg-gradient-to-t from-[#07141F]/92 via-[#07141F]/42 to-[#07141F]/10"
                 />
 
-                <div className="relative flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-ochre">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {selectedDistrict.regionLabel} · HQ:{" "}
-                    {selectedDistrict.headquarters}
+                <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3 sm:inset-x-5 sm:top-5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#04101A]/45 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md">
+                    <MapPin className="h-3 w-3 text-brand-ochre" />
+                    {selectedDistrict.regionLabel}
                   </span>
-                  <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
-                    {selectedDistrict.places.length} Featured Places
+                  <span className="rounded-full border border-white/25 bg-[#04101A]/45 px-2.5 py-1 text-right text-[9.5px] font-medium uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">
+                    HQ · {selectedDistrict.headquarters}
                   </span>
                 </div>
 
-                <motion.h3
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
-                  className="relative mt-2.5 font-serif text-3xl font-semibold text-background sm:text-[2.1rem]"
-                >
-                  {selectedDistrict.name} District
-                </motion.h3>
-                <p className="relative mt-1 max-w-md text-xs leading-relaxed text-background/80 sm:text-sm">
-                  {selectedDistrict.tagline}
-                </p>
+                <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-5">
+                  <p className="inline-flex items-center gap-2 rounded-full border border-brand-gold-bright/40 bg-brand-gold-bright/15 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-brand-gold-bright backdrop-blur-md">
+                    District Explorer
+                  </p>
+                  <h3 className="mt-2.5 font-serif text-3xl font-medium leading-none text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-4xl">
+                    {selectedDistrict.name}
+                  </h3>
+                  <p className="mt-2 max-w-md text-xs leading-relaxed text-white/85 sm:text-[13px]">
+                    {selectedDistrict.tagline}
+                  </p>
+                </div>
               </div>
 
-              {/* District live weather & compact forecast */}
+              {/* Live weather */}
               <DistrictWeatherPanel
                 district={selectedDistrict}
                 status={weatherStatus}
@@ -171,36 +200,21 @@ export default function InteractiveMapSection({ embedded = false }) {
                 onRetry={retryWeather}
               />
 
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
+              {/* Tourist attractions */}
+              <div className="flex-1 space-y-3 px-4 py-4 sm:px-5 sm:py-5">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-brand-primary-dark">
+                    Tourist Attractions
+                  </h4>
+                  <span className="text-[10px] text-ink-muted">
+                    {selectedDistrict.places.length} places · live site weather
+                  </span>
+                </div>
 
-      <div className="border-t border-border-warm">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={selectedDistrict.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-          >
-            {/* Featured places for the selected district */}
-            <div className="space-y-3.5 p-4 sm:p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h4 className="text-sm font-semibold text-foreground">
-                  Featured places in {selectedDistrict.name}
-                </h4>
-                <span className="text-[11px] text-ink-subtle">
-                  Live weather at each site
-                </span>
-              </div>
-
-              {selectedDistrict.places.length > 0 ? (
-                <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:-mx-5 sm:px-5">
+                <div className="space-y-3">
                   {selectedDistrict.places.map((place, idx) => (
                     <AttractionShowcaseCard
-                      key={place.name}
+                      key={`${selectedDistrict.id}-${place.name}`}
                       place={place}
                       districtName={selectedDistrict.name}
                       weather={weatherData?.placesWeather?.[idx] || null}
@@ -209,28 +223,25 @@ export default function InteractiveMapSection({ embedded = false }) {
                     />
                   ))}
                 </div>
-              ) : null}
-            </div>
+              </div>
 
-            {/* District footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-warm bg-surface-warm px-5 py-4">
-              <Button
-                href={`/regions/${selectedDistrict.region}`}
-                variant="primary"
-                size="sm"
-              >
-                <span>Explore {selectedDistrict.regionLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Button>
-              <Link
-                href="/tourist-places"
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-secondary transition-colors hover:text-brand-primary"
-              >
-                All Tourist Places →
-              </Link>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+              {/* Explore destination CTA */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-3xl border-t border-white/70 bg-gradient-to-r from-white/75 to-brand-teal-soft/65 px-4 py-4 backdrop-blur-xl sm:px-5 lg:rounded-bl-none lg:rounded-br-3xl">
+                <Button href={districtHref} variant="primary" size="sm">
+                  <span>Explore Destination</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+                <Link
+                  href={`/regions/${selectedDistrict.region}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-teal/25 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal-dark shadow-[0_8px_20px_-16px_rgba(21,43,60,0.45)] backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary-dark"
+                >
+                  <span>Explore {selectedDistrict.regionLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );
@@ -240,16 +251,28 @@ export default function InteractiveMapSection({ embedded = false }) {
   }
 
   return (
-    <section className="section-padding bg-background">
-      <div className="container-tourism space-y-9">
+    <section
+      id="explore-map"
+      aria-label="Explore Odisha district by district"
+      className="bg-luminous-ivory section-padding relative overflow-x-clip"
+    >
+      <div
+        aria-hidden="true"
+        className="glow-orb top-24 -right-20 h-80 w-80 bg-brand-primary-bright/25"
+      />
+      <div
+        aria-hidden="true"
+        className="glow-orb bottom-10 -left-20 h-80 w-80 bg-brand-teal-bright/25"
+      />
+      <div className="container-tourism relative z-10">
         <SectionHeading
-          eyebrow="Odisha Travel & Weather Explorer"
-          title="Explore Odisha, District by District"
-          subtitle="Select any of Odisha's 30 districts on the living map to inspect live local weather, 24-hour and 3-day forecasts, and curated attractions."
+          eyebrow="Interactive Odisha Map"
+          title="Explore Odisha, District by District."
+          subtitle="Discover the hidden treasures, local experiences and natural beauty of all 30 districts of Odisha."
           actionLabel="Open Full Tourist Map"
           actionHref="/travel-guides/tourist-map"
         />
-        <SlideReveal from="up" delay={0.1}>
+        <SlideReveal from="up" delay={0.08} amount={0.02} className="mt-11 lg:mt-14">
           {content}
         </SlideReveal>
       </div>

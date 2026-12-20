@@ -8,37 +8,37 @@ import { ODISHA_DISTRICTS } from "@/data/odishaDistricts";
 const REGION_STYLES = {
   east: {
     gradId: "odisha-grad-east",
-    stopTop: "#DCEBE5",
-    stopBottom: "#B5CFC5",
-    base: "#C8DDD5",
+    stopTop: "#D8F1EC",
+    stopBottom: "#9CD8D1",
+    base: "#BCE4DF",
     label: "East",
   },
   central: {
     gradId: "odisha-grad-central",
-    stopTop: "#F3EAD7",
-    stopBottom: "#D8C8AC",
-    base: "#E5D8BF",
+    stopTop: "#FFF1D6",
+    stopBottom: "#EBCF9C",
+    base: "#F4E1B9",
     label: "Central",
   },
   north: {
     gradId: "odisha-grad-north",
-    stopTop: "#E3EEDB",
-    stopBottom: "#BACFB0",
-    base: "#CEE0C4",
+    stopTop: "#E0F2E5",
+    stopBottom: "#B3D9C0",
+    base: "#CBE6D4",
     label: "North",
   },
   west: {
     gradId: "odisha-grad-west",
-    stopTop: "#F3E2D8",
-    stopBottom: "#D6B8AA",
-    base: "#E4CCBF",
+    stopTop: "#FFE5D5",
+    stopBottom: "#ECB894",
+    base: "#F6D0B9",
     label: "West",
   },
   south: {
     gradId: "odisha-grad-south",
-    stopTop: "#E8E6F2",
-    stopBottom: "#C4C0D8",
-    base: "#D6D3E6",
+    stopTop: "#E5F0FA",
+    stopBottom: "#B4D4EA",
+    base: "#CFE3F2",
     label: "South",
   },
 };
@@ -109,11 +109,11 @@ export default function OdishaDistrictMap({
       className={
         embeddedInFrame
           ? "flex h-full flex-col bg-surface-warm"
-          : "overflow-hidden rounded-sm border border-border-warm bg-surface-warm shadow-[0_20px_50px_-38px_rgba(18,33,28,0.55)]"
+          : "overflow-hidden rounded-sm border border-border-warm bg-surface-warm shadow-[0_20px_50px_-38px_rgba(21,43,60,0.55)]"
       }
     >
       {/* Cartographic Relief Stage */}
-      <div className="relative flex flex-1 flex-col justify-center overflow-hidden bg-[radial-gradient(ellipse_at_45%_42%,#FAF7F0_0%,#EDE7D8_70%,#E4DEC9_100%)] px-1.5 pb-2 pt-3 sm:px-4 sm:pb-4 sm:pt-4">
+      <div className="relative flex flex-1 flex-col justify-center overflow-hidden bg-[radial-gradient(ellipse_at_42%_40%,#FFFFFF_0%,#FFF6E9_46%,#E6F3EF_100%)] px-1.5 pb-2 pt-3 sm:px-4 sm:pb-4 sm:pt-4">
         <div className="pointer-events-none absolute left-3 top-3 z-10 max-w-[70%] sm:left-5 sm:top-5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -125,9 +125,9 @@ export default function OdishaDistrictMap({
                 duration: reduced ? 0 : 0.18,
                 ease: EASE_EDITORIAL,
               }}
-              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border-warm bg-surface-card/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-brand-secondary shadow-sm"
+              className="glass-pill-light inline-flex max-w-full items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-semibold text-brand-secondary"
             >
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#F5B45F] to-[#D9784F] shadow-[0_0_8px_rgba(240,154,86,0.8)]" />
               <span className="truncate">{statusLabel}</span>
             </motion.span>
           </AnimatePresence>
@@ -143,7 +143,7 @@ export default function OdishaDistrictMap({
         />
 
         {/* Compass rose */}
-        <div className="pointer-events-none absolute right-5 top-5 z-10 hidden h-12 w-12 items-center justify-center rounded-full border border-brand-secondary/15 bg-background/75 text-brand-secondary/85 shadow-sm backdrop-blur-sm sm:flex">
+        <div className="glass-pill-light pointer-events-none absolute right-5 top-5 z-10 hidden h-12 w-12 items-center justify-center text-brand-secondary/85 sm:flex">
           <span className="absolute top-0.5 text-[8px] font-bold tracking-[0.18em]">
             N
           </span>
@@ -225,8 +225,8 @@ export default function OdishaDistrictMap({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#F5DFBE" />
-                <stop offset="100%" stopColor="#DFAF75" />
+                <stop offset="0%" stopColor="#FFE5AE" />
+                <stop offset="100%" stopColor="#F3B363" />
               </linearGradient>
 
               <linearGradient
@@ -236,9 +236,9 @@ export default function OdishaDistrictMap({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#DC8E64" />
-                <stop offset="55%" stopColor="#B66F4B" />
-                <stop offset="100%" stopColor="#8F4D2D" />
+                <stop offset="0%" stopColor="#FFB877" />
+                <stop offset="55%" stopColor="#E07B4F" />
+                <stop offset="100%" stopColor="#B95234" />
               </linearGradient>
 
               <linearGradient
@@ -248,8 +248,8 @@ export default function OdishaDistrictMap({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#E1EEE9" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#C1DCD3" stopOpacity="0.95" />
+                <stop offset="0%" stopColor="#DDF2EF" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#B7E1DC" stopOpacity="0.95" />
               </linearGradient>
 
               <pattern
@@ -261,11 +261,11 @@ export default function OdishaDistrictMap({
                 <path
                   d="M 64 0 L 0 0 0 64"
                   fill="none"
-                  stroke="#173D32"
+                  stroke="#152B3C"
                   strokeWidth="0.6"
                   strokeOpacity="0.065"
                 />
-                <circle cx="0" cy="0" r="1.1" fill="#173D32" opacity="0.11" />
+                <circle cx="0" cy="0" r="1.1" fill="#152B3C" opacity="0.11" />
               </pattern>
             </defs>
 
@@ -276,8 +276,8 @@ export default function OdishaDistrictMap({
               width="992"
               height="856"
               rx="10"
-              fill="#F5F1E7"
-              stroke="#DDD7C8"
+              fill="#FFFDF8"
+              stroke="#F0DFC4"
               strokeWidth="1.2"
             />
             <rect
@@ -293,11 +293,11 @@ export default function OdishaDistrictMap({
             <g pointerEvents="none">
               <path
                 d="M445,842 C535,765 620,660 715,575 C815,485 900,385 996,265 L996,832 C996,838 992,842 986,842 Z"
-                fill="#E8F2EE"
+                fill="#E9F7F4"
               />
               <path
                 d="M500,842 C585,770 675,675 765,595 C855,515 925,425 996,330 L996,832 C996,838 992,842 986,842 Z"
-                fill="#D8EAE4"
+                fill="#D3EDE8"
               />
               <path
                 d="M575,842 C660,775 745,690 830,615 C900,555 950,485 996,415 L996,832 C996,838 992,842 986,842 Z"
@@ -309,7 +309,7 @@ export default function OdishaDistrictMap({
                 fontSize="17"
                 fontWeight="600"
                 letterSpacing="5.5"
-                fill="#173D32"
+                fill="#152B3C"
                 opacity="0.34"
               >
                 BAY OF BENGAL
@@ -326,7 +326,7 @@ export default function OdishaDistrictMap({
                 <path
                   key={`ambient-shadow-${district.id}`}
                   d={district.path}
-                  fill="#0E261E"
+                  fill="#0A1824"
                 />
               ))}
             </g>
@@ -337,8 +337,8 @@ export default function OdishaDistrictMap({
                 <path
                   key={`slab-deep-${district.id}`}
                   d={district.path}
-                  fill="#1F4036"
-                  stroke="#1F4036"
+                  fill="#17384D"
+                  stroke="#17384D"
                   strokeWidth="2.4"
                   strokeLinejoin="round"
                 />
@@ -351,8 +351,8 @@ export default function OdishaDistrictMap({
                 <path
                   key={`slab-mid-${district.id}`}
                   d={district.path}
-                  fill="#2C5245"
-                  stroke="#2C5245"
+                  fill="#24526A"
+                  stroke="#24526A"
                   strokeWidth="1.8"
                   strokeLinejoin="round"
                 />
@@ -365,8 +365,8 @@ export default function OdishaDistrictMap({
                 <path
                   key={`slab-lip-${district.id}`}
                   d={district.path}
-                  fill="#B7AE9B"
-                  stroke="#B7AE9B"
+                  fill="#C0B39E"
+                  stroke="#C0B39E"
                   strokeWidth="1.2"
                   strokeLinejoin="round"
                 />
@@ -388,11 +388,11 @@ export default function OdishaDistrictMap({
                   fillRule="evenodd"
                   fill={
                     isSelected
-                      ? "rgba(18, 41, 33, 0.35)"
+                      ? "rgba(21, 43, 60, 0.28)"
                       : `url(#${styleCfg.gradId})`
                   }
                   fillOpacity={isDimmed && !isSelected ? 0.34 : 1}
-                  stroke="#FBF8F1"
+                  stroke="#F5F0E7"
                   strokeOpacity={isDimmed && !isSelected ? 0.45 : 0.92}
                   strokeWidth="1.35"
                   strokeLinejoin="round"
@@ -444,8 +444,8 @@ export default function OdishaDistrictMap({
                     fontSize="13.5"
                     fontWeight="600"
                     letterSpacing="0.2"
-                    fill="#22312B"
-                    stroke="#FBF8F1"
+                    fill="#152B3C"
+                    stroke="#F5F0E7"
                     strokeWidth="2.8"
                     paintOrder="stroke"
                     opacity={0.92}
@@ -462,13 +462,13 @@ export default function OdishaDistrictMap({
                 <path
                   d={hoveredDistrict.path}
                   transform="translate(2, 2)"
-                  fill="rgba(18, 41, 33, 0.22)"
+                  fill="rgba(13, 30, 43, 0.22)"
                 />
                 <path
                   d={hoveredDistrict.path}
                   transform={`translate(0, ${HOVER_LIFT_Y + 3})`}
-                  fill="#9F6F42"
-                  stroke="#9F6F42"
+                  fill="#B88A4F"
+                  stroke="#B88A4F"
                   strokeWidth="1.2"
                   strokeLinejoin="round"
                 />
@@ -476,7 +476,7 @@ export default function OdishaDistrictMap({
                   d={hoveredDistrict.path}
                   transform={`translate(0, ${HOVER_LIFT_Y})`}
                   fill="url(#odisha-grad-hover)"
-                  stroke="#173D32"
+                  stroke="#152B3C"
                   strokeWidth="1.8"
                   strokeLinejoin="round"
                 />
@@ -487,7 +487,7 @@ export default function OdishaDistrictMap({
                   dominantBaseline="central"
                   fontSize="14.5"
                   fontWeight="700"
-                  fill="#173D32"
+                  fill="#152B3C"
                   stroke="#FFF7EA"
                   strokeWidth="3"
                   paintOrder="stroke"
@@ -510,31 +510,31 @@ export default function OdishaDistrictMap({
               <path
                 d={selectedDistrict.path}
                 filter="url(#odisha-selected-cast)"
-                fill="#0D221B"
+                fill="#08131C"
               />
 
               {/* Stacked 3D terracotta extrusion walls from surface to lifted peak */}
               <path
                 d={selectedDistrict.path}
                 transform={`translate(0, ${SELECTED_LIFT_Y + 9})`}
-                fill="#5E301B"
-                stroke="#5E301B"
+                fill="#7A3A20"
+                stroke="#7A3A20"
                 strokeWidth="1.5"
                 strokeLinejoin="round"
               />
               <path
                 d={selectedDistrict.path}
                 transform={`translate(0, ${SELECTED_LIFT_Y + 5})`}
-                fill="#7D4226"
-                stroke="#7D4226"
+                fill="#A84E2E"
+                stroke="#A84E2E"
                 strokeWidth="1.3"
                 strokeLinejoin="round"
               />
               <path
                 d={selectedDistrict.path}
                 transform={`translate(0, ${SELECTED_LIFT_Y + 2})`}
-                fill="#995635"
-                stroke="#995635"
+                fill="#C96540"
+                stroke="#C96540"
                 strokeWidth="1.1"
                 strokeLinejoin="round"
               />
@@ -544,7 +544,7 @@ export default function OdishaDistrictMap({
                 d={selectedDistrict.path}
                 transform={`translate(0, ${SELECTED_LIFT_Y})`}
                 fill="url(#odisha-grad-selected)"
-                stroke="#FDF8EF"
+                stroke="#F5F0E7"
                 strokeWidth="1.8"
                 strokeLinejoin="round"
               />
@@ -554,7 +554,7 @@ export default function OdishaDistrictMap({
                 d={selectedDistrict.path}
                 transform={`translate(0, ${SELECTED_LIFT_Y})`}
                 fill="none"
-                stroke="#143329"
+                stroke="#152B3C"
                 strokeWidth="1.15"
                 strokeLinejoin="round"
                 opacity="0.7"
@@ -566,15 +566,15 @@ export default function OdishaDistrictMap({
                   cx={selectedDistrict.labelX}
                   cy={selectedDistrict.labelY + SELECTED_LIFT_Y - 17}
                   r="7"
-                  fill="#B66F4B"
+                  fill="#E07B4F"
                   className="map-marker-ping"
                 />
                 <circle
                   cx={selectedDistrict.labelX}
                   cy={selectedDistrict.labelY + SELECTED_LIFT_Y - 17}
                   r="4.5"
-                  fill="#F7F5EF"
-                  stroke="#173D32"
+                  fill="#F5F0E7"
+                  stroke="#152B3C"
                   strokeWidth="2"
                 />
                 <circle
@@ -582,7 +582,7 @@ export default function OdishaDistrictMap({
                   cy={selectedDistrict.labelY + SELECTED_LIFT_Y - 17}
                   r="9"
                   fill="none"
-                  stroke="#F7F5EF"
+                  stroke="#F5F0E7"
                   strokeOpacity="0.65"
                   strokeWidth="1.5"
                 />
@@ -612,7 +612,7 @@ export default function OdishaDistrictMap({
                   dominantBaseline="central"
                   fontSize="28"
                   fontWeight="700"
-                  fill="#F7F5EF"
+                  fill="#F5F0E7"
                   stroke="#6C371E"
                   strokeWidth="4.5"
                   paintOrder="stroke"
@@ -632,7 +632,7 @@ export default function OdishaDistrictMap({
                     : undefined
                 }
                 fill="none"
-                stroke="#0F2A22"
+                stroke="#152B3C"
                 strokeWidth="3.2"
                 strokeLinejoin="round"
                 pointerEvents="none"
@@ -648,7 +648,7 @@ export default function OdishaDistrictMap({
                   width={hoverPillWidth}
                   height="28"
                   rx="14"
-                  fill="rgba(15, 36, 29, 0.24)"
+                  fill="rgba(8, 19, 28, 0.24)"
                 />
                 <rect
                   x={hoverPillX}
@@ -656,8 +656,8 @@ export default function OdishaDistrictMap({
                   width={hoverPillWidth}
                   height="28"
                   rx="14"
-                  fill="#173D32"
-                  stroke="#F7F5EF"
+                  fill="#152B3C"
+                  stroke="#F5F0E7"
                   strokeWidth="1.5"
                 />
                 <text
@@ -667,7 +667,7 @@ export default function OdishaDistrictMap({
                   dominantBaseline="central"
                   fontSize="12.5"
                   fontWeight="600"
-                  fill="#F7F5EF"
+                  fill="#F5F0E7"
                   letterSpacing="0.2"
                 >
                   {shortName(hoveredDistrict.name)} · {hoveredDistrict.places.length}{" "}
@@ -680,12 +680,12 @@ export default function OdishaDistrictMap({
       </div>
 
       {/* Bottom Legend + Step Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-warm bg-background/55 px-4 py-3 text-[11px] text-ink-muted sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-3xl border-t border-white/70 bg-white/60 px-4 py-3 text-[11px] text-ink-muted backdrop-blur-xl sm:px-6">
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
           {Object.entries(REGION_STYLES).map(([key, config]) => (
             <span key={key} className="inline-flex items-center gap-1.5">
               <span
-                className="h-2.5 w-2.5 rounded-xs border border-black/15"
+                className="h-2.5 w-2.5 rounded-full border border-white shadow-sm"
                 style={{ backgroundColor: config.base }}
               />
               <span>{config.label}</span>
@@ -703,7 +703,7 @@ export default function OdishaDistrictMap({
                 type="button"
                 onClick={() => onStepDistrict(-1)}
                 aria-label="Previous district"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-border-warm bg-background text-brand-secondary transition-colors hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/85 text-brand-secondary shadow-sm backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -711,7 +711,7 @@ export default function OdishaDistrictMap({
                 type="button"
                 onClick={() => onStepDistrict(1)}
                 aria-label="Next district"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-border-warm bg-background text-brand-secondary transition-colors hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/85 text-brand-secondary shadow-sm backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>

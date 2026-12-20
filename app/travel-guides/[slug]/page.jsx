@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import TravelGuideTemplate from "@/components/templates/TravelGuideTemplate";
 import { TRAVEL_GUIDES, getTravelGuideBySlug } from "@/data/travelGuides";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return TRAVEL_GUIDES.map((g) => ({ slug: g.slug }));
 }

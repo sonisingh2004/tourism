@@ -1,15 +1,14 @@
 import { Suspense } from "react";
-import { Cormorant_Garamond, DM_Sans, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Manrope, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 import MotionProvider from "@/components/ui/MotionProvider";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 const cormorant = Cormorant_Garamond({
@@ -30,14 +29,14 @@ export const metadata = {
     template: "%s | Odisha Vacations",
   },
   description:
-    "Explore ancient Kalinga heritage, Blue Flag beaches, Chilika Lagoon, Eastern Ghats hill retreats, living crafts, and curated tours across Odisha with Odisha Vacations.",
+    "Discover the soul of Odisha — from the 13th-century Sun Temple at Konark and Puri's sacred coastline to Chilika's tranquil waters, Similipal's forests, living crafts and vibrant festivals.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${cormorant.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${cormorant.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning

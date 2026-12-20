@@ -7,6 +7,8 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import BlogCard from "@/components/cards/BlogCard";
 import { BLOGS, getBlogBySlug } from "@/data/blogs";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return BLOGS.map((b) => ({ slug: b.slug }));
 }

@@ -1,107 +1,223 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, MapPin } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import { EVENTS } from "@/data/events";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Badge from "@/components/ui/Badge";
-import EventCard from "@/components/cards/EventCard";
-import { KalingaBorderDivider, KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { ClipReveal, ImageReveal, ParallaxMedia, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import {
+  ClipReveal,
+  HeadingReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/MotionPrimitives";
+
+const IMAGE_MOTION =
+  "img-vivid object-cover transition-transform duration-[1350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]";
+
+const FEATURED_SLUGS = [
+  "puri-ratha-jatra",
+  "konark-dance-festival",
+  "bali-jatra-cuttack",
+  "nuakhai-harvest-festival",
+  "magha-saptami-chandrabhaga",
+  "eco-retreat-odisha",
+];
+
+const SUPPORT_LAYOUT = [
+  { span: "lg:col-span-7", frame: "aspect-[16/10]", offset: "" },
+  { span: "lg:col-span-5", frame: "aspect-[4/3] lg:aspect-[16/11]", offset: "lg:mt-10" },
+  { span: "lg:col-span-4", frame: "aspect-[4/3]", offset: "" },
+  { span: "lg:col-span-4", frame: "aspect-[4/3]", offset: "" },
+  { span: "lg:col-span-4", frame: "aspect-[4/3]", offset: "" },
+];
+
+function EventMeta({ event }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+      <span className="rounded-full border border-brand-primary/25 bg-white/80 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-primary-dark shadow-[0_6px_14px_-10px_rgba(201,113,75,0.5)] backdrop-blur-md">
+        {event.categoryLabel}
+      </span>
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium leading-snug text-ink-muted">
+        <CalendarDays className="h-3.5 w-3.5 shrink-0 text-brand-primary" />
+        {event.dateRange}
+      </span>
+    </div>
+  );
+}
 
 export default function UpcomingEventsSection() {
-  const leadEvent = EVENTS[0];
-  const secondaryEvents = EVENTS.slice(1, 4);
+  const featuredEvents = FEATURED_SLUGS.map((slug) =>
+    EVENTS.find((event) => event.slug === slug)
+  ).filter(Boolean);
+  const [leadEvent, ...supportingEvents] = featuredEvents;
+
+  if (!leadEvent) return null;
 
   return (
     <section
-      id="upcoming-events"
-      className="section-padding bg-heritage-texture relative overflow-hidden"
+      id="festivals"
+      aria-label="Culture, festivals and events"
+      className="bg-luminous-ivory section-padding relative overflow-hidden"
     >
-      <KonarkWheelWatermark className="absolute -top-24 -right-24 h-80 w-80 text-brand-secondary opacity-[0.045]" />
-      <div className="container-tourism relative z-10 space-y-11">
+      <div
+        aria-hidden="true"
+        className="glow-orb top-24 -right-20 h-80 w-80 bg-brand-primary-bright/25"
+      />
+
+      <div className="container-tourism relative z-10">
         <SectionHeading
-          eyebrow="Cultural Highlights"
-          title="Upcoming Events & Festivals"
-          subtitle="Experience Odisha's celebrated classical dance stages, coastal glamping seasons, and sacred temple festivals."
+          eyebrow="Culture, Festivals & Events"
+          title="Celebrate Odisha's Living Traditions."
+          subtitle="From sacred chariot processions on Puri's Grand Road to classical dance beneath the Konark sky, every season brings a reason to travel."
           actionLabel="View All Events"
           actionHref="/events"
         />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Spotlight Lead Event */}
-          <ClipReveal variant="left" className="rounded-sm lg:col-span-5">
-            <article className="group relative flex h-full min-h-[450px] flex-col justify-between overflow-hidden rounded-sm border border-border-warm shadow-md">
-            <ParallaxMedia className="absolute inset-0" strength={5}>
-              <ImageReveal className="absolute inset-0" delay={0.15}>
+        {/* Featured lead festival */}
+        <div className="mt-11 grid gap-0 overflow-hidden rounded-3xl border border-white/70 shadow-[0_34px_80px_-42px_rgba(21,43,60,0.6)] lg:mt-16 lg:grid-cols-12 lg:items-stretch">
+          <div className="lg:col-span-7">
+            <ClipReveal variant="left" className="h-full">
+              <Link
+                href={`/events/${leadEvent.slug}`}
+                className="group relative block aspect-[4/3] w-full overflow-hidden bg-surface-dark sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[560px]"
+              >
                 <Image
                   src={leadEvent.image}
                   alt={leadEvent.title}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className={IMAGE_MOTION}
                 />
-              </ImageReveal>
-            </ParallaxMedia>
-            <div className="overlay-editorial-bottom absolute inset-0" />
-
-            {/* Top Date Plaque */}
-            <div className="relative z-10 flex items-start justify-between p-6">
-              <div className="rounded-sm border border-white/25 bg-surface-dark/80 px-3.5 py-2 text-center text-background backdrop-blur-md">
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-ochre">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#04101A]/86 via-[#04101A]/22 to-transparent"
+                />
+                <span className="glass-pill absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-white sm:top-7 sm:left-7">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-gold-bright shadow-[0_0_10px_rgba(242,196,120,0.9)]" aria-hidden="true" />
+                  Flagship Festival
+                </span>
+                <p className="text-sunrise-gradient absolute bottom-5 left-5 font-serif text-4xl italic leading-none sm:bottom-7 sm:left-7 sm:text-5xl">
                   {leadEvent.month}
-                </span>
-                <span className="mt-0.5 block font-serif text-lg font-semibold leading-tight">
-                  01–05
-                </span>
-              </div>
-              <Badge variant="gold">Flagship Gathering</Badge>
-            </div>
+                </p>
+              </Link>
+            </ClipReveal>
+          </div>
 
-            <div className="relative z-10 space-y-3.5 p-6 text-background sm:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-ochre">
-                {leadEvent.dateRange}
+          <div className="relative isolate flex flex-col justify-center overflow-hidden bg-gradient-to-br from-brand-secondary via-[#173A4E] to-brand-secondary-dark px-6 py-9 text-white sm:px-10 lg:col-span-5 lg:px-11 lg:py-12">
+            <div
+              aria-hidden="true"
+              className="glow-orb -right-10 -bottom-16 h-60 w-60 bg-brand-primary-bright/30"
+            />
+            <div className="relative z-10">
+              <p className="glass-pill inline-flex w-fit items-center gap-2 px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.22em] text-brand-gold-bright">
+                {leadEvent.categoryLabel}
               </p>
 
-              <Link href={`/events/${leadEvent.slug}`}>
-                <h3 className="font-serif text-3xl font-semibold leading-tight text-background transition-colors group-hover:text-brand-ochre sm:text-[2.1rem]">
-                  {leadEvent.title}
-                </h3>
-              </Link>
+              <p className="mt-4 inline-flex items-center gap-2 font-serif text-xl italic text-brand-gold-bright">
+                <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                <span>{leadEvent.dateRange}</span>
+              </p>
 
-              <p className="text-sm leading-relaxed text-background/85">
+              <HeadingReveal
+                as="h3"
+                text={leadEvent.title}
+                className="mt-4 font-serif text-[clamp(2.1rem,1.7rem+1.5vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.015em] text-white"
+              />
+
+              <p className="mt-4 text-sm leading-relaxed text-white/78 sm:text-[15px]">
                 {leadEvent.shortDescription}
               </p>
 
-              <div className="flex items-center justify-between border-t border-white/15 pt-3 text-xs text-background/80">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-brand-ochre" />
-                  <span>{leadEvent.location}</span>
-                </span>
+              <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-white/68">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-gold-bright" />
+                <span>{leadEvent.location}</span>
+              </p>
+
+              <div className="mt-7">
+                <Link
+                  href={`/events/${leadEvent.slug}`}
+                  className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-white/30 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_14px_32px_-14px_rgba(240,154,86,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
+                >
+                  <span>View Event Details</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
               </div>
-
-              <Link
-                href={`/events/${leadEvent.slug}`}
-                className="inline-flex items-center gap-2 pt-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand-ochre hover:text-background"
-              >
-                <Calendar className="h-3.5 w-3.5" />
-                <span>Explore Schedule & Highlights</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
             </div>
-          </article>
-          </ClipReveal>
-
-          {/* Horizontal List of Upcoming Events */}
-          <StaggerGroup className="flex flex-col justify-between gap-4 lg:col-span-7">
-            {secondaryEvents.map((event, idx) => (
-              <StaggerItem key={event.slug} x={48}>
-                <EventCard event={event} layout="horizontal" imageDelay={0.3 + idx * 0.12} />
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          </div>
         </div>
 
-        <KalingaBorderDivider className="pt-2" />
+        {/* Supporting festivals editorial grid */}
+        <StaggerGroup
+          stagger={0.08}
+          className="mt-14 grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:mt-20 lg:grid-cols-12 lg:items-start lg:gap-x-7 lg:gap-y-16"
+        >
+          {supportingEvents.map((event, idx) => {
+            const layout = SUPPORT_LAYOUT[idx] || SUPPORT_LAYOUT[0];
+            return (
+              <StaggerItem
+                key={event.slug}
+                y={36}
+                className={`${layout.span} ${layout.offset}`}
+              >
+                <article className="group">
+                  <ClipReveal variant={idx === 0 ? "up" : idx % 2 === 0 ? "left" : "right"}>
+                    <Link
+                      href={`/events/${event.slug}`}
+                      aria-label={`View details for ${event.title}`}
+                      className={`hover-glow relative block w-full overflow-hidden rounded-2xl border border-white/70 bg-surface-dark shadow-[0_26px_55px_-32px_rgba(21,43,60,0.6)] ${layout.frame}`}
+                    >
+                      <Image
+                        src={event.image}
+                        alt={event.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 36vw"
+                        className={IMAGE_MOTION}
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#04101A]/82 via-[#04101A]/12 to-transparent"
+                      />
+                      <span className="glass-pill absolute top-4 left-4 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-gold-bright">
+                        {event.categoryLabel}
+                      </span>
+                      <p className="text-sunrise-gradient absolute bottom-4 left-4 font-serif text-2xl italic leading-none sm:bottom-5 sm:left-5 sm:text-[1.7rem]">
+                        {event.month}
+                      </p>
+                    </Link>
+                  </ClipReveal>
+
+                  <div className="mt-5 space-y-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
+                    <EventMeta event={event} />
+
+                    <Link href={`/events/${event.slug}`} className="block">
+                      <h3 className="font-serif text-[1.7rem] font-medium leading-[1.14] text-foreground transition-colors duration-300 group-hover:text-brand-primary sm:text-[1.9rem]">
+                        {event.title}
+                      </h3>
+                    </Link>
+
+                    <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted">
+                      {event.shortDescription}
+                    </p>
+
+                    <p className="flex items-start gap-1.5 text-[11px] leading-snug text-ink-muted">
+                      <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-brand-primary" />
+                      <span className="line-clamp-1">{event.location}</span>
+                    </p>
+
+                    <div className="pt-1">
+                      <Link
+                        href={`/events/${event.slug}`}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_10px_24px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
+                      >
+                        <span>View Event Details</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
       </div>
     </section>
   );

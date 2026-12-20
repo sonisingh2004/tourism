@@ -438,6 +438,48 @@ export function HeadingReveal({
   );
 }
 
+/**
+ * Animates a genuine statistic from zero when it enters the viewport.
+ * Respects prefers-reduced-motion by rendering the final value immediately.
+ */
+export function StatCounter({
+  value,
+  prefix = "",
+  suffix = "",
+  duration = 1.6,
+  className = "",
+}) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const reduced = useReducedMotion();
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (reduced || !inView) return undefined;
+
+    let frame;
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min((now - start) / (duration * 1000), 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(value * eased));
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, value, duration, reduced]);
+
+  const shown = reduced ? value : display;
+
+  return (
+    <span ref={ref} className={className}>
+      {prefix}
+      {shown.toLocaleString("en-IN")}
+      {suffix}
+    </span>
+  );
+}
+
 export function RevealLine({
   children,
   className = "",

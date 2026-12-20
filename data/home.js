@@ -1,3 +1,187 @@
+export const HERO_CONTENT = {
+  eyebrow: "DISCOVER THE SOUL OF ODISHA",
+  headingLines: [
+    ["Where", "Timeless", "Heritage"],
+    ["Meets", "Untamed", "Beauty."],
+  ],
+  headingPlain: "Where Timeless Heritage Meets Untamed Beauty.",
+  description:
+    "From ancient architectural wonders and sacred coastlines to untouched forests and vibrant cultural traditions, discover the extraordinary beauty of Odisha.",
+  primaryCta: { label: "Explore Destinations", href: "/destinations" },
+  secondaryCta: { label: "Plan Your Journey", href: "/contact" },
+  location: "ODISHA, INDIA",
+  video: "/videos/odisha-hero.mp4",
+  poster: "/images/hero-poster.jpg",
+  fallbackImage: "/images/hero-sun-temple.jpg",
+};
+
+export const BRAND_STORY = {
+  eyebrow: "THE BEAUTY OF EASTERN INDIA",
+  heading: "A Land of Stories, Traditions & Timeless Wonders.",
+  lead: "Odisha is where India's eastern seaboard keeps its most soulful secrets—monumental temple spires raised by Kalinga artisans, sacred shores washed by the Bay of Bengal, and emerald forests that shelter some of the subcontinent's rarest wildlife.",
+  body: "Beyond its monuments, Odisha is a living culture: Pattachitra painters in Raghurajpur, weavers at Sambalpuri pit looms, temple kitchens serving centuries-old Mahaprasad, and communities whose festivals fill every season with colour, music and devotion.",
+  image: "/images/temple-city-heritage.jpg",
+  imageAlt: "Sandstone temple spires in Bhubaneswar's Old Town",
+  imageCaptionLeft: "Bhubaneswar · The Temple City",
+  imageCaptionRight: "2,000+ Years of Heritage",
+};
+
+export const GENUINE_STATS = [
+  { value: 485, suffix: " km", label: "Bay of Bengal Coastline" },
+  { value: 30, suffix: "", label: "Districts to Discover" },
+  { value: 62, suffix: "", label: "Indigenous Communities" },
+  { value: 19, suffix: "+", label: "Wildlife Sanctuaries" },
+];
+
+export const FEATURED_DESTINATIONS = [
+  {
+    slug: "puri-golden-beach-jagannath",
+    name: "Puri",
+    category: "Sacred Coast",
+    description:
+      "Jagannath Temple, Blue Flag Golden Beach and centuries of living pilgrimage tradition.",
+  },
+  {
+    slug: "konark-sun-temple",
+    name: "Konark",
+    category: "UNESCO Heritage",
+    description:
+      "The 13th-century stone chariot of Surya, carved with celestial precision beside the sea.",
+  },
+  {
+    slug: "chilika-lake",
+    name: "Chilika Lake",
+    category: "Lagoon & Wetlands",
+    description:
+      "Asia's largest brackish lagoon, alive with Irrawaddy dolphins and winter migratory birds.",
+  },
+  {
+    slug: "bhitarkanika-national-park",
+    name: "Bhitarkanika",
+    category: "Mangrove Wilderness",
+    description:
+      "Tidal creeks, saltwater crocodiles and one of India's most important mangrove ecosystems.",
+  },
+  {
+    slug: "daringbadi-hill-station",
+    name: "Daringbadi",
+    category: "Highland Retreat",
+    description:
+      "Pine-covered ridges, misty valleys and cool coffee gardens—the 'Kashmir of Odisha'.",
+  },
+  {
+    slug: "similipal-biosphere-reserve",
+    name: "Similipal",
+    category: "Forests & Waterfalls",
+    description:
+      "A vast biosphere reserve of Sal forests, tigers and thundering waterfalls like Barehipani.",
+  },
+  {
+    slug: "koraput-deomali",
+    name: "Koraput",
+    category: "Tribal Highlands",
+    description:
+      "Eastern Ghats peaks, single-origin coffee estates and vibrant indigenous culture.",
+  },
+  {
+    slug: "debrigarh-hirakud",
+    name: "Sambalpur",
+    category: "Handloom & Hirakud",
+    description:
+      "Sambalpuri ikat looms, the vast Hirakud reservoir and forested Debrigarh trails.",
+  },
+];
+
+export const EXPERIENCE_PANELS = [
+  {
+    number: "01",
+    title: "Heritage & Architecture",
+    description:
+      "Kalinga temple spires, rock-cut caves and UNESCO stone chariots carved for eternity.",
+    href: "/discover/heritage-and-architecture",
+    image: "/images/hero-sun-temple.jpg",
+    imagePosition: "center",
+  },
+  {
+    number: "02",
+    title: "Spiritual Journeys",
+    description:
+      "Char Dham shrines, riverside temples and living traditions of devotion.",
+    href: "/discover/spiritual-and-religious",
+    image: "/images/rath-festival.jpg",
+    imagePosition: "center",
+  },
+  {
+    number: "03",
+    title: "Wildlife & Nature",
+    description:
+      "Mangrove deltas, tiger reserves, wetlands and misty forest cascades.",
+    href: "/discover/wildlife-and-nature",
+    image: "/images/wildlife-mangrove.jpg",
+    imagePosition: "center",
+  },
+  {
+    number: "04",
+    title: "Beaches & Coastal Escapes",
+    description:
+      "Blue Flag shores, sunrise fishing boats and unhurried Bay of Bengal coves.",
+    href: "/discover/beaches-and-coastal",
+    image: "/images/coastal-beach-sunrise.jpg",
+    imagePosition: "center",
+  },
+  {
+    number: "05",
+    title: "Tribal Culture",
+    description:
+      "Indigenous haats, highland villages and living craft and dance traditions.",
+    href: "/discover/tribal-culture",
+    image: "/images/hill-station-tribal.jpg",
+    imagePosition: "center",
+  },
+  {
+    number: "06",
+    title: "Arts, Handloom & Crafts",
+    description:
+      "Pattachitra scrolls, Sambalpuri ikat, silver filigree and artisan courtyards.",
+    href: "/discover/arts-crafts-and-handloom",
+    image: "/images/crafts-handloom.jpg",
+    imagePosition: "center",
+  },
+  {
+    number: "07",
+    title: "Food & Cuisine",
+    description:
+      "Temple Mahaprasad, coastal seafood, slow-cooked curries and Chhena Poda.",
+    href: "/experiences/food-and-cuisine",
+    image: "/images/cuisine-thali.jpg",
+    imagePosition: "center",
+  },
+  {
+    number: "08",
+    title: "Adventure & Outdoors",
+    description:
+      "Gorge treks, kayaking, ridge summits and surf along the Konark coast.",
+    href: "/experiences/adventure-and-outdoors",
+    image: "/images/waterfall-forest.jpg",
+    imagePosition: "center",
+  },
+];
+
+export const VIRTUAL_EXPERIENCE = {
+  eyebrow: "VIRTUAL ODISHA",
+  heading: "Experience Odisha Before You Arrive.",
+  description:
+    "Explore the architectural beauty of Konark, the sacred coastline of Puri, the tranquil waters of Chilika and the untouched landscapes of Odisha.",
+  ctaLabel: "Explore Virtual Odisha",
+  ctaHref: "/media/video-gallery",
+  image: "/images/lagoon-chilika.jpg",
+  film: {
+    title: "Odisha — India's Best Kept Secret (Anthem Film)",
+    duration: "03:18",
+    href: "/media/video-gallery",
+  },
+};
+
 export const HERO_SLIDES = [
   {
     id: "slide-film",

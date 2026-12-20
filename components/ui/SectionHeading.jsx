@@ -24,52 +24,49 @@ export default function SectionHeading({
 
   const content = (
     <div
-      className={`flex flex-col gap-5 ${
+      className={`flex flex-col gap-6 ${
         isCentered
-          ? "mx-auto max-w-2xl items-center text-center"
+          ? "mx-auto max-w-3xl items-center text-center"
           : "md:flex-row md:items-end md:justify-between"
       } ${className}`}
     >
-      <div className={isCentered ? "space-y-3" : "max-w-2xl space-y-3"}>
+      <div className={isCentered ? "max-w-3xl space-y-4" : "max-w-2xl space-y-4"}>
         {eyebrow ? (
-          <div
-            className={`inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] ${
-              isDark ? "text-brand-ochre" : "text-brand-primary"
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, ease: EASE }}
+            className={`inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] ${
+              isDark
+                ? "border border-brand-gold/40 bg-white/10 text-brand-gold-bright backdrop-blur-md"
+                : "border border-white/90 bg-white/75 text-brand-primary-dark shadow-[0_10px_26px_-18px_rgba(201,113,75,0.5)] backdrop-blur-md"
             }`}
           >
-            <motion.span
-              initial={reduced ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, ease: EASE }}
-              style={{ transformOrigin: "left center" }}
-              className={`h-px w-7 ${
-                isDark ? "bg-brand-ochre/80" : "bg-brand-primary"
-              }`}
-              aria-hidden="true"
-            />
             <span
-              className={`h-1.5 w-1.5 rotate-45 ${
-                isDark ? "bg-brand-ochre" : "bg-brand-gold"
+              className={`h-1.5 w-1.5 rounded-full ${
+                isDark
+                  ? "bg-gradient-to-r from-brand-gold-bright to-brand-primary-bright"
+                  : "bg-gradient-to-r from-brand-primary to-brand-gold"
               }`}
               aria-hidden="true"
             />
             <span>{eyebrow}</span>
-          </div>
+          </motion.div>
         ) : null}
 
         <HeadingReveal
           as="h2"
           text={title}
-          className={`font-serif text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.75rem] ${
-            isDark ? "text-background" : "text-foreground"
+          className={`font-serif text-[clamp(2.25rem,1.65rem+2.35vw,3.65rem)] font-medium leading-[1.04] tracking-[-0.02em] ${
+            isDark ? "text-white" : "text-foreground"
           }`}
         />
 
         {subtitle ? (
           <p
-            className={`text-sm leading-relaxed sm:text-base ${
-              isDark ? "text-background/75" : "text-ink-muted"
+            className={`max-w-2xl text-[15px] leading-relaxed sm:text-base ${
+              isDark ? "text-white/78" : "text-ink-muted"
             }`}
           >
             {subtitle}
@@ -80,14 +77,22 @@ export default function SectionHeading({
       {actionLabel && actionHref ? (
         <Link
           href={actionHref}
-          className={`group relative inline-flex shrink-0 items-center gap-2 border-b pb-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-300 ${
+          className={`group inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 ${
             isDark
-              ? "border-brand-ochre/40 text-brand-ochre hover:border-background hover:text-background"
-              : "border-brand-secondary/30 text-brand-secondary hover:border-brand-primary hover:text-brand-primary"
+              ? "border border-white/25 bg-white/10 text-white backdrop-blur-md hover:border-brand-gold-bright/70 hover:bg-white/20 hover:text-brand-gold-bright"
+              : "border border-brand-primary/25 bg-white/80 text-brand-primary-dark shadow-[0_12px_28px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md hover:border-brand-primary/50 hover:text-brand-primary"
           }`}
         >
           <span>{actionLabel}</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+          <span
+            className={`flex h-6 w-6 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${
+              isDark
+                ? "bg-gradient-to-br from-brand-gold-bright to-brand-primary-bright text-brand-secondary-dark"
+                : "bg-gradient-to-br from-[#F5B45F] to-[#D9784F] text-white"
+            }`}
+          >
+            <ArrowRight className="h-3 w-3" />
+          </span>
         </Link>
       ) : null}
     </div>
@@ -97,10 +102,10 @@ export default function SectionHeading({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, ease: EASE }}
+      transition={{ duration: 0.65, ease: EASE }}
     >
       {content}
     </motion.div>

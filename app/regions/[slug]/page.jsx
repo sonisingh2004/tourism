@@ -7,6 +7,8 @@ import DestinationDirectoryClient from "@/components/filters/DestinationDirector
 import { REGIONS } from "@/data/categories";
 import { getDestinationsByRegion } from "@/data/destinations";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return REGIONS.map((r) => ({ slug: r.slug }));
 }

@@ -1,150 +1,118 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { EXPERIENCES } from "@/data/experiences";
+import { ArrowUpRight } from "lucide-react";
+import { EXPERIENCE_PANELS } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Button from "@/components/ui/Button";
-import { KonarkWheelWatermark } from "@/components/ui/CulturalMotifs";
-import { SlideReveal, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+
+const PANEL_LAYOUT = [
+  "md:col-span-2 lg:col-span-7 lg:row-span-2",
+  "md:col-span-1 lg:col-span-5 lg:row-span-1",
+  "md:col-span-1 lg:col-span-5 lg:row-span-1",
+  "md:col-span-1 lg:col-span-4 lg:row-span-1",
+  "md:col-span-1 lg:col-span-4 lg:row-span-1",
+  "md:col-span-1 lg:col-span-4 lg:row-span-1",
+  "md:col-span-1 lg:col-span-6 lg:row-span-1",
+  "md:col-span-1 lg:col-span-6 lg:row-span-1",
+];
 
 export default function CuratedExperiencesSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeExp = EXPERIENCES[activeIndex] || EXPERIENCES[0];
-
   return (
-    <section className="section-padding relative overflow-hidden bg-brand-secondary-dark text-background">
-      <KonarkWheelWatermark className="absolute -bottom-28 -left-24 h-96 w-96 text-brand-ochre opacity-[0.055]" />
-      <div className="container-tourism relative z-10 space-y-11">
+    <section
+      id="experiences"
+      aria-label="Experience Odisha beyond destinations"
+      className="bg-luminous-navy section-padding relative overflow-hidden text-white"
+    >
+      <div
+        aria-hidden="true"
+        className="glow-orb top-10 right-[6%] h-96 w-96 bg-[#F29E5C]/25"
+      />
+      <div
+        aria-hidden="true"
+        className="glow-orb bottom-0 left-[4%] h-80 w-80 bg-[#6FA9A2]/25"
+      />
+
+      <div className="container-tourism relative z-10">
         <SectionHeading
-          eyebrow="Curated Journeys"
-          title="Experiences That Define Odisha"
-          subtitle="Select a theme to preview immersive cultural, culinary, ecotourism, and outdoor experiences."
+          eyebrow="Immersive Experiences"
+          title="Experience Odisha Beyond Destinations."
+          subtitle="Travel deeper than the landmarks—into living traditions, wild landscapes, artisan courtyards and flavours that linger long after the journey."
           actionLabel="All Experiences"
           actionHref="/experiences"
           theme="dark"
         />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Interactive Experience Index */}
-          <StaggerGroup className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {EXPERIENCES.map((exp, idx) => {
-              const isSelected = idx === activeIndex;
-              return (
-                <StaggerItem key={exp.slug} x={idx % 2 === 0 ? -48 : 48}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    className={`group flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-all duration-300 cursor-pointer ${
-                      isSelected
-                        ? "border-brand-ochre/65 border-l-4 border-l-brand-ochre bg-white/10 text-background"
-                        : "border-white/10 bg-white/[0.03] text-background/75 hover:translate-x-0.5 hover:border-white/25 hover:bg-white/[0.07] hover:text-background"
+        <StaggerGroup
+          stagger={0.07}
+          className="mt-11 grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2 lg:mt-16 lg:auto-rows-[210px] lg:grid-cols-12 xl:auto-rows-[232px]"
+        >
+          {EXPERIENCE_PANELS.map((panel, idx) => (
+            <StaggerItem
+              key={panel.number}
+              y={32}
+              className={`h-full ${PANEL_LAYOUT[idx] || "lg:col-span-4"}`}
+            >
+              <Link
+                href={panel.href}
+                className="group hover-glow relative flex h-full min-h-[310px] flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-surface-dark p-5 text-white shadow-[0_26px_55px_-30px_rgba(0,0,0,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold-bright sm:min-h-[340px] sm:p-7 lg:min-h-0"
+              >
+                <Image
+                  src={panel.image}
+                  alt={panel.title}
+                  fill
+                  sizes={
+                    idx === 0
+                      ? "(max-width: 1024px) 100vw, 58vw"
+                      : idx >= 6
+                        ? "(max-width: 1024px) 100vw, 50vw"
+                        : "(max-width: 1024px) 100vw, 34vw"
+                  }
+                  style={{ objectPosition: panel.imagePosition || "center" }}
+                  className="img-vivid object-cover transition-transform duration-[1250ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#04101A]/94 via-[#04101A]/42 to-[#04101A]/8 transition-opacity duration-500 group-hover:from-[#04101A]/96"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{
+                    background:
+                      "radial-gradient(75% 65% at 20% 100%, rgba(240,154,86,0.36), transparent 70%)",
+                  }}
+                />
+
+                <div className="relative z-10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
+                  <span className="glass-pill inline-flex items-center gap-2.5 px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.2em] text-brand-gold-bright">
+                    <span>{panel.number}</span>
+                    <span className="h-px w-6 bg-brand-gold-bright/70" aria-hidden="true" />
+                  </span>
+                  <h3
+                    className={`mt-3 font-serif font-medium leading-[1.06] tracking-[-0.012em] text-white ${
+                      idx === 0
+                        ? "text-3xl sm:text-4xl lg:text-[3rem]"
+                        : "text-2xl sm:text-[1.85rem]"
                     }`}
                   >
-                    <div className="flex items-center gap-3.5">
-                      <span
-                        className={`font-mono text-xs font-semibold ${
-                          isSelected ? "text-brand-ochre" : "text-background/45"
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <div>
-                        <p className="font-serif text-lg font-semibold leading-snug">
-                          {exp.title}
-                        </p>
-                        <p className="text-[11px] text-background/55">{exp.eyebrow}</p>
-                      </div>
-                    </div>
-                    <ArrowRight
-                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                        isSelected
-                          ? "translate-x-0 text-brand-ochre"
-                          : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
-                      }`}
-                    />
-                  </button>
-                </StaggerItem>
-              );
-            })}
-          </StaggerGroup>
-
-          {/* Spotlight Stage */}
-          <SlideReveal from="right" delay={0.1} className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeExp.slug}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="flex h-full flex-col overflow-hidden rounded-sm border border-white/15 bg-surface-dark shadow-2xl"
-              >
-                <div className="relative aspect-[16/9] w-full overflow-hidden">
-                  <motion.div
-                    className="absolute inset-0"
-                    initial={{ scale: 1.06, clipPath: "inset(0% 100% 0% 0%)" }}
-                    animate={{ scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                    {panel.title}
+                  </h3>
+                  <p
+                    className={`mt-2 max-w-md text-[13px] leading-relaxed text-white/80 ${
+                      idx === 0 ? "sm:text-sm" : "line-clamp-2"
+                    }`}
                   >
-                  <Image
-                    src={activeExp.heroImage}
-                    alt={activeExp.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover"
-                  />
-                  </motion.div>
-                  <div className="overlay-editorial-bottom absolute inset-0" />
-                  <div className="glass-surface-dark absolute bottom-4 left-5 flex items-center gap-2 rounded-sm border border-white/20 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-ochre">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span>{activeExp.eyebrow}</span>
-                  </div>
+                    {panel.description}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition-all duration-300 group-hover:border-brand-gold-bright/60 group-hover:bg-gradient-to-r group-hover:from-[#F7B660] group-hover:to-[#DA784E] group-hover:text-[#102433]">
+                    <span>Explore</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
                 </div>
-
-                <div className="flex flex-1 flex-col justify-between space-y-6 p-6 sm:p-8">
-                  <div className="space-y-2.5">
-                    <h3 className="font-serif text-3xl font-semibold text-background sm:text-[2.1rem]">
-                      {activeExp.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-background/80 sm:text-base">
-                      {activeExp.summary}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 border-y border-white/12 py-4 sm:grid-cols-2">
-                    {activeExp.featuredHighlights.slice(0, 4).map((hl) => (
-                      <div key={hl.label}>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-ochre">
-                          {hl.label}
-                        </p>
-                        <p className="mt-0.5 text-xs font-medium text-background/90 sm:text-sm">
-                          {hl.value}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-4">
-                    <Button href={`/experiences/${activeExp.slug}`} variant="gold">
-                      <span>Explore {activeExp.title}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
-                    <Link
-                      href="/experiences"
-                      className="text-xs font-semibold uppercase tracking-[0.14em] text-background/70 transition-colors hover:text-brand-ochre"
-                    >
-                      Browse All 8 Themes →
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </SlideReveal>
-        </div>
+              </Link>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
       </div>
     </section>
   );

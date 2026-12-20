@@ -7,6 +7,8 @@ import Button from "@/components/ui/Button";
 import { EVENTS, getEventBySlug } from "@/data/events";
 import { SITE_BRAND } from "@/data/navigation";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return EVENTS.map((ev) => ({ slug: ev.slug }));
 }

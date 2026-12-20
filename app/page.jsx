@@ -1,37 +1,37 @@
-import HeroSlider from "@/components/home/HeroSlider";
+import CinematicHero from "@/components/home/CinematicHero";
 import AnnouncementTicker from "@/components/home/AnnouncementTicker";
-import UpcomingEventsSection from "@/components/home/UpcomingEventsSection";
+import BrandStorySection from "@/components/home/BrandStorySection";
 import DestinationDiscoverySection from "@/components/home/DestinationDiscoverySection";
-import TrendingDestinationsSection from "@/components/home/TrendingDestinationsSection";
 import CuratedExperiencesSection from "@/components/home/CuratedExperiencesSection";
-import CategoryDiscoverySection from "@/components/home/CategoryDiscoverySection";
-import RegionalExplorerSection from "@/components/home/RegionalExplorerSection";
 import InteractiveMapSection from "@/components/home/InteractiveMapSection";
+import RegionalExplorerSection from "@/components/home/RegionalExplorerSection";
+import UpcomingEventsSection from "@/components/home/UpcomingEventsSection";
 import CulturalCalendarSection from "@/components/home/CulturalCalendarSection";
+import VirtualExperienceSection from "@/components/home/VirtualExperienceSection";
 import SocialGallerySection from "@/components/home/SocialGallerySection";
 import StoriesBlogsSection from "@/components/home/StoriesBlogsSection";
 import NewsletterSection from "@/components/home/NewsletterSection";
 
 export const metadata = {
-  title: "Odisha Vacations — Explore Odisha, India's Best Kept Secret",
+  title: "Odisha Vacations — Discover the Soul of Odisha",
   description:
-    "Curated Odisha tour packages, heritage temples, beaches, wildlife sanctuaries, tribal culture, festivals, and travel guides by Odisha Vacations Services Pvt. Ltd.",
+    "From ancient architectural wonders and sacred coastlines to untouched forests and vibrant cultural traditions, discover the extraordinary beauty of Odisha with Odisha Vacations.",
 };
 
 export default function HomePage() {
   return (
     <>
-      <HeroSlider />
+      <CinematicHero />
       <AnnouncementTicker />
       <div className="overflow-x-clip">
-        <UpcomingEventsSection />
+        {/* <BrandStorySection /> */}
         <DestinationDiscoverySection />
-        <TrendingDestinationsSection />
         <CuratedExperiencesSection />
-        <CategoryDiscoverySection />
-        <RegionalExplorerSection />
         <InteractiveMapSection />
+        <RegionalExplorerSection />
+        <UpcomingEventsSection />
         <CulturalCalendarSection />
+        <VirtualExperienceSection />
         <SocialGallerySection />
         <StoriesBlogsSection />
         <NewsletterSection />

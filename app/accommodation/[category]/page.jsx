@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import AccommodationTemplate from "@/components/templates/AccommodationTemplate";
 import { ACCOMMODATIONS, ACCOMMODATION_CATEGORIES } from "@/data/accommodation";
 
+export const instant = false;
+
 const CATEGORY_COPY = {
   hotels: {
     title: "Hotels & OTDC Panthanivas",

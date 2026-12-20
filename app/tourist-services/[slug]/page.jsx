@@ -5,6 +5,8 @@ import PageHero from "@/components/ui/PageHero";
 import Button from "@/components/ui/Button";
 import { TOURIST_SERVICES, getTouristServiceBySlug } from "@/data/travelGuides";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return TOURIST_SERVICES.map((s) => ({ slug: s.slug }));
 }

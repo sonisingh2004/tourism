@@ -3,6 +3,8 @@ import DestinationDetailTemplate from "@/components/templates/DestinationDetailT
 import { DESTINATIONS, getDestinationBySlug } from "@/data/destinations";
 import { EXPERIENCES } from "@/data/experiences";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
 }

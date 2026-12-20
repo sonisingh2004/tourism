@@ -165,7 +165,7 @@ export const EVENTS = [
     month: "November",
     location: "Mahanadi Riverfront (Gadagadia Ghat), Cuttack",
     featured: false,
-    image: "/images/wildlife-mangrove.jpg",
+    image: "/images/crafts-handloom.jpg",
     shortDescription:
       "Asia's vibrant open-air riverfront trade fair commemorating ancient Kalinga mariners who sailed to Bali, Java, and Sumatra.",
     overview:
@@ -178,6 +178,58 @@ export const EVENTS = [
     schedule: [
       { time: "Dawn (Day 1)", activity: "Boita Bandana floating lamp ceremony at river ghats" },
       { time: "3:00 PM – 10:00 PM", activity: "Fairground Pavilions, Cultural Performances & Food Streets" },
+    ],
+  },
+  {
+    slug: "nuakhai-harvest-festival",
+    title: "Nuakhai — The Harvest Festival",
+    category: "festival",
+    categoryLabel: "Sacred Festivals",
+    dateRange: "August / September (Bhadrapada Shukla Panchami)",
+    month: "August – September",
+    location: "Sambalpur, Bargarh, Balangir & Western Odisha",
+    featured: false,
+    image: "/images/cuisine-thali.jpg",
+    shortDescription:
+      "Western Odisha's most beloved harvest festival, welcoming the new rice crop with family feasts, folk dances and community gratitude.",
+    overview:
+      "Nuakhai—derived from 'nava' (new) and 'khai' (food)—is celebrated across western Odisha's paddy heartland. Families rise early to offer the first handful of the new rice harvest (Nabanna) to deities and elders before gathering for a shared feast of Dalma, rice cakes and sweets, accompanied by Dalkhai folk songs and energetic village dances.",
+    highlights: [
+      "Nabanna offering of the season's first rice harvest at dawn",
+      "Dalkhai, Karma and Ghumura folk performances across Sambalpur and Balangir",
+      "Traditional Nuakhai feast with Arisa pitha, Dalma and sweet rice",
+      "Vibrant haats and handloom markets showcasing Sambalpuri textiles",
+    ],
+    schedule: [
+      { time: "Early Morning", activity: "Nabanna ritual and offerings to family deities" },
+      { time: "Afternoon", activity: "Community Nuakhai feast with family and neighbours" },
+      { time: "Evening", activity: "Folk music, Dalkhai dance and village gatherings" },
+    ],
+  },
+  {
+    slug: "magha-saptami-chandrabhaga",
+    title: "Magha Saptami at Chandrabhaga",
+    category: "festival",
+    categoryLabel: "Sacred Festivals",
+    dateRange: "January / February (Magha Shukla Saptami)",
+    month: "January – February",
+    location: "Chandrabhaga Beach, Konark, Puri District",
+    featured: false,
+    image: "/images/coastal-beach-sunrise.jpg",
+    shortDescription:
+      "Thousands gather at Chandrabhaga's sacred shore before sunrise to offer prayers to the rising sun beside the Konark Sun Temple.",
+    overview:
+      "Observed on the seventh day of the bright fortnight of Magha, Magha Saptami draws pilgrims to Chandrabhaga Beach—believed to hold healing waters—where devotees bathe at first light and offer arghya to Surya. The ritual unfolds within sight of the 13th-century Sun Temple, making it one of Odisha's most visually striking winter observances.",
+    highlights: [
+      "Pre-dawn holy dip and Surya arghya offerings at Chandrabhaga",
+      "Sacred congregation beside the UNESCO-listed Konark Sun Temple",
+      "Traditional fairs, devotional music and seasonal coastal markets",
+      "Ideal pairing with Konark's winter classical dance season",
+    ],
+    schedule: [
+      { time: "Pre-Dawn", activity: "Pilgrims gather along Chandrabhaga Beach for the sacred bath" },
+      { time: "Sunrise", activity: "Surya Namaskar and arghya offerings facing the Bay of Bengal" },
+      { time: "Morning", activity: "Temple prayers, fairs and cultural gatherings around Konark" },
     ],
   },
 ];

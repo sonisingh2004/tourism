@@ -70,34 +70,34 @@ function WeatherLoadingSkeleton({ districtName }) {
     <div
       aria-live="polite"
       aria-busy="true"
-      className="border-b border-border-warm bg-surface-warm/75 px-5 py-4 sm:px-6"
+      className="border-b border-white/70 bg-white/55 px-4 py-4 backdrop-blur-xl sm:px-5"
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs font-medium text-ink-subtle">
+        <span className="text-[10.5px] font-medium text-ink-muted">
           Fetching live weather for {districtName}
         </span>
         <span className="h-3 w-16 animate-pulse rounded-full bg-border-warm/80" />
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-4">
+      <div className="mt-3.5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="h-11 w-11 animate-pulse rounded-full bg-border-warm/70" />
+          <div className="h-11 w-11 animate-pulse rounded-full bg-white/80" />
           <div className="space-y-1.5">
-            <div className="h-7 w-20 animate-pulse rounded-sm bg-border-warm/80" />
-            <div className="h-3 w-28 animate-pulse rounded-sm bg-border-warm/60" />
+            <div className="h-7 w-20 animate-pulse rounded-lg bg-white/85" />
+            <div className="h-3 w-28 animate-pulse rounded-full bg-white/70" />
           </div>
         </div>
         <div className="hidden space-y-1.5 text-right sm:block">
-          <div className="ml-auto h-3 w-24 animate-pulse rounded-sm bg-border-warm/60" />
           <div className="ml-auto h-3 w-20 animate-pulse rounded-sm bg-border-warm/60" />
+          <div className="ml-auto h-3 w-16 animate-pulse rounded-sm bg-border-warm/60" />
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5">
-        {Array.from({ length: 5 }).map((_, index) => (
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
-            className="h-11 animate-pulse rounded-sm bg-background/70"
+            className="h-11 animate-pulse rounded-xl bg-white/70"
           />
         ))}
       </div>
@@ -122,13 +122,13 @@ export default function DistrictWeatherPanel({
 
   if (status === "error" || !weather?.current) {
     return (
-      <div className="border-b border-border-warm bg-surface-warm/75 px-5 py-4 sm:px-6">
+      <div className="border-b border-white/70 bg-white/55 px-4 py-4 backdrop-blur-xl sm:px-5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-2.5">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
             <div>
-              <p className="text-sm font-semibold text-brand-secondary">
-                District weather unavailable
+              <p className="text-[13px] font-semibold text-brand-secondary">
+                Live weather unavailable
               </p>
               <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
                 {error?.message ||
@@ -140,7 +140,7 @@ export default function DistrictWeatherPanel({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border-warm bg-background px-3 py-1.5 text-xs font-semibold text-brand-secondary transition-colors hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-brand-primary/25 bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-brand-primary-dark shadow-sm backdrop-blur-md transition-colors hover:border-brand-primary/50 hover:text-brand-primary"
           >
             <RefreshCw className="h-3 w-3" />
             <span>Retry</span>
@@ -169,11 +169,18 @@ export default function DistrictWeatherPanel({
       icon: Droplets,
     },
     {
-      label: "Wind",
+      label: "Wind speed",
       value: Number.isFinite(current.windKph)
         ? `${Math.round(current.windKph)} km/h${current.windDir ? ` ${current.windDir}` : ""}`
         : "—",
       icon: Wind,
+    },
+    {
+      label: "Feels like",
+      value: Number.isFinite(current.feelsLikeC)
+        ? `${Math.round(current.feelsLikeC)}°C`
+        : "—",
+      icon: Compass,
     },
     {
       label: "Rainfall",
@@ -181,7 +188,7 @@ export default function DistrictWeatherPanel({
       icon: CloudRain,
     },
     {
-      label: "Cloud",
+      label: "Cloud cover",
       value: Number.isFinite(current.cloud) ? `${current.cloud}%` : "—",
       icon: Cloud,
     },
@@ -202,12 +209,16 @@ export default function DistrictWeatherPanel({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: reduced ? 0 : 0.28, ease: EASE_EDITORIAL }}
-      className="border-b border-border-warm bg-surface-warm/75 px-5 py-5 sm:px-6"
+      transition={{ duration: reduced ? 0 : 0.32, ease: EASE_EDITORIAL }}
+      className="border-b border-white/70 bg-gradient-to-br from-white/85 via-white/68 to-brand-teal-soft/45 px-4 py-4 backdrop-blur-xl sm:px-5"
+      aria-live="polite"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-secondary">
-          <Compass className="h-3.5 w-3.5 text-brand-primary" />
+        <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-teal-dark">
+          <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-primary-bright opacity-70" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-primary-bright shadow-[0_0_8px_rgba(240,154,86,0.9)]" />
+          </span>
           <span>
             Live weather · {district.headquarters}
             {locationSuffix}
@@ -216,7 +227,7 @@ export default function DistrictWeatherPanel({
 
         <div className="flex items-center gap-2">
           {updatedTime ? (
-            <span className="font-mono text-[10px] font-medium text-ink-muted">
+            <span className="font-mono text-[9.5px] font-medium text-ink-muted">
               Updated {updatedTime} IST
             </span>
           ) : null}
@@ -225,47 +236,70 @@ export default function DistrictWeatherPanel({
             onClick={onRetry}
             aria-label={`Refresh weather for ${district.name}`}
             title="Refresh live weather"
-            className="flex h-6 w-6 items-center justify-center rounded-full border border-border-warm bg-background/80 text-brand-secondary transition-colors hover:border-brand-primary hover:text-brand-primary cursor-pointer"
+            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-brand-primary/20 bg-white/85 text-brand-primary-dark shadow-sm transition-colors hover:border-brand-primary/50 hover:text-brand-primary"
           >
             <RefreshCw className="h-2.5 w-2.5" />
           </button>
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border-warm bg-background text-brand-primary shadow-[0_6px_18px_-12px_rgba(23,61,50,0.45)]">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="glow-teal flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl border border-white/80 bg-gradient-to-br from-[#FDF3E1] via-white to-brand-teal-soft text-brand-primary shadow-[0_14px_30px_-18px_rgba(82,123,120,0.5)]">
             <WeatherIcon
               iconKey={current.iconKey}
               isDay={current.isDay}
-              className="h-7 w-7"
+              className="h-[26px] w-[26px]"
             />
           </div>
 
           <div>
-            <p className="font-serif text-[2.75rem] font-semibold leading-none tracking-tight text-brand-secondary tabular-nums">
+            <p className="font-serif text-[2.6rem] font-medium leading-none tracking-tight text-brand-secondary tabular-nums drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]">
               {formatTempPrecise(current.tempC)}
             </p>
-            <p className="mt-1.5 text-sm font-medium text-foreground">
+            <p className="mt-1.5 text-[13px] font-semibold text-foreground">
               {current.conditionText || "Current observation"}
             </p>
           </div>
         </div>
 
-        {Number.isFinite(current.feelsLikeC) ? (
-          <div className="text-right">
-            <p className="text-[11px] font-medium text-ink-muted">Feels like</p>
-            <p className="font-serif text-xl font-semibold text-brand-secondary tabular-nums">
-              {Math.round(current.feelsLikeC)}°C
-            </p>
-          </div>
-        ) : null}
+        <div className="text-right">
+          <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            Local time
+          </p>
+          <p className="mt-0.5 font-serif text-lg font-medium text-brand-secondary">
+            {location?.localTime
+              ? location.localTime.split(" ")[1] || location.localTime
+              : "—"}
+          </p>
+        </div>
       </div>
 
+      {/* Primary weather metrics */}
+      <dl className="mt-4 grid grid-cols-3 gap-2.5 border-t border-border-warm/80 pt-3.5">
+        {metrics.slice(0, 6).map((metric) => {
+          const MetricIcon = metric.icon;
+          return (
+            <div
+              key={metric.label}
+              className="min-w-0 rounded-xl border border-white/85 bg-white/85 px-2.5 py-2 shadow-[0_10px_24px_-20px_rgba(21,43,60,0.45)] backdrop-blur-md transition-colors hover:border-brand-primary/30"
+            >
+              <dt className="flex items-center gap-1 text-[9.5px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+                <MetricIcon className="h-3 w-3 shrink-0 text-brand-primary" />
+                <span className="truncate">{metric.label}</span>
+              </dt>
+              <dd className="mt-0.5 truncate text-[12.5px] font-bold text-brand-secondary tabular-nums">
+                {metric.value}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+
       {hasHourly || hasDaily ? (
-        <div className="mt-5">
+        <div className="mt-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-semibold text-foreground">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
               {activeView === "hourly"
                 ? "Next 24 hours"
                 : `Next ${daily.length} days`}
@@ -275,7 +309,7 @@ export default function DistrictWeatherPanel({
               <div
                 role="group"
                 aria-label="Forecast range"
-                className="inline-flex rounded-full border border-border-warm bg-background p-0.5"
+                className="inline-flex rounded-full border border-white/85 bg-white/80 p-0.5 shadow-sm backdrop-blur-md"
               >
                 {[
                   { id: "hourly", label: "24 hr" },
@@ -288,9 +322,9 @@ export default function DistrictWeatherPanel({
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setView(option.id)}
-                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                      className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors ${
                         isActive
-                          ? "bg-brand-secondary text-background"
+                          ? "bg-gradient-to-r from-brand-secondary to-[#1F465A] text-white shadow-[0_6px_14px_-8px_rgba(21,43,60,0.6)]"
                           : "text-ink-muted hover:text-brand-secondary"
                       }`}
                     >
@@ -309,27 +343,27 @@ export default function DistrictWeatherPanel({
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: reduced ? 0 : 0.2, ease: EASE_EDITORIAL }}
-              className="mt-3"
+              className="mt-2.5"
             >
               {activeView === "hourly" ? (
                 <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
                   {hourly.slice(0, 24).map((slot, idx) => (
                     <div
                       key={slot.timeEpoch || slot.time || idx}
-                      className="flex w-[4.75rem] shrink-0 flex-col items-center rounded-sm border border-border-warm bg-background px-2 py-2.5 text-center"
+                      className="flex w-[4.6rem] shrink-0 flex-col items-center rounded-xl border border-white/85 bg-white/85 px-2 py-2 text-center shadow-[0_10px_22px_-18px_rgba(21,43,60,0.4)] backdrop-blur-md transition-colors hover:border-brand-primary/35"
                     >
-                      <span className="text-[11px] font-medium text-ink-muted tabular-nums">
+                      <span className="text-[10px] font-medium text-ink-muted tabular-nums">
                         {formatHourLabel(slot)}
                       </span>
                       <WeatherIcon
                         iconKey={slot.iconKey}
                         isDay={slot.isDay}
-                        className="my-2 h-5 w-5 text-brand-primary"
+                        className="my-1.5 h-[18px] w-[18px] text-brand-primary"
                       />
-                      <span className="text-sm font-semibold text-brand-secondary tabular-nums">
+                      <span className="text-[12.5px] font-semibold text-brand-secondary tabular-nums">
                         {formatTemp(slot.tempC)}
                       </span>
-                      <span className="mt-1 text-[10px] font-medium text-ink-subtle tabular-nums">
+                      <span className="mt-0.5 text-[9px] font-medium text-ink-subtle tabular-nums">
                         {Number.isFinite(slot.chanceOfRain)
                           ? `${slot.chanceOfRain}% rain`
                           : "—"}
@@ -342,10 +376,10 @@ export default function DistrictWeatherPanel({
                   {daily.map((day, index) => (
                     <div
                       key={day.date || index}
-                      className="rounded-sm border border-border-warm bg-background p-3"
+                      className="rounded-xl border border-white/85 bg-white/85 p-2.5 shadow-[0_10px_22px_-18px_rgba(21,43,60,0.4)] backdrop-blur-md"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-semibold text-foreground">
+                        <p className="text-[11px] font-semibold text-foreground">
                           {formatDayLabel(day, index)}
                         </p>
                         <WeatherIcon
@@ -354,16 +388,16 @@ export default function DistrictWeatherPanel({
                           className="h-4 w-4 shrink-0 text-brand-primary"
                         />
                       </div>
-                      <p className="mt-2 font-serif text-lg font-semibold text-brand-secondary tabular-nums">
+                      <p className="mt-1.5 font-serif text-lg font-medium text-brand-secondary tabular-nums">
                         {formatTemp(day.maxC)}{" "}
                         <span className="text-sm font-medium text-ink-subtle">
                           / {formatTemp(day.minC)}
                         </span>
                       </p>
-                      <p className="mt-1 truncate text-[11px] text-ink-muted">
+                      <p className="mt-0.5 truncate text-[10px] text-ink-muted">
                         {day.conditionText}
                       </p>
-                      <div className="mt-2 flex items-center justify-between gap-2 text-[10px] font-medium text-ink-subtle tabular-nums">
+                      <div className="mt-1.5 flex items-center justify-between gap-2 text-[9.5px] font-medium text-ink-subtle tabular-nums">
                         <span>
                           {Number.isFinite(day.chanceOfRain)
                             ? `${day.chanceOfRain}% rain`
@@ -385,25 +419,8 @@ export default function DistrictWeatherPanel({
         </div>
       ) : null}
 
-      <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border-warm/80 pt-4 sm:grid-cols-3">
-        {metrics.map((metric) => {
-          const MetricIcon = metric.icon;
-          return (
-            <div key={metric.label} className="min-w-0">
-              <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-muted">
-                <MetricIcon className="h-3.5 w-3.5 text-brand-primary/80" />
-                <span className="truncate">{metric.label}</span>
-              </dt>
-              <dd className="mt-0.5 truncate text-sm font-semibold text-foreground tabular-nums">
-                {metric.value}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
-
       {attribution?.label ? (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] text-ink-subtle">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-brand-primary/10 pt-3 text-[9.5px] text-ink-subtle">
           <span>
             District coordinates ({district.latitude.toFixed(2)}°N,{" "}
             {district.longitude.toFixed(2)}°E)

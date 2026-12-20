@@ -4,6 +4,8 @@ import { EXPERIENCES, getExperienceBySlug } from "@/data/experiences";
 import { getDestinationBySlug } from "@/data/destinations";
 import { getBlogBySlug } from "@/data/blogs";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return EXPERIENCES.map((e) => ({ slug: e.slug }));
 }

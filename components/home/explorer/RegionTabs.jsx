@@ -28,7 +28,7 @@ export default function RegionTabs({ value, onChange, layoutId = "region-pill" }
     <div
       role="group"
       aria-label="Filter districts by region"
-      className="no-scrollbar -mx-1 flex items-center gap-1 overflow-x-auto px-1 py-0.5"
+      className="no-scrollbar flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/85 bg-white/75 p-1 shadow-[0_10px_24px_-18px_rgba(21,43,60,0.4)] backdrop-blur-md"
     >
       {REGION_OPTIONS.map((option) => {
         const isActive = value === option.id;
@@ -39,23 +39,23 @@ export default function RegionTabs({ value, onChange, layoutId = "region-pill" }
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(option.id)}
-            className={`relative shrink-0 rounded-full px-3.5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 cursor-pointer ${
+            className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 cursor-pointer ${
               isActive
                 ? "text-background"
-                : "text-ink-muted hover:text-brand-secondary"
+                : "text-ink-muted hover:bg-brand-teal-soft/60 hover:text-brand-teal-dark"
             }`}
           >
             {isActive ? (
               <motion.span
                 layoutId={reduced ? undefined : layoutId}
-                className="absolute inset-0 rounded-full bg-brand-secondary shadow-[0_8px_18px_-10px_rgba(15,42,34,0.75)]"
+                className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-secondary to-[#245367] shadow-[0_8px_18px_-10px_rgba(21,43,60,0.65)]"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             ) : null}
             <span className="relative z-10">{option.label}</span>
             <span
               className={`relative z-10 ml-1.5 text-[9px] font-bold tracking-normal ${
-                isActive ? "text-brand-ochre" : "text-ink-subtle/70"
+                isActive ? "text-brand-gold-bright" : "text-ink-subtle/70"
               }`}
             >
               {REGION_COUNTS[option.id] || 0}

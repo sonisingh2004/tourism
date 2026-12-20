@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import EditorialInfoTemplate from "@/components/templates/EditorialInfoTemplate";
 import { INFO_PAGES } from "@/data/pages";
 
+export const instant = false;
+
 const ABOUT_SLUGS = ["vision-and-mission", "tourism-policy", "guidelines"];
 
 export function generateStaticParams() {

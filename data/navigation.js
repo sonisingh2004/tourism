@@ -12,10 +12,17 @@ export const SITE_BRAND = {
     "L/62, Nandan Enclave, Nandan Vihar, Patia, Bhubaneswar, Odisha 751024",
   bookNowUrl: "https://www.odishavacations.com/",
   bookNowLabel: "Book Now",
+  planJourneyHref: "/contact",
   languages: [
     { code: "en", label: "English", native: "English" },
     { code: "or", label: "Odia", native: "ଓଡ଼ିଆ" },
     { code: "hi", label: "Hindi", native: "हिन्दी" },
+  ],
+  socialLinks: [
+    { name: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
+    { name: "facebook", label: "Facebook", href: "https://www.facebook.com/" },
+    { name: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
+    { name: "x", label: "X", href: "https://x.com/" },
   ],
 };
 
@@ -87,8 +94,85 @@ export const HEADER_NAV = [
     ],
   },
   {
-    id: "experience",
-    label: "Experience",
+    id: "destinations",
+    label: "Destinations",
+    href: "/destinations",
+    featured: {
+      eyebrow: "Eight Places, One Unforgettable State",
+      title: "From Konark's Stone Chariot to Koraput's Highlands",
+      description:
+        "Sacred coastlines, mangrove deltas, misty pine valleys and handloom towns—discover the places that define Odisha.",
+      ctaLabel: "Explore All Destinations",
+      ctaHref: "/destinations",
+      image: "/images/coastal-beach-sunrise.jpg",
+    },
+    columns: [
+      {
+        heading: "Signature Destinations",
+        links: [
+          {
+            label: "Puri",
+            href: "/destinations/puri-golden-beach-jagannath",
+            description: "Jagannath Temple, Golden Beach & sacred coast",
+          },
+          {
+            label: "Konark",
+            href: "/destinations/konark-sun-temple",
+            description: "UNESCO Sun Temple & Chandrabhaga shoreline",
+          },
+          {
+            label: "Chilika Lake",
+            href: "/destinations/chilika-lake",
+            description: "Dolphins, islands & winter migratory birds",
+          },
+          {
+            label: "Bhitarkanika",
+            href: "/destinations/bhitarkanika-national-park",
+            description: "Mangrove creeks & estuarine wildlife",
+          },
+        ],
+      },
+      {
+        heading: "Hills, Forests & Heritage",
+        links: [
+          {
+            label: "Daringbadi",
+            href: "/destinations/daringbadi-hill-station",
+            description: "Pine ridges & the Kashmir of Odisha",
+          },
+          {
+            label: "Similipal",
+            href: "/destinations/similipal-biosphere-reserve",
+            description: "Tiger reserve & thundering waterfalls",
+          },
+          {
+            label: "Koraput",
+            href: "/destinations/koraput-deomali",
+            description: "Deomali Peak, coffee hills & tribal culture",
+          },
+          {
+            label: "Sambalpur",
+            href: "/destinations/debrigarh-hirakud",
+            description: "Sambalpuri ikat & Hirakud reservoir",
+          },
+        ],
+      },
+      {
+        heading: "Explore by Region",
+        links: [
+          { label: "East Odisha", href: "/regions/east" },
+          { label: "Central Odisha", href: "/regions/central" },
+          { label: "North Odisha", href: "/regions/north" },
+          { label: "West Odisha", href: "/regions/west" },
+          { label: "South Odisha", href: "/regions/south" },
+          { label: "All Tourist Places", href: "/tourist-places" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "experiences",
+    label: "Experiences",
     href: "/experiences",
     featured: {
       eyebrow: "Immersive Journeys",
@@ -154,8 +238,8 @@ export const HEADER_NAV = [
   },
   {
     id: "plan",
-    label: "Plan Your Trip",
-    href: "/destinations",
+    label: "Travel Guide",
+    href: "/travel-guides/best-time-to-visit",
     featured: {
       eyebrow: "Seamless Travel Planning",
       title: "Five Distinct Regions, One Effortless Journey",
@@ -215,21 +299,56 @@ export const HEADER_NAV = [
     ],
   },
   {
-    id: "media",
-    label: "Media & Updates",
+    id: "events",
+    label: "Events",
     href: "/events",
     featured: {
-      eyebrow: "Dispatches & Visual Chronicles",
-      title: "Stories, Galleries & Cultural Calendar",
+      eyebrow: "Culture & Celebrations",
+      title: "Festivals That Animate Every Season",
       description:
-        "Browse curated photography, short films, official brochures, festival updates, and traveler field notes.",
-      ctaLabel: "Events & Festivals",
+        "Sacred chariot processions, open-air classical dance, riverfront fairs and winter glamping across Odisha.",
+      ctaLabel: "All Events & Festivals",
       ctaHref: "/events",
       image: "/images/rath-festival.jpg",
     },
     columns: [
       {
-        heading: "Visual Media & Publications",
+        heading: "Festivals & Events",
+        links: [
+          {
+            label: "All Events & Festivals",
+            href: "/events",
+            description: "Complete cultural calendar across Odisha",
+          },
+          {
+            label: "Jagannath Ratha Jatra",
+            href: "/events/puri-ratha-jatra",
+            description: "Puri's grand chariot procession on Bada Danda",
+          },
+          {
+            label: "Konark Dance Festival",
+            href: "/events/konark-dance-festival",
+            description: "Classical dance & sand art before the Sun Temple",
+          },
+          {
+            label: "Bali Jatra",
+            href: "/events/bali-jatra-cuttack",
+            description: "Cuttack's historic Mahanadi riverfront fair",
+          },
+          {
+            label: "Nuakhai",
+            href: "/events/nuakhai-harvest-festival",
+            description: "Western Odisha's beloved harvest festival",
+          },
+          {
+            label: "Magha Saptami",
+            href: "/events/magha-saptami-chandrabhaga",
+            description: "Sacred winter sunrise at Chandrabhaga",
+          },
+        ],
+      },
+      {
+        heading: "Visual Media & Stories",
         links: [
           {
             label: "Photo Gallery",
@@ -240,6 +359,16 @@ export const HEADER_NAV = [
             label: "Video Gallery",
             href: "/media/video-gallery",
             description: "Destination films, aerial reels & cultural features",
+          },
+          {
+            label: "Travel Stories",
+            href: "/media/travel-stories",
+            description: "First-person journeys through coastal & highland trails",
+          },
+          {
+            label: "Blogs & Field Notes",
+            href: "/blogs",
+            description: "Editorial guides on food, craft, wildlife & architecture",
           },
           {
             label: "Newsletter",
@@ -253,31 +382,11 @@ export const HEADER_NAV = [
           },
         ],
       },
-      {
-        heading: "Stories & Calendar",
-        links: [
-          {
-            label: "Travel Stories",
-            href: "/media/travel-stories",
-            description: "First-person journeys through coastal & highland trails",
-          },
-          {
-            label: "Blogs",
-            href: "/blogs",
-            description: "Editorial guides on food, craft, wildlife & architecture",
-          },
-          {
-            label: "Events & Festivals",
-            href: "/events",
-            description: "Upcoming fairs, classical concerts & Eco Retreats",
-          },
-        ],
-      },
     ],
   },
   {
     id: "about",
-    label: "About",
+    label: "About Us",
     href: "/about",
     featured: {
       eyebrow: "About Odisha Vacations",
@@ -310,24 +419,27 @@ export const HEADER_NAV = [
       },
     ],
   },
+  {
+    id: "contact",
+    label: "Contact",
+    href: "/contact",
+  },
 ];
 
 export const FOOTER_COLUMNS = [
   {
-    title: "Discover",
+    title: "Explore",
     links: [
-      { label: "Destination Overview", href: "/destinations" },
+      { label: "All Destinations", href: "/destinations" },
       { label: "Iconic Destinations", href: "/discover/iconic-destinations" },
       { label: "Heritage & Architecture", href: "/discover/heritage-and-architecture" },
-      { label: "Spiritual & Religious", href: "/discover/spiritual-and-religious" },
       { label: "Wildlife & Nature", href: "/discover/wildlife-and-nature" },
       { label: "Beaches & Coastal", href: "/discover/beaches-and-coastal" },
-      { label: "Tribal Culture", href: "/discover/tribal-culture" },
       { label: "Arts, Crafts & Handloom", href: "/discover/arts-crafts-and-handloom" },
     ],
   },
   {
-    title: "Experience",
+    title: "Experiences",
     links: [
       { label: "Festivals & Celebrations", href: "/experiences/festivals-and-celebrations" },
       { label: "Food & Cuisine", href: "/experiences/food-and-cuisine" },
@@ -335,34 +447,28 @@ export const FOOTER_COLUMNS = [
       { label: "Village & Rural Tourism", href: "/experiences/village-and-rural-tourism" },
       { label: "Adventure & Outdoors", href: "/experiences/adventure-and-outdoors" },
       { label: "Culture, Music & Dance", href: "/experiences/culture-music-and-dance" },
-      { label: "Guided Walks", href: "/experiences/guided-walks" },
-      { label: "Sports Tourism", href: "/experiences/sports-tourism" },
     ],
   },
   {
-    title: "Plan Your Trip",
+    title: "Travel Resources",
     links: [
-      { label: "Regional Circuits", href: "/regions/east" },
       { label: "Best Time to Visit", href: "/travel-guides/best-time-to-visit" },
       { label: "How to Reach", href: "/travel-guides/how-to-reach" },
+      { label: "Tourist Map", href: "/travel-guides/tourist-map" },
       { label: "Accommodation", href: "/accommodation" },
       { label: "Tourist Offices", href: "/tourist-services/tourist-offices" },
-      { label: "Tourist Map", href: "/travel-guides/tourist-map" },
       { label: "Safety Guidelines", href: "/travel-guides/safety-guidelines" },
-      { label: "Tourist Places", href: "/tourist-places" },
     ],
   },
   {
-    title: "Media & About",
+    title: "Company",
     links: [
+      { label: "About Us", href: "/about" },
       { label: "Events & Festivals", href: "/events" },
       { label: "Photo Gallery", href: "/media/photo-gallery" },
-      { label: "Video Gallery", href: "/media/video-gallery" },
-      { label: "Travel Stories & Blogs", href: "/blogs" },
-      { label: "About Us", href: "/about" },
+      { label: "Travel Stories", href: "/media/travel-stories" },
       { label: "Contact Us", href: "/contact" },
       { label: "FAQs", href: "/faqs" },
-      { label: "Tourism Policy", href: "/about/tourism-policy" },
     ],
   },
 ];

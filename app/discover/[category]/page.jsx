@@ -5,6 +5,8 @@ import { getDestinationsByDiscoverSlug } from "@/data/destinations";
 import { EXPERIENCES } from "@/data/experiences";
 import { BLOGS } from "@/data/blogs";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return DISCOVER_CATEGORIES.map((c) => ({ category: c.slug }));
 }

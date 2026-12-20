@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Megaphone } from "lucide-react";
 import { ANNOUNCEMENT_TICKER } from "@/data/home";
 
 export default function AnnouncementTicker() {
@@ -7,32 +6,34 @@ export default function AnnouncementTicker() {
 
   return (
     <section
-      aria-label="Tourism Updates and Announcements"
-      className="border-b border-border-warm bg-brand-secondary-dark text-background"
+      aria-label="Tourism updates and announcements"
+      className="relative border-b border-white/15 bg-gradient-to-r from-brand-secondary-dark via-brand-secondary to-[#173C52] text-white"
     >
-      <div className="container-tourism flex items-center gap-4 py-3">
-        <div className="flex shrink-0 items-center gap-2 rounded-sm bg-brand-primary px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-ochre opacity-85" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-ochre" />
+      <div className="container-tourism flex items-center gap-5 py-2.5 sm:py-3">
+        <div className="glass-pill flex shrink-0 items-center gap-2.5 px-3 py-1.5">
+          <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-primary-bright opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-primary-bright shadow-[0_0_8px_rgba(240,154,86,0.9)]" />
           </span>
-          <Megaphone className="h-3 w-3" />
-          <span>Updates</span>
+          <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-brand-gold-bright">
+            Dispatches
+          </span>
         </div>
 
         <div className="relative flex-1 overflow-hidden">
-          <div className="animate-ticker flex items-center gap-10 whitespace-nowrap">
+          <div className="animate-ticker items-center gap-10 whitespace-nowrap">
             {repeatedItems.map((item, idx) => (
               <Link
                 key={`${item.id}-${idx}`}
                 href={item.href}
-                className="inline-flex items-center gap-2.5 text-xs font-normal tracking-wide text-background/85 transition-colors hover:text-brand-ochre sm:text-[13px]"
+                className="inline-flex items-center gap-2.5 text-[11.5px] tracking-wide text-white/75 transition-colors hover:text-brand-gold-bright sm:text-xs"
               >
-                <span className="rounded-sm border border-brand-ochre/35 bg-white/8 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-ochre">
+                <span className="rounded-full border border-brand-gold-bright/30 bg-brand-gold-bright/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-gold-bright">
                   {item.badge}
                 </span>
+                <span className="h-3 w-px bg-white/15" aria-hidden="true" />
                 <span>{item.text}</span>
-                <span className="ml-4 text-brand-ochre/50" aria-hidden="true">
+                <span className="ml-5 text-brand-gold/50" aria-hidden="true">
                   ◆
                 </span>
               </Link>

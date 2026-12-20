@@ -22,119 +22,6 @@ function formatTemp(value) {
   return Number.isFinite(value) ? `${Math.round(value)}°C` : "—";
 }
 
-function AttractionWeatherSummary({
-  place,
-  weather,
-  weatherStatus,
-  expanded,
-  onToggleExpand,
-}) {
-  const reduced = useReducedMotion();
-
-  if (weatherStatus === "loading" || weatherStatus === "idle") {
-    return (
-      <div className="mt-2.5 flex items-center gap-2 text-[11px] text-ink-subtle">
-        <span className="h-3.5 w-3.5 animate-pulse rounded-full bg-border-warm" />
-        <span className="h-3 w-32 animate-pulse rounded-sm bg-border-warm/70" />
-      </div>
-    );
-  }
-
-  const current = weather?.current;
-  if (!current) {
-    return (
-      <p className="mt-2.5 text-[11px] text-ink-subtle">
-        Site weather currently unavailable
-      </p>
-    );
-  }
-
-  const windSummary = Number.isFinite(current.windKph)
-    ? `${Math.round(current.windKph)} km/h${current.windDir ? ` ${current.windDir}` : ""}`
-    : null;
-
-  return (
-    <div className="mt-2.5 border-t border-border-warm/75 pt-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-ink-muted tabular-nums">
-          <span className="inline-flex items-center gap-1 font-semibold text-brand-secondary">
-            <WeatherIcon
-              iconKey={current.iconKey}
-              isDay={current.isDay}
-              className="h-3.5 w-3.5 text-brand-primary"
-            />
-            <span>{formatTemp(current.tempC)}</span>
-            {current.conditionText ? (
-              <span className="font-medium text-foreground">
-                · {current.conditionText}
-              </span>
-            ) : null}
-          </span>
-
-          {Number.isFinite(current.humidity) ? (
-            <span className="inline-flex items-center gap-1">
-              <Droplets className="h-3 w-3 text-brand-primary/75" />
-              {current.humidity}%
-            </span>
-          ) : null}
-
-          {windSummary ? (
-            <span className="inline-flex items-center gap-1">
-              <Wind className="h-3 w-3 text-brand-secondary/75" />
-              {windSummary}
-            </span>
-          ) : null}
-        </div>
-
-        <button
-          type="button"
-          aria-expanded={expanded}
-          onClick={onToggleExpand}
-          className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-secondary transition-colors hover:text-brand-primary cursor-pointer"
-        >
-          <span>{expanded ? "Hide" : "Site info"}</span>
-          <ChevronDown
-            className={`h-3 w-3 transition-transform duration-200 ${
-              expanded ? "rotate-180" : ""
-            }`}
-          />
-        </button>
-      </div>
-
-      <AnimatePresence initial={false}>
-        {expanded ? (
-          <motion.div
-            initial={reduced ? { opacity: 1 } : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: reduced ? 0 : 0.2, ease: EASE_EDITORIAL }}
-            className="overflow-hidden"
-          >
-            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-sm border border-border-warm bg-surface-warm/75 px-2.5 py-2 text-[11px] text-ink-muted tabular-nums">
-              <span className="inline-flex items-center gap-1">
-                <Thermometer className="h-3 w-3 text-brand-primary" />
-                Feels {formatTemp(current.feelsLikeC)}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CloudRain className="h-3 w-3 text-brand-primary" />
-                Rain {Number.isFinite(current.precipMm) ? `${current.precipMm} mm` : "—"}
-              </span>
-              {Number.isFinite(place.latitude) && Number.isFinite(place.longitude) ? (
-                <span className="col-span-2 inline-flex items-center gap-1 text-[10px] text-ink-subtle">
-                  <MapPin className="h-3 w-3 shrink-0 text-brand-secondary" />
-                  Site coordinates: {place.latitude.toFixed(3)}°N,{" "}
-                  {place.longitude.toFixed(3)}°E
-                  {weather?.location?.name ? ` · ${weather.location.name}` : ""}
-                </span>
-              ) : null}
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </div>
-  );
-}
-
 export default function AttractionShowcaseCard({
   place,
   districtName,
@@ -144,89 +31,158 @@ export default function AttractionShowcaseCard({
 }) {
   const [expanded, setExpanded] = useState(false);
   const reduced = useReducedMotion();
-
   const current = weather?.current;
+  const isWeatherLoading = weatherStatus === "loading" || weatherStatus === "idle";
 
   return (
     <motion.article
-      initial={reduced ? { opacity: 1 } : { opacity: 0, x: 16 }}
-      animate={{ opacity: 1, x: 0 }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: reduced ? 0 : 0.34,
-        delay: reduced ? 0 : index * 0.06,
+        duration: reduced ? 0 : 0.4,
+        delay: reduced ? 0 : index * 0.08,
         ease: EASE_EDITORIAL,
       }}
-      className="group flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-sm border border-border-warm bg-background/70 transition-colors hover:border-brand-primary/50"
+      className="group rounded-2xl border border-white/85 bg-white/82 p-3 shadow-[0_14px_32px_-24px_rgba(21,43,60,0.5)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-primary/35 hover:shadow-[0_20px_40px_-24px_rgba(240,154,86,0.4)] sm:p-3.5"
     >
-      <Link
-        href={place.href}
-        className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-surface-warm"
-      >
-        <Image
-          src={place.image}
-          alt={`${place.name} in ${districtName}`}
-          fill
-          sizes="(max-width: 640px) 80vw, 280px"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
-        />
+      <div className="flex gap-3.5">
+        <Link
+          href={place.href}
+          className="relative block h-[5.5rem] w-[5.5rem] shrink-0 overflow-hidden rounded-xl bg-surface-warm shadow-sm sm:h-24 sm:w-24"
+          aria-label={`View ${place.name}`}
+        >
+          <Image
+            src={place.image}
+            alt={`${place.name} in ${districtName}`}
+            fill
+            sizes="96px"
+            className="img-vivid object-cover transition-transform duration-700 ease-out group-hover:scale-[1.09]"
+          />
+          {current ? (
+            <span
+              title={`Live weather at ${place.name}`}
+              className="glass-pill absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 text-[9.5px] font-bold text-white tabular-nums"
+            >
+              <WeatherIcon
+                iconKey={current.iconKey}
+                isDay={current.isDay}
+                className="h-3 w-3 text-brand-gold-bright"
+              />
+              {formatTemp(current.tempC)}
+            </span>
+          ) : null}
+        </Link>
 
-        <span className="absolute left-3 top-3 rounded-full bg-surface-dark/80 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-background backdrop-blur-xs">
-          {place.category}
-        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <span className="rounded-full border border-brand-primary/25 bg-white/85 px-2 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-brand-primary-dark">
+              {place.category}
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1 text-[9.5px] text-ink-muted">
+              <Calendar className="h-3 w-3 text-brand-primary" />
+              Best {place.bestTime}
+            </span>
+          </div>
 
-        {current ? (
-          <span
-            title={`Live weather at ${place.name}`}
-            className="glass-surface-light absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/60 px-2.5 py-1 text-[11px] font-semibold text-brand-secondary shadow-sm tabular-nums"
-          >
-            <WeatherIcon
-              iconKey={current.iconKey}
-              isDay={current.isDay}
-              className="h-3.5 w-3.5 text-brand-primary"
-            />
-            <span>{formatTemp(current.tempC)}</span>
-          </span>
-        ) : null}
-      </Link>
-
-      <div className="flex flex-1 flex-col justify-between p-4">
-        <div>
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted">
-            <Calendar className="h-3 w-3 text-brand-primary" />
-            Best {place.bestTime}
-          </span>
-
-          <Link href={place.href} className="mt-1 block">
-            <h4 className="font-serif text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-brand-primary">
+          <Link href={place.href} className="mt-1.5 block">
+            <h4 className="font-serif text-[1.15rem] font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-brand-primary">
               {place.name}
             </h4>
           </Link>
 
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+          <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-ink-muted">
             {place.description}
           </p>
 
-          <AttractionWeatherSummary
-            place={place}
-            weather={weather}
-            weatherStatus={weatherStatus}
-            expanded={expanded}
-            onToggleExpand={() => setExpanded((prev) => !prev)}
-          />
-        </div>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <Link
+              href={place.href}
+              className="inline-flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-brand-primary-dark transition-colors hover:text-brand-primary"
+            >
+              <span>View destination</span>
+              <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
 
-        <Link
-          href={place.href}
-          className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-secondary transition-colors hover:text-brand-primary"
-        >
-          <span>View destination</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-        </Link>
+            <button
+              type="button"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((prev) => !prev)}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-brand-secondary/10 bg-white/80 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-ink-muted transition-colors hover:border-brand-primary/30 hover:text-brand-primary-dark"
+            >
+              <span>{expanded ? "Hide info" : "Site info"}</span>
+              <ChevronDown
+                className={`h-3 w-3 transition-transform duration-200 ${
+                  expanded ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+        </div>
       </div>
+
+      <AnimatePresence initial={false}>
+        {expanded ? (
+          <motion.div
+            initial={reduced ? { opacity: 1 } : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: reduced ? 0 : 0.24, ease: EASE_EDITORIAL }}
+            className="overflow-hidden"
+          >
+            <div className="mt-3 border-t border-brand-primary/10 pt-2.5">
+              {isWeatherLoading ? (
+                <p className="text-[10.5px] text-ink-muted">
+                  Loading live site weather…
+                </p>
+              ) : current ? (
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-xl border border-white/85 bg-brand-teal-soft/45 px-3 py-2.5 text-[10.5px] text-ink-muted tabular-nums">
+                  <span className="inline-flex items-center gap-1">
+                    <WeatherIcon
+                      iconKey={current.iconKey}
+                      isDay={current.isDay}
+                      className="h-3 w-3 text-brand-primary"
+                    />
+                    {formatTemp(current.tempC)}
+                    {current.conditionText ? ` · ${current.conditionText}` : ""}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Droplets className="h-3 w-3 text-brand-teal-dark" />
+                    Humidity {Number.isFinite(current.humidity) ? `${current.humidity}%` : "—"}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Wind className="h-3 w-3 text-brand-teal-dark" />
+                    Wind{" "}
+                    {Number.isFinite(current.windKph)
+                      ? `${Math.round(current.windKph)} km/h${current.windDir ? ` ${current.windDir}` : ""}`
+                      : "—"}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Thermometer className="h-3 w-3 text-brand-primary" />
+                    Feels {formatTemp(current.feelsLikeC)}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <CloudRain className="h-3 w-3 text-brand-teal-dark" />
+                    Rain {Number.isFinite(current.precipMm) ? `${current.precipMm} mm` : "—"}
+                  </span>
+                </div>
+              ) : (
+                <p className="text-[10.5px] text-ink-muted">
+                  Live site weather is currently unavailable for {place.name}.
+                </p>
+              )}
+
+              {Number.isFinite(place.latitude) && Number.isFinite(place.longitude) ? (
+                <p className="mt-2 inline-flex items-center gap-1 text-[9.5px] text-ink-subtle">
+                  <MapPin className="h-3 w-3 shrink-0 text-brand-primary" />
+                  Site coordinates: {place.latitude.toFixed(3)}°N,{" "}
+                  {place.longitude.toFixed(3)}°E
+                  {weather?.location?.name ? ` · ${weather.location.name}` : ""}
+                </p>
+              ) : null}
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </motion.article>
   );
 }
