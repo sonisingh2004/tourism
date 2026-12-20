@@ -767,6 +767,275 @@ textarea:focus-visible {
   }
 }
 
+
+
+/* ---------- Page entrance ---------- */
+.page-enter {
+  animation: page-enter-fade 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Cinematic intro loader ---------- */
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(52rem 34rem at 78% 18%, rgba(240, 154, 86, 0.2), transparent 62%),
+    radial-gradient(44rem 32rem at 16% 86%, rgba(111, 169, 162, 0.18), transparent 62%),
+    linear-gradient(155deg, #081622 0%, #152b3c 52%, #081622 100%);
+  color: #ffffff;
+  will-change: transform;
+  cursor: pointer;
+}
+
+.intro-loader[data-phase="exit"] {
+  animation: intro-curtain-up 0.82s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes intro-curtain-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-101%);
+  }
+}
+
+.intro-loader__glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: intro-glow 4s ease-in-out infinite alternate;
+}
+
+.intro-loader__glow--gold {
+  top: 12%;
+  right: 16%;
+  width: 22rem;
+  height: 22rem;
+  background: rgba(240, 154, 86, 0.34);
+}
+
+.intro-loader__glow--teal {
+  bottom: 10%;
+  left: 12%;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(111, 169, 162, 0.28);
+  animation-delay: -2s;
+}
+
+@keyframes intro-glow {
+  from {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+.intro-loader__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+}
+
+.intro-loader__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.intro-loader[data-phase="exit"] .intro-loader__content {
+  animation: intro-content-out 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes intro-content-out {
+  to {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.97);
+  }
+}
+
+.intro-loader__mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: intro-mark-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes intro-mark-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-55deg);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+.intro-loader__ring {
+  position: absolute;
+  inset: -1.1rem;
+  border-radius: 9999px;
+  border: 1px dashed rgba(242, 212, 155, 0.55);
+  animation: intro-ring-spin 9s linear infinite;
+}
+
+@keyframes intro-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.intro-loader__title {
+  margin-top: 1.6rem;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.55rem, 2rem + 3.4vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  animation: intro-title-in 0.95s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes intro-title-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.intro-loader__tagline {
+  margin-top: 0.8rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #f2d49b;
+  animation: intro-fade-up 0.8s 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes intro-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-loader__line {
+  margin-top: 1.4rem;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, transparent, #f2d49b, #f09a56, transparent);
+  animation: intro-line-grow 1.05s 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes intro-line-grow {
+  to {
+    width: 11rem;
+  }
+}
+
+.intro-loader__place {
+  position: absolute;
+  left: 2rem;
+  bottom: 1.8rem;
+  z-index: 2;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  animation: intro-fade-up 0.8s 0.6s ease both;
+}
+
+.intro-loader__skip {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.35rem;
+  z-index: 3;
+  cursor: pointer;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.55rem 1rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+.intro-loader__skip:hover {
+  border-color: rgba(242, 212, 155, 0.65);
+  color: #f2d49b;
+}
+
+
+/* ---------- Chapters of Odisha (pinned horizontal story) ---------- */
+.chapters-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chapters-track::-webkit-scrollbar {
+  display: none;
+}
+
+.chapters-section[data-pinned="true"] .chapters-track {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.chapters-section[data-pinned="true"] {
+  height: 100svh;
+  min-height: 680px;
+}
+
 /* ---------- React Bits Splash Cursor ---------- */
 .splash-cursor {
   position: fixed;
@@ -822,8 +1091,13 @@ textarea:focus-visible {
     animation: none !important;
   }
 
-  .leaf-fall {
+  .leaf-fall,
+  .intro-loader {
     display: none !important;
+  }
+
+  .page-enter {
+    animation: none !important;
   }
 
   .rb-spotlight::before,

@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 import SplashCursor from "@/components/ui/SplashCursor";
+import IntroLoaderGate from "@/components/ui/IntroLoaderGate";
 import MotionProvider from "@/components/ui/MotionProvider";
 
 const manrope = Manrope({
@@ -43,6 +44,11 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className="flex min-h-full flex-col bg-background text-foreground selection:bg-brand-secondary selection:text-white"
       >
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(location.pathname==="/"&&(sessionStorage.getItem("ov-intro-seen")==="1"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)){var s=document.createElement("style");s.id="ov-intro-prehide";s.textContent=".intro-loader{display:none!important}";document.head.appendChild(s);}}catch(e){}})();`,
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-sm focus:bg-brand-secondary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-background focus:shadow-lg focus:outline-2 focus:outline-brand-gold"
@@ -50,6 +56,7 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
         <MotionProvider>
+          <IntroLoaderGate />
           <Suspense fallback={<div className="h-18 bg-brand-secondary-dark" />}>
             <Header />
           </Suspense>

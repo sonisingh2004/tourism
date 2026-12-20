@@ -36,11 +36,11 @@ export default function AttractionShowcaseCard({
 
   return (
     <motion.article
-      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.985 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{
-        duration: reduced ? 0 : 0.4,
-        delay: reduced ? 0 : index * 0.08,
+        duration: reduced ? 0 : 0.46,
+        delay: reduced ? 0 : 0.08 + index * 0.09,
         ease: EASE_EDITORIAL,
       }}
       className="group rounded-2xl border border-white/85 bg-white/82 p-3 shadow-[0_14px_32px_-24px_rgba(21,43,60,0.5)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-primary/35 hover:shadow-[0_20px_40px_-24px_rgba(240,154,86,0.4)] sm:p-3.5"

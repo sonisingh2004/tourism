@@ -15,6 +15,36 @@ export const HERO_CONTENT = {
   fallbackImage: "/images/hero-sun-temple.jpg",
 };
 
+export const HERO_PEEK_DESTINATIONS = [
+  {
+    slug: "konark-sun-temple",
+    name: "Konark Sun Temple",
+    category: "UNESCO Heritage",
+    meta: "Oct – Mar",
+    note: "13th-century stone chariot",
+    rating: "4.9",
+    image: "/images/hero-sun-temple.jpg",
+  },
+  {
+    slug: "puri-golden-beach-jagannath",
+    name: "Puri Golden Beach",
+    category: "Sacred Coast",
+    meta: "Blue Flag Beach",
+    note: "Jagannath Temple & sunrise shores",
+    rating: "4.8",
+    image: "/images/coastal-beach-sunrise.jpg",
+  },
+  {
+    slug: "chilika-lake",
+    name: "Chilika Lake",
+    category: "Lagoon & Wetlands",
+    meta: "Nov – Feb",
+    note: "Dolphins & winter migratory birds",
+    rating: "4.9",
+    image: "/images/lagoon-chilika.jpg",
+  },
+];
+
 export const BRAND_STORY = {
   eyebrow: "THE BEAUTY OF EASTERN INDIA",
   heading: "A Land of Stories, Traditions & Timeless Wonders.",
@@ -164,6 +194,74 @@ export const EXPERIENCE_PANELS = [
     href: "/experiences/adventure-and-outdoors",
     image: "/images/waterfall-forest.jpg",
     imagePosition: "center",
+  },
+];
+
+export const ODISHA_CHAPTERS = [
+  {
+    number: "01",
+    label: "Heritage",
+    eyebrow: "Kalinga Architecture",
+    meta: "Konark · Bhubaneswar",
+    title: "Chariots of Stone",
+    description:
+      "From the colossal Sun Temple at Konark to the sandstone spires of Bhubaneswar's Old Town, Kalinga builders carved prayer, poetry and astronomy into stone.",
+    highlights: ["UNESCO Sun Temple", "2,000 Years of Stonework"],
+    href: "/discover/heritage-and-architecture",
+    ctaLabel: "Explore Heritage",
+    image: "/images/hero-sun-temple.jpg",
+  },
+  {
+    number: "02",
+    label: "Coast",
+    eyebrow: "Sacred Coastline",
+    meta: "Puri · Konark",
+    title: "Where the Bay Meets Devotion",
+    description:
+      "At Puri, temple conch shells drift over Blue Flag shores while fishing boats return at dawn along 485 kilometres of Bay of Bengal coastline.",
+    highlights: ["Puri Golden Beach", "Chandrabhaga Shore"],
+    href: "/discover/beaches-and-coastal",
+    ctaLabel: "Explore the Coast",
+    image: "/images/coastal-beach-sunrise.jpg",
+  },
+  {
+    number: "03",
+    label: "Wildlife",
+    eyebrow: "Mangroves, Tigers & Waterfalls",
+    meta: "Chilika · Bhitarkanika · Similipal",
+    title: "Emerald Wilds",
+    description:
+      "Glide silently through Bhitarkanika's tidal mangroves, spot Irrawaddy dolphins on Chilika, and listen for Barehipani falls deep inside Similipal.",
+    highlights: ["Bhitarkanika Mangroves", "Similipal Biosphere"],
+    href: "/discover/wildlife-and-nature",
+    ctaLabel: "Explore Wildlife",
+    image: "/images/wildlife-mangrove.jpg",
+  },
+  {
+    number: "04",
+    label: "Highlands",
+    eyebrow: "Eastern Ghats & Tribal Valleys",
+    meta: "Daringbadi · Koraput",
+    title: "Mist Over the Eastern Ghats",
+    description:
+      "Cool pine ridges at Daringbadi, coffee-scented slopes around Koraput and weekly haats where indigenous craft and song still shape daily life.",
+    highlights: ["Daringbadi Pine Ridges", "Koraput Highlands"],
+    href: "/discover/tribal-culture",
+    ctaLabel: "Explore Highlands",
+    image: "/images/hill-station-tribal.jpg",
+  },
+  {
+    number: "05",
+    label: "Culture",
+    eyebrow: "Craft, Dance & Festivals",
+    meta: "Raghurajpur · Sambalpur · Puri",
+    title: "A Living Celebration",
+    description:
+      "Pattachitra brushes, Sambalpuri ikat looms and the rhythmic footwork of Odissi keep Odisha's living traditions vibrant all year round.",
+    highlights: ["Pattachitra & Ikat", "Odissi & Festivals"],
+    href: "/experiences/culture-music-and-dance",
+    ctaLabel: "Explore Culture",
+    image: "/images/dance-festival.jpg",
   },
 ];
 

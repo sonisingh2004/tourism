@@ -3,9 +3,9 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Compass, MapPin, Pause, Play, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Compass, MapPin, Pause, Play, Sparkles, Star } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { HERO_CONTENT } from "@/data/home";
+import { HERO_CONTENT, HERO_PEEK_DESTINATIONS } from "@/data/home";
 import Magnet from "@/components/ui/Magnet";
 import LeafFall from "@/components/ui/LeafFall";
 
@@ -262,6 +262,78 @@ export default function CinematicHero() {
               <span>Live Weather Map · Curated Stays</span>
             </span>
           </motion.div>
+        </div>
+
+        {/* Floating destination peek cards (desktop editorial rail) */}
+        <div className="pointer-events-none absolute top-1/2 right-12 z-[8] hidden w-[15rem] -translate-y-1/2 flex-col gap-2.5 min-[1340px]:flex">
+          <motion.p
+            initial={reduced ? false : { opacity: 0, x: 22 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
+            className="glass-pill pointer-events-auto inline-flex w-fit items-center gap-2 self-end px-3.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-brand-gold-bright"
+          >
+            <Sparkles className="h-3 w-3" aria-hidden="true" />
+            <span>Curated for you</span>
+          </motion.p>
+
+          {HERO_PEEK_DESTINATIONS.map((item, idx) => (
+            <motion.div
+              key={item.slug}
+              initial={reduced ? false : { opacity: 0, x: 34 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 1 + idx * 0.14, ease: EASE }}
+              className={idx === 1 ? "translate-x-3" : idx === 2 ? "-translate-x-1" : ""}
+            >
+              <Link
+                href={`/destinations/${item.slug}`}
+                className="group pointer-events-auto block overflow-hidden rounded-2xl border border-white/20 bg-[#07141F]/60 p-2 text-white shadow-[0_22px_50px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-brand-gold-bright/60 hover:bg-[#07141F]/75 hover:shadow-[0_28px_56px_-22px_rgba(240,154,86,0.45)]"
+              >
+                <div className="relative h-16 w-full overflow-hidden rounded-xl bg-surface-dark">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="240px"
+                    className="img-vivid object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.09]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#04101A]/78 via-transparent to-transparent"
+                  />
+                  <span className="absolute top-2 left-2 rounded-full border border-white/25 bg-[#04101A]/50 px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright backdrop-blur-md">
+                    {item.category}
+                  </span>
+                  <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#F7B660] to-[#DA784E] px-2 py-0.5 text-[8.5px] font-bold text-[#102433] shadow-[0_6px_14px_-6px_rgba(240,154,86,0.8)]">
+                    <Star className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                    {item.rating}
+                  </span>
+                </div>
+
+                <div className="px-1 pt-2 pb-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-serif text-[1.2rem] font-medium leading-tight text-white transition-colors duration-300 group-hover:text-brand-gold-bright">
+                      {item.name}
+                    </h3>
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-all duration-300 group-hover:border-brand-gold-bright/60 group-hover:bg-gradient-to-br group-hover:from-[#F7B660] group-hover:to-[#DA784E] group-hover:text-[#102433]">
+                      <ArrowUpRight className="h-3 w-3" />
+                    </span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-1 text-[10px] leading-relaxed text-white/62">
+                    {item.note}
+                  </p>
+                  <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-1.5 text-[8px] font-semibold uppercase tracking-[0.14em]">
+                    <span className="inline-flex items-center gap-1 text-brand-gold-bright">
+                      <MapPin className="h-2.5 w-2.5" aria-hidden="true" />
+                      {item.meta}
+                    </span>
+                    <span className="text-white/50 transition-colors group-hover:text-white/85">
+                      Explore
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </motion.div>
 

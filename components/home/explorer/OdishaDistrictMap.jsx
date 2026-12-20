@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Compass } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Compass, MapPin } from "lucide-react";
 import { ODISHA_DISTRICTS } from "@/data/odishaDistricts";
 
 const REGION_STYLES = {
@@ -51,6 +52,24 @@ function shortName(name) {
   return name.split(" (")[0];
 }
 
+const PREVIEW_WIDTH = 248;
+const PREVIEW_HEIGHT = 228;
+
+function positionPreview(previewEl, stageEl, x, y) {
+  if (!previewEl || !stageEl) return;
+  const rect = stageEl.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const maxX = Math.max(10, rect.width - PREVIEW_WIDTH - 10);
+  const maxY = Math.max(10, rect.height - PREVIEW_HEIGHT - 10);
+  let left = x + 18;
+  if (left > maxX) left = x - PREVIEW_WIDTH - 18;
+  left = Math.min(Math.max(10, left), maxX);
+  let top = y + 14;
+  if (top > maxY) top = y - PREVIEW_HEIGHT - 14;
+  top = Math.min(Math.max(10, top), maxY);
+  previewEl.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
+}
+
 export default function OdishaDistrictMap({
   selectedId,
   hoveredId,
@@ -62,6 +81,72 @@ export default function OdishaDistrictMap({
 }) {
   const [focusedId, setFocusedId] = useState(null);
   const reduced = useReducedMotion();
+  const stageRef = useRef(null);
+  const svgRef = useRef(null);
+  const previewRef = useRef(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
+
+  const setPreviewNode = useCallback((node) => {
+    previewRef.current = node;
+    if (node) {
+      positionPreview(node, stageRef.current, pointerRef.current.x, pointerRef.current.y);
+    }
+  }, []);
+
+  const handleStagePointerMove = (event) => {
+    if (event.pointerType === "touch") return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    pointerRef.current = {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top,
+    };
+    if (previewRef.current) {
+      positionPreview(
+        previewRef.current,
+        stage,
+        pointerRef.current.x,
+        pointerRef.current.y
+      );
+    }
+  };
+
+  const handleDistrictEnter = (district, event) => {
+    const stage = stageRef.current;
+    if (stage && event?.clientX != null) {
+      const rect = stage.getBoundingClientRect();
+      pointerRef.current = {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top,
+      };
+      if (previewRef.current) {
+        positionPreview(
+          previewRef.current,
+          stage,
+          pointerRef.current.x,
+          pointerRef.current.y
+        );
+      }
+    }
+    onHover(district.id);
+  };
+
+  const positionPreviewAtLabel = (district) => {
+    const stage = stageRef.current;
+    const svg = svgRef.current;
+    if (!stage || !svg) return;
+    const stageRect = stage.getBoundingClientRect();
+    const svgRect = svg.getBoundingClientRect();
+    if (!svgRect.width || !svgRect.height) return;
+    const x = svgRect.left - stageRect.left + (district.labelX / 1000) * svgRect.width;
+    const y =
+      svgRect.top - stageRect.top + ((district.labelY + 22) / 872) * svgRect.height;
+    pointerRef.current = { x, y };
+    if (previewRef.current) {
+      positionPreview(previewRef.current, stage, x, y);
+    }
+  };
 
   const selectedDistrict = useMemo(
     () => ODISHA_DISTRICTS.find((district) => district.id === selectedId),
@@ -89,21 +174,6 @@ export default function OdishaDistrictMap({
     ? `${hoveredDistrict.name} · ${hoveredDistrict.regionLabel}`
     : `Selected · ${selectedDistrict.name}`;
 
-  const hoverPillWidth = hoveredDistrict
-    ? Math.max(138, shortName(hoveredDistrict.name).length * 9 + 58)
-    : 140;
-  const hoverPillX = hoveredDistrict
-    ? Math.min(
-        Math.max(hoveredDistrict.labelX - hoverPillWidth / 2, 18),
-        1000 - hoverPillWidth - 18
-      )
-    : 0;
-  const hoverPillY = hoveredDistrict
-    ? hoveredDistrict.labelY < 105
-      ? hoveredDistrict.labelY + 18
-      : hoveredDistrict.labelY - 52
-    : 0;
-
   return (
     <div
       className={
@@ -113,7 +183,23 @@ export default function OdishaDistrictMap({
       }
     >
       {/* Cartographic Relief Stage */}
-      <div className="relative flex flex-1 flex-col justify-center overflow-hidden bg-[radial-gradient(ellipse_at_42%_40%,#FFFFFF_0%,#FFF6E9_46%,#E6F3EF_100%)] px-1.5 pb-2 pt-3 sm:px-4 sm:pb-4 sm:pt-4">
+      <div
+        ref={stageRef}
+        onPointerMove={handleStagePointerMove}
+        className="relative flex flex-1 flex-col justify-center overflow-hidden bg-[radial-gradient(ellipse_at_42%_40%,#FFFFFF_0%,#FFF6E9_46%,#E6F3EF_100%)] px-1.5 pb-2 pt-3 sm:px-4 sm:pb-4 sm:pt-4"
+      >
+        {/* Selection bloom */}
+        <motion.div
+          key={`district-bloom-${selectedDistrict.id}`}
+          aria-hidden="true"
+          initial={reduced ? { opacity: 0 } : { opacity: 0.55 }}
+          animate={{ opacity: 0 }}
+          transition={{ duration: reduced ? 0 : 0.85, ease: EASE_EDITORIAL }}
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            background: `radial-gradient(38% 38% at ${(selectedDistrict.labelX / 1000) * 100}% ${((selectedDistrict.labelY + 22) / 872) * 100}%, rgba(240,154,86,0.65), transparent 72%)`,
+          }}
+        />
         <div className="pointer-events-none absolute left-3 top-3 z-10 max-w-[70%] sm:left-5 sm:top-5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -160,6 +246,7 @@ export default function OdishaDistrictMap({
 
         <div className="relative">
           <svg
+            ref={svgRef}
             viewBox="0 -22 1000 872"
             preserveAspectRatio="xMidYMid meet"
             className="mx-auto h-auto w-full max-w-[640px] select-none overflow-visible"
@@ -401,10 +488,11 @@ export default function OdishaDistrictMap({
                   aria-label={`${district.name} District, ${district.regionLabel}`}
                   aria-pressed={isSelected}
                   onClick={() => onSelect(district.id)}
-                  onMouseEnter={() => onHover(district.id)}
+                  onMouseEnter={(event) => handleDistrictEnter(district, event)}
                   onMouseLeave={() => onHover(null)}
                   onFocus={() => {
                     setFocusedId(district.id);
+                    positionPreviewAtLabel(district);
                     onHover(district.id);
                   }}
                   onBlur={() => {
@@ -503,7 +591,7 @@ export default function OdishaDistrictMap({
               key={`selected-3d-${selectedDistrict.id}`}
               initial={reduced ? { y: 0, opacity: 1 } : { y: 9, opacity: 0.7 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: reduced ? 0 : 0.34, ease: EASE_EDITORIAL }}
+              transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 24, mass: 0.8 }}
               pointerEvents="none"
             >
               {/* Soft shadow projected onto neighboring districts */}
@@ -639,44 +727,63 @@ export default function OdishaDistrictMap({
               />
             ) : null}
 
-            {/* Floating Hover Callout Badge */}
-            {hoveredDistrict && hoveredDistrict.id !== selectedDistrict.id ? (
-              <g className="hidden md:block" style={{ pointerEvents: "none" }}>
-                <rect
-                  x={hoverPillX + 2}
-                  y={hoverPillY + 3}
-                  width={hoverPillWidth}
-                  height="28"
-                  rx="14"
-                  fill="rgba(8, 19, 28, 0.24)"
-                />
-                <rect
-                  x={hoverPillX}
-                  y={hoverPillY}
-                  width={hoverPillWidth}
-                  height="28"
-                  rx="14"
-                  fill="#152B3C"
-                  stroke="#F5F0E7"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x={hoverPillX + hoverPillWidth / 2}
-                  y={hoverPillY + 14.5}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize="12.5"
-                  fontWeight="600"
-                  fill="#F5F0E7"
-                  letterSpacing="0.2"
-                >
-                  {shortName(hoveredDistrict.name)} · {hoveredDistrict.places.length}{" "}
-                  sites
-                </text>
-              </g>
-            ) : null}
           </svg>
         </div>
+
+        {/* Cursor-following district preview card */}
+        {hoveredDistrict && hoveredDistrict.id !== selectedDistrict.id ? (
+          <div
+            ref={setPreviewNode}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 z-30 hidden w-[15.5rem] will-change-transform md:block"
+          >
+            <motion.div
+              key={hoveredDistrict.id}
+              initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 6 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: reduced ? 0 : 0.22, ease: EASE_EDITORIAL }}
+              className="glass-dark-strong overflow-hidden rounded-2xl border border-brand-gold-bright/35 p-2.5 shadow-[0_24px_50px_-22px_rgba(4,16,26,0.85)]"
+            >
+              <div className="relative h-[5.5rem] w-full overflow-hidden rounded-xl bg-surface-dark">
+                <Image
+                  src={hoveredDistrict.places?.[0]?.image || "/images/temple-city-heritage.jpg"}
+                  alt=""
+                  fill
+                  sizes="240px"
+                  className="img-vivid object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#04101A]/78 via-transparent to-transparent"
+                />
+                <span className="absolute top-2 left-2 rounded-full border border-white/25 bg-[#04101A]/55 px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright backdrop-blur-md">
+                  {hoveredDistrict.regionLabel}
+                </span>
+                <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#04101A]/55 px-2 py-0.5 text-[8.5px] font-semibold text-white/85 backdrop-blur-md">
+                  <MapPin className="h-2.5 w-2.5 text-brand-gold-bright" />
+                  {hoveredDistrict.headquarters}
+                </span>
+              </div>
+              <div className="px-1 pt-2.5 pb-1 text-white">
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="font-serif text-[1.25rem] font-medium leading-tight">
+                    {shortName(hoveredDistrict.name)}
+                  </h4>
+                  <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full border border-brand-gold-bright/35 bg-brand-gold-bright/15 px-2 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.1em] text-brand-gold-bright">
+                    {hoveredDistrict.places.length} sites
+                    <ArrowUpRight className="h-2.5 w-2.5" />
+                  </span>
+                </div>
+                <p className="mt-1 line-clamp-2 text-[10.5px] leading-relaxed text-white/70">
+                  {hoveredDistrict.tagline}
+                </p>
+                <p className="mt-2 border-t border-white/12 pt-1.5 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-white/55">
+                  Click to explore weather &amp; attractions
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        ) : null}
       </div>
 
       {/* Bottom Legend + Step Controls */}

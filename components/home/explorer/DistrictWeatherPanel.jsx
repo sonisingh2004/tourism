@@ -207,9 +207,9 @@ export default function DistrictWeatherPanel({
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: reduced ? 0 : 0.32, ease: EASE_EDITORIAL }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduced ? 0 : 0.42, delay: reduced ? 0 : 0.05, ease: EASE_EDITORIAL }}
       className="border-b border-white/70 bg-gradient-to-br from-white/85 via-white/68 to-brand-teal-soft/45 px-4 py-4 backdrop-blur-xl sm:px-5"
       aria-live="polite"
     >

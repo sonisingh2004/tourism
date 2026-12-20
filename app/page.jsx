@@ -4,6 +4,7 @@ import DestinationDiscoverySection from "@/components/home/DestinationDiscoveryS
 import CuratedExperiencesSection from "@/components/home/CuratedExperiencesSection";
 import InteractiveMapSection from "@/components/home/InteractiveMapSection";
 import RegionalExplorerSection from "@/components/home/RegionalExplorerSection";
+import ChaptersSection from "@/components/home/ChaptersSection";
 import UpcomingEventsSection from "@/components/home/UpcomingEventsSection";
 import CulturalCalendarSection from "@/components/home/CulturalCalendarSection";
 import VirtualExperienceSection from "@/components/home/VirtualExperienceSection";
@@ -28,6 +29,7 @@ export default function HomePage() {
         <CuratedExperiencesSection />
         <InteractiveMapSection />
         <RegionalExplorerSection />
+        <ChaptersSection />
         <UpcomingEventsSection />
         <CulturalCalendarSection />
         <VirtualExperienceSection />

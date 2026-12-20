@@ -136,32 +136,34 @@ export default function InteractiveMapSection({ embedded = false }) {
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedDistrict.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+              initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{
+                opacity: 0,
+                y: -10,
+                filter: "blur(6px)",
+                transition: { duration: 0.18, ease: EASE_EDITORIAL },
+              }}
+              transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
               className="flex h-full flex-col"
             >
               {/* District photograph & title */}
-              <div className="relative h-56 w-full overflow-hidden bg-surface-dark sm:h-64 lg:rounded-tr-3xl">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={districtImage}
-                    initial={{ opacity: 0, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={districtImage}
-                      alt={`${selectedDistrict.name} district, Odisha`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 38vw"
-                      className="img-vivid object-cover"
-                    />
-                  </motion.div>
-                </AnimatePresence>
+              <div className="relative h-56 w-full overflow-hidden rounded-t-3xl bg-surface-dark sm:h-64 lg:rounded-tr-3xl lg:rounded-tl-none">
+                <motion.div
+                  key={districtImage}
+                  initial={{ opacity: 0, scale: 1.12 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 1.05, ease: EASE_EDITORIAL }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={districtImage}
+                    alt={`${selectedDistrict.name} district, Odisha`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 38vw"
+                    className="img-vivid object-cover"
+                  />
+                </motion.div>
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#07141F]/92 via-[#07141F]/42 to-[#07141F]/10"
@@ -188,6 +190,14 @@ export default function InteractiveMapSection({ embedded = false }) {
                     {selectedDistrict.tagline}
                   </p>
                 </div>
+
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.85, delay: 0.08, ease: EASE_EDITORIAL }}
+                  className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-brand-gold-bright via-brand-primary-bright to-transparent"
+                />
               </div>
 
               {/* Live weather */}
