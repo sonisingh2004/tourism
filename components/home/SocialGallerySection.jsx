@@ -15,9 +15,6 @@ const GALLERY_IDS = [
   "ph-6",
   "ph-7",
   "ph-4",
-  "ph-8",
-  "ph-12",
-  "ph-9",
 ];
 
 const MASONRY_ASPECTS = [
@@ -27,9 +24,6 @@ const MASONRY_ASPECTS = [
   "aspect-[4/3]",
   "aspect-[4/5]",
   "aspect-[3/4]",
-  "aspect-[4/3]",
-  "aspect-[4/5]",
-  "aspect-square",
 ];
 
 export default function SocialGallerySection() {
@@ -93,7 +87,7 @@ export default function SocialGallerySection() {
 
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#04101A]/90 via-[#04101A]/26 to-transparent transition-opacity duration-500 group-hover:from-[#04101A]/95"
+                  className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#071426]/74 via-[#071426]/20 to-transparent transition-opacity duration-500 group-hover:from-[#071426]/82"
                 />
 
                 <span className="glass-pill absolute top-3 right-3 flex h-9 w-9 translate-y-1 items-center justify-center text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">

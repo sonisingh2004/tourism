@@ -352,7 +352,7 @@ export default function CinematicHero() {
         </motion.p>
 
         <motion.a
-          href="#brand-story"
+          href="#destinations"
           aria-label="Scroll to discover Odisha"
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -379,7 +379,7 @@ export default function CinematicHero() {
             </button>
           ) : null}
           <a
-            href="#brand-story"
+            href="#destinations"
             aria-label="Scroll to next section"
             className="glass-pill flex h-10 w-10 items-center justify-center text-white transition-colors hover:border-brand-gold-bright/70 hover:text-brand-gold-bright sm:hidden"
           >

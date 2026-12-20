@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import { EVENTS } from "@/data/events";
+import { CULTURAL_CALENDAR } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
 import {
   ClipReveal,
@@ -25,11 +26,8 @@ const FEATURED_SLUGS = [
 ];
 
 const SUPPORT_LAYOUT = [
-  { span: "lg:col-span-7", frame: "aspect-[16/10]", offset: "" },
-  { span: "lg:col-span-5", frame: "aspect-[4/3] lg:aspect-[16/11]", offset: "lg:mt-10" },
-  { span: "lg:col-span-4", frame: "aspect-[4/3]", offset: "" },
-  { span: "lg:col-span-4", frame: "aspect-[4/3]", offset: "" },
-  { span: "lg:col-span-4", frame: "aspect-[4/3]", offset: "" },
+  { span: "lg:col-span-6", frame: "aspect-[16/10]", offset: "" },
+  { span: "lg:col-span-6", frame: "aspect-[16/10]", offset: "" },
 ];
 
 function EventMeta({ event }) {
@@ -50,7 +48,8 @@ export default function UpcomingEventsSection() {
   const featuredEvents = FEATURED_SLUGS.map((slug) =>
     EVENTS.find((event) => event.slug === slug)
   ).filter(Boolean);
-  const [leadEvent, ...supportingEvents] = featuredEvents;
+  const [leadEvent, ...restEvents] = featuredEvents;
+  const supportingEvents = restEvents.slice(0, 2);
 
   if (!leadEvent) return null;
 
@@ -232,8 +231,49 @@ export default function UpcomingEventsSection() {
           })}
         </StaggerGroup>
 
+        {/* Compact Seasonal Festival Strip */}
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-14 xl:grid-cols-4">
+          {CULTURAL_CALENDAR.map((slot, idx) => (
+            <div
+              key={slot.month}
+              className="hover-glow flex flex-col justify-between rounded-2xl border border-white/85 bg-white/75 p-4 shadow-[0_18px_40px_-30px_rgba(21,43,60,0.4)] backdrop-blur-xl sm:p-5"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#FCD34D] to-[#E85D22] font-mono text-[10px] font-bold text-[#0F172A]">
+                    0{idx + 1}
+                  </span>
+                  <span className="rounded-full border border-brand-primary/20 bg-brand-primary/5 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark">
+                    {slot.month}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-serif text-xl font-medium text-foreground">
+                  {slot.season}
+                </h3>
+                <ul className="mt-2.5 space-y-1.5">
+                  {slot.festivals.slice(0, 3).map((festival) => (
+                    <li
+                      key={festival}
+                      className="flex items-center gap-2 text-xs text-foreground/80"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px] bg-gradient-to-br from-[#FCD34D] to-[#E85D22]"
+                      />
+                      <span className="truncate">{festival}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="mt-3 border-t border-border-warm/60 pt-2.5 text-[11px] leading-relaxed text-ink-muted">
+                {slot.highlight}
+              </p>
+            </div>
+          ))}
+        </div>
+
         {/* Rolling festival reel */}
-        <div className="mt-16 lg:mt-20">
+        <div className="mt-12 lg:mt-14">
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="glass-pill-light inline-flex items-center gap-2 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-primary-dark">
