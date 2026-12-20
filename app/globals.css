@@ -540,7 +540,7 @@ p {
   position: relative;
   display: block;
   width: 2px;
-  height: 2rem;
+  height: 1rem;
   overflow: hidden;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.25);
@@ -802,7 +802,7 @@ textarea:focus-visible {
 }
 
 .intro-loader[data-phase="exit"] {
-  animation: intro-curtain-up 0.82s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: intro-curtain-up 0.56s cubic-bezier(0.76, 0, 0.24, 1) forwards;
   pointer-events: none;
 }
 

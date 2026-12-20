@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import BrandMark from "@/components/ui/BrandMark";
 
 const STORAGE_KEY = "ov-intro-seen";
-const ENTER_MS = 1080;
-const EXIT_MS = 820;
+const ENTER_MS = 620;
+const EXIT_MS = 560;
 
 // Module flag avoids replaying the intro on client-side route changes.
 let introCompletedInSession = false;

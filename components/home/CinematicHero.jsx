@@ -90,16 +90,16 @@ export default function CinematicHero() {
         style={reduced ? undefined : { y: mediaY }}
         className="absolute inset-x-0 -top-[6%] -bottom-[6%]"
       >
-        <Image
-          src={HERO_CONTENT.fallbackImage}
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover"
-        />
-
-        {!videoFailed ? (
+        {videoFailed ? (
+          <Image
+            src={HERO_CONTENT.fallbackImage}
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover"
+          />
+        ) : (
           <video
             ref={videoRef}
             src={HERO_CONTENT.video}
@@ -118,7 +118,7 @@ export default function CinematicHero() {
             onError={() => setVideoFailed(true)}
             className="animate-hero-pullback absolute inset-0 h-full w-full object-cover object-center"
           />
-        ) : null}
+        )}
       </motion.div>
 
       {/* Cinematic readability scrims + sunrise bloom */}
@@ -143,7 +143,7 @@ export default function CinematicHero() {
         className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#04101A]/55 to-transparent"
       />
 
-      <LeafFall count={12} className="z-[5]" />
+      <LeafFall count={4} className="z-[5] opacity-70" />
 
       {/* Editorial content */}
       <motion.div
@@ -154,7 +154,7 @@ export default function CinematicHero() {
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.15, ease: EASE }}
+            transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
             className="glass-pill inline-flex items-center gap-2.5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold-bright sm:text-[10.5px]"
           >
             <Sparkles className="h-3.5 w-3.5 text-brand-gold-bright" aria-hidden="true" />
@@ -172,7 +172,7 @@ export default function CinematicHero() {
             <span aria-hidden="true" className="block">
               {firstLine.map((word, idx) => (
                 <span key={`${word}-${idx}`}>
-                  <Word delay={0.28 + idx * 0.09} reduced={reduced}>
+                  <Word delay={0.16 + idx * 0.07} reduced={reduced}>
                     {word}
                   </Word>{" "}
                 </span>
@@ -184,7 +184,7 @@ export default function CinematicHero() {
                 return (
                   <span key={`${word}-${idx}`}>
                     <Word
-                      delay={0.28 + (firstLine.length + idx) * 0.09}
+                      delay={0.16 + (firstLine.length + idx) * 0.07}
                       reduced={reduced}
                       italic={isAccent}
                     >
@@ -199,7 +199,7 @@ export default function CinematicHero() {
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.82, ease: EASE }}
+            transition={{ duration: 0.75, delay: 0.56, ease: EASE }}
             className="mt-6 max-w-xl text-[15px] font-light leading-relaxed text-white/88 sm:mt-7 sm:text-lg"
           >
             {HERO_CONTENT.description}
@@ -209,7 +209,7 @@ export default function CinematicHero() {
             <motion.div
               initial={reduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.02, ease: EASE }}
+              transition={{ duration: 0.65, delay: 0.68, ease: EASE }}
             >
               <Magnet strength={0.2} maxOffset={8}>
                 <Link
@@ -233,12 +233,12 @@ export default function CinematicHero() {
             <motion.div
               initial={reduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.16, ease: EASE }}
+              transition={{ duration: 0.65, delay: 0.78, ease: EASE }}
             >
               <Magnet strength={0.16} maxOffset={7}>
                 <Link
                   href={HERO_CONTENT.secondaryCta.href}
-                  className="rb-star-border group inline-flex items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-brand-secondary"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-brand-secondary"
                 >
                   <span>{HERO_CONTENT.secondaryCta.label}</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -250,7 +250,7 @@ export default function CinematicHero() {
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.3, ease: EASE }}
+            transition={{ duration: 0.65, delay: 0.88, ease: EASE }}
             className="mt-7 hidden flex-wrap items-center gap-2.5 sm:flex"
           >
             <span className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85">
@@ -269,7 +269,7 @@ export default function CinematicHero() {
           <motion.p
             initial={reduced ? false : { opacity: 0, x: 22 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
+            transition={{ duration: 0.65, delay: 0.65, ease: EASE }}
             className="glass-pill pointer-events-auto inline-flex w-fit items-center gap-2 self-end px-3.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-brand-gold-bright"
           >
             <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -279,10 +279,9 @@ export default function CinematicHero() {
           {HERO_PEEK_DESTINATIONS.map((item, idx) => (
             <motion.div
               key={item.slug}
-              initial={reduced ? false : { opacity: 0, x: 34 }}
+              initial={reduced ? false : { opacity: 0, x: 28 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 1 + idx * 0.14, ease: EASE }}
-              className={idx === 1 ? "translate-x-3" : idx === 2 ? "-translate-x-1" : ""}
+              transition={{ duration: 0.7, delay: 0.74 + idx * 0.1, ease: EASE }}
             >
               <Link
                 href={`/destinations/${item.slug}`}
@@ -342,7 +341,7 @@ export default function CinematicHero() {
         <motion.p
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.35, ease: EASE }}
+          transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
           className="glass-pill pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/85"
         >
           <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -357,11 +356,11 @@ export default function CinematicHero() {
           aria-label="Scroll to discover Odisha"
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.4, ease: EASE }}
-          className="glass-pill pointer-events-auto group absolute left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2.5 px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/80 transition-colors hover:border-brand-gold-bright/60 hover:text-brand-gold-bright sm:flex"
+          transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
+          className="glass-pill pointer-events-auto group absolute left-1/2 hidden -translate-x-1/2 items-center gap-2.5 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/80 transition-colors hover:border-brand-gold-bright/60 hover:text-brand-gold-bright sm:flex"
         >
           <span>Scroll to Discover</span>
-          {/* <span className="hero-scroll-line" aria-hidden="true" /> */}
+          <span className="hero-scroll-line" aria-hidden="true" />
         </motion.a>
 
         <div className="pointer-events-auto flex items-center gap-2.5">
