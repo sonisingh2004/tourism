@@ -139,7 +139,8 @@ p {
 
 /* ---------- Glassmorphism system ---------- */
 .glass-light {
-  background: var(--glass-light);
+  background-color: var(--glass-light);
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.62), rgba(255,255,255,0.16) 46%, rgba(255,255,255,0.34));
   border: 1px solid var(--glass-border-light);
   backdrop-filter: blur(18px) saturate(155%);
   -webkit-backdrop-filter: blur(18px) saturate(155%);
@@ -159,7 +160,8 @@ p {
 }
 
 .glass-dark {
-  background: var(--glass-dark);
+  background-color: var(--glass-dark);
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02) 48%, rgba(240,154,86,0.12));
   border: 1px solid var(--glass-border-dark);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
@@ -180,7 +182,8 @@ p {
 
 .glass-pill {
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.12);
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04) 55%, rgba(240,154,86,0.12));
   border: 1px solid rgba(255, 255, 255, 0.24);
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
@@ -276,6 +279,145 @@ p {
     0 0 0 1px rgba(242, 206, 142, 0.55),
     0 18px 44px -24px rgba(240, 154, 86, 0.45);
   border-color: rgba(242, 212, 155, 0.65);
+}
+
+/* ---------- React Bits-style effects ---------- */
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-sunrise-gradient,
+.text-terracotta-gradient {
+  background-size: 200% auto;
+  animation: gradient-pan 9s ease-in-out infinite alternate;
+}
+
+@keyframes shiny-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.rb-shiny-text {
+  --shiny-base: #b0573a;
+  --shiny-highlight: #f09a56;
+  background-image: linear-gradient(
+    110deg,
+    var(--shiny-base) 0%,
+    var(--shiny-base) 36%,
+    var(--shiny-highlight) 50%,
+    var(--shiny-base) 64%,
+    var(--shiny-base) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-sweep 5.5s linear infinite;
+}
+
+.rb-shiny-gold {
+  --shiny-base: #f0ce8e;
+  --shiny-highlight: #ffffff;
+}
+
+.rb-shiny-terracotta {
+  --shiny-base: #9d4d34;
+  --shiny-highlight: #f09a56;
+}
+
+/* Pointer spotlight + glare hover */
+.rb-spotlight {
+  position: relative;
+}
+
+.rb-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color, rgba(240, 154, 86, 0.32)),
+    transparent 64%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.rb-spotlight:hover::before {
+  opacity: 1;
+}
+
+.rb-glare {
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-glare::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -75%;
+  z-index: 21;
+  width: 42%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.34),
+    transparent
+  );
+  transform: rotate(20deg) translateX(-140%);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rb-glare:hover::after {
+  transform: rotate(20deg) translateX(520%);
+}
+
+/* Rolling marquee / gallery strip */
+.rb-marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.rb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 48s) linear infinite;
+  will-change: transform;
+}
+
+.rb-marquee:hover .rb-marquee-track {
+  animation-play-state: paused;
+}
+
+.rb-marquee-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 /* Announcement ticker animation */
@@ -532,8 +674,23 @@ textarea:focus-visible {
   .animate-kenburns,
   .animate-kenburns-slow,
   .map-marker-ping,
-  .hero-scroll-line::after {
+  .hero-scroll-line::after,
+  .rb-marquee-track,
+  .text-sunrise-gradient,
+  .text-terracotta-gradient {
     animation: none !important;
+  }
+
+  .rb-shiny-text {
+    animation: none !important;
+    background: none;
+    color: currentColor;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .rb-spotlight::before,
+  .rb-glare::after {
+    display: none;
   }
 
   .hero-scroll-line::after {

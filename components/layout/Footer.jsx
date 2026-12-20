@@ -77,7 +77,7 @@ export default function Footer() {
                 <span className="block font-serif text-[1.7rem] font-medium leading-tight tracking-tight text-white">
                   {SITE_BRAND.name}
                 </span>
-                <span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.24em] text-brand-gold-bright">
+                <span className="rb-shiny-text rb-shiny-gold mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.24em]">
                   {SITE_BRAND.tagline}
                 </span>
               </span>

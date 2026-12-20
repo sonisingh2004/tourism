@@ -7,6 +7,7 @@ import {
   ClipReveal,
   EditorialReveal,
 } from "@/components/ui/MotionPrimitives";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 function regionDisplayName(region) {
   return `${region.name.replace(" Region", "")} Odisha`;
@@ -53,6 +54,7 @@ export default function RegionalExplorerSection() {
                   }`}
                 >
                   <ClipReveal variant={reversed ? "right" : "left"}>
+                    <SpotlightCard className="rounded-3xl rb-glare">
                     <Link
                       href={`/regions/${region.slug}`}
                       aria-label={`Explore ${name}`}
@@ -77,6 +79,7 @@ export default function RegionalExplorerSection() {
                         Best {region.bestSeason}
                       </span>
                     </Link>
+                    </SpotlightCard>
                   </ClipReveal>
                 </div>
 

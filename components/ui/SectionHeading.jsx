@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { HeadingReveal } from "@/components/ui/MotionPrimitives";
+import Magnet from "@/components/ui/Magnet";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -51,7 +52,7 @@ export default function SectionHeading({
               }`}
               aria-hidden="true"
             />
-            <span>{eyebrow}</span>
+            <span className={`rb-shiny-text ${isDark ? "rb-shiny-gold" : "rb-shiny-terracotta"}`}>{eyebrow}</span>
           </motion.div>
         ) : null}
 
@@ -75,25 +76,27 @@ export default function SectionHeading({
       </div>
 
       {actionLabel && actionHref ? (
-        <Link
-          href={actionHref}
-          className={`group inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 ${
-            isDark
-              ? "border border-white/25 bg-white/10 text-white backdrop-blur-md hover:border-brand-gold-bright/70 hover:bg-white/20 hover:text-brand-gold-bright"
-              : "border border-brand-primary/25 bg-white/80 text-brand-primary-dark shadow-[0_12px_28px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md hover:border-brand-primary/50 hover:text-brand-primary"
-          }`}
-        >
-          <span>{actionLabel}</span>
-          <span
-            className={`flex h-6 w-6 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${
+        <Magnet className="shrink-0 self-start md:self-auto" strength={0.18} maxOffset={7}>
+          <Link
+            href={actionHref}
+            className={`group inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 ${
               isDark
-                ? "bg-gradient-to-br from-brand-gold-bright to-brand-primary-bright text-brand-secondary-dark"
-                : "bg-gradient-to-br from-[#F5B45F] to-[#D9784F] text-white"
+                ? "border border-white/25 bg-white/10 text-white backdrop-blur-md hover:border-brand-gold-bright/70 hover:bg-white/20 hover:text-brand-gold-bright"
+                : "border border-brand-primary/25 bg-white/80 text-brand-primary-dark shadow-[0_12px_28px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md hover:border-brand-primary/50 hover:text-brand-primary"
             }`}
           >
-            <ArrowRight className="h-3 w-3" />
-          </span>
-        </Link>
+            <span>{actionLabel}</span>
+            <span
+              className={`flex h-6 w-6 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${
+                isDark
+                  ? "bg-gradient-to-br from-brand-gold-bright to-brand-primary-bright text-brand-secondary-dark"
+                  : "bg-gradient-to-br from-[#F5B45F] to-[#D9784F] text-white"
+              }`}
+            >
+              <ArrowRight className="h-3 w-3" />
+            </span>
+          </Link>
+        </Magnet>
       ) : null}
     </div>
   );

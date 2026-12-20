@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { VIRTUAL_EXPERIENCE } from "@/data/home";
 import Button from "@/components/ui/Button";
+import Magnet from "@/components/ui/Magnet";
 import {
   EditorialReveal,
   HeadingReveal,
@@ -51,7 +52,7 @@ export default function VirtualExperienceSection() {
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-brand-gold-bright to-brand-primary-bright shadow-[0_0_10px_rgba(242,196,120,0.9)]"
               />
-              <span>{VIRTUAL_EXPERIENCE.eyebrow}</span>
+              <span className="rb-shiny-text rb-shiny-gold">{VIRTUAL_EXPERIENCE.eyebrow}</span>
             </p>
           </EditorialReveal>
 
@@ -70,10 +71,12 @@ export default function VirtualExperienceSection() {
 
           <EditorialReveal delay={0.2}>
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
-              <Button href={VIRTUAL_EXPERIENCE.ctaHref} variant="primary" size="lg">
-                <span>{VIRTUAL_EXPERIENCE.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+              <Magnet strength={0.18} maxOffset={8}>
+                <Button href={VIRTUAL_EXPERIENCE.ctaHref} variant="primary" size="lg">
+                  <span>{VIRTUAL_EXPERIENCE.ctaLabel}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Magnet>
 
               <Link
                 href={film.href}

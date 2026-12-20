@@ -8,6 +8,7 @@ import {
   StaggerItem,
   StatCounter,
 } from "@/components/ui/MotionPrimitives";
+import TiltCard from "@/components/ui/TiltCard";
 
 export default function BrandStorySection() {
   return (
@@ -66,6 +67,7 @@ export default function BrandStorySection() {
             </EditorialReveal>
 
             <ClipReveal variant="up" delay={0.12} className="mt-9 lg:mt-11">
+              <TiltCard className="rounded-3xl" maxTilt={2.4}>
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/60 shadow-[0_32px_70px_-34px_rgba(21,43,60,0.55)]">
                 <Image
                   src={BRAND_STORY.image}
@@ -85,6 +87,7 @@ export default function BrandStorySection() {
                   {BRAND_STORY.imageCaptionRight}
                 </span>
               </div>
+              </TiltCard>
             </ClipReveal>
           </div>
         </div>

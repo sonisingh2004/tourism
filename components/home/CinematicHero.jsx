@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, MapPin, Pause, Play, Sparkles } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { HERO_CONTENT } from "@/data/home";
+import Magnet from "@/components/ui/Magnet";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -18,9 +19,13 @@ function Word({
   return (
     <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">
       <motion.span
-        initial={reduced ? false : { y: "112%" }}
-        animate={{ y: "0%" }}
-        transition={{ duration: 1, delay, ease: EASE }}
+        initial={
+          reduced
+            ? false
+            : { y: "112%", opacity: 0.25, filter: "blur(12px)" }
+        }
+        animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+        transition={{ duration: 1.05, delay, ease: EASE }}
         className={`inline-block ${italic ? "text-sunrise-gradient font-light italic drop-shadow-[0_4px_24px_rgba(240,154,86,0.35)]" : ""}`}
       >
         {children}
@@ -150,7 +155,7 @@ export default function CinematicHero() {
             className="glass-pill inline-flex items-center gap-2.5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold-bright sm:text-[10.5px]"
           >
             <Sparkles className="h-3.5 w-3.5 text-brand-gold-bright" aria-hidden="true" />
-            <span>{HERO_CONTENT.eyebrow}</span>
+            <span className="rb-shiny-text rb-shiny-gold">{HERO_CONTENT.eyebrow}</span>
             <span
               className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-brand-gold-bright to-brand-primary-bright shadow-[0_0_12px_rgba(242,196,120,0.9)]"
               aria-hidden="true"
@@ -203,21 +208,23 @@ export default function CinematicHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 1.02, ease: EASE }}
             >
-              <Link
-                href={HERO_CONTENT.primaryCta.href}
-                className="glow-primary group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/40 bg-gradient-to-r from-[#F8B862] via-[#EF9955] to-[#DA784E] px-7 py-3.5 text-sm font-semibold text-[#102433] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/35 via-transparent to-transparent"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 -left-1/3 h-full w-1/3 -skew-x-12 bg-white/40 blur-md transition-transform duration-700 ease-out group-hover:translate-x-[440%]"
-                />
-                <span className="relative">{HERO_CONTENT.primaryCta.label}</span>
-                <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              <Magnet strength={0.2} maxOffset={8}>
+                <Link
+                  href={HERO_CONTENT.primaryCta.href}
+                  className="glow-primary group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/40 bg-gradient-to-r from-[#F8B862] via-[#EF9955] to-[#DA784E] px-7 py-3.5 text-sm font-semibold text-[#102433] transition-all duration-300 hover:brightness-[1.05]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/35 via-transparent to-transparent"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 -left-1/3 h-full w-1/3 -skew-x-12 bg-white/40 blur-md transition-transform duration-700 ease-out group-hover:translate-x-[440%]"
+                  />
+                  <span className="relative">{HERO_CONTENT.primaryCta.label}</span>
+                  <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Magnet>
             </motion.div>
 
             <motion.div
@@ -225,13 +232,15 @@ export default function CinematicHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 1.16, ease: EASE }}
             >
-              <Link
-                href={HERO_CONTENT.secondaryCta.href}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-brand-secondary"
-              >
-                <span>{HERO_CONTENT.secondaryCta.label}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              <Magnet strength={0.16} maxOffset={7}>
+                <Link
+                  href={HERO_CONTENT.secondaryCta.href}
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-brand-secondary"
+                >
+                  <span>{HERO_CONTENT.secondaryCta.label}</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </Magnet>
             </motion.div>
           </div>
 

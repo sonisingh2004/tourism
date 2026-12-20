@@ -1,6 +1,5 @@
 import CinematicHero from "@/components/home/CinematicHero";
 import AnnouncementTicker from "@/components/home/AnnouncementTicker";
-import BrandStorySection from "@/components/home/BrandStorySection";
 import DestinationDiscoverySection from "@/components/home/DestinationDiscoverySection";
 import CuratedExperiencesSection from "@/components/home/CuratedExperiencesSection";
 import InteractiveMapSection from "@/components/home/InteractiveMapSection";

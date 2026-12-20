@@ -421,10 +421,12 @@ export function HeadingReveal({
         >
           <motion.span
             variants={{
-              hidden: { y: "108%" },
+              hidden: { y: "108%", opacity: 0.2, filter: "blur(10px)" },
               visible: {
                 y: "0%",
-                transition: { duration: 0.85, ease: EASE_EDITORIAL },
+                opacity: 1,
+                filter: "blur(0px)",
+                transition: { duration: 0.9, ease: EASE_EDITORIAL },
               },
             }}
             className="inline-block"

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import Button from "@/components/ui/Button";
+import Magnet from "@/components/ui/Magnet";
 import {
   EditorialReveal,
   HeadingReveal,
@@ -60,7 +61,7 @@ export default function NewsletterSection() {
           <EditorialReveal>
             <p className="glass-pill inline-flex items-center justify-center gap-2.5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold-bright">
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Begin Your Journey</span>
+              <span className="rb-shiny-text rb-shiny-gold">Begin Your Journey</span>
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-brand-gold-bright to-brand-primary-bright shadow-[0_0_10px_rgba(242,196,120,0.9)]"
@@ -130,15 +131,17 @@ export default function NewsletterSection() {
                     aria-describedby={error ? "newsletter-error" : "newsletter-hint"}
                     className="h-[52px] flex-1 rounded-full border border-white/70 bg-white/95 px-5 text-sm text-foreground shadow-[inset_0_1px_2px_rgba(21,43,60,0.08)] placeholder:text-ink-muted/80 transition-colors focus:border-brand-primary-bright focus:outline-none"
                   />
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    className="h-[52px] shrink-0 px-7"
-                  >
-                    <span>Subscribe</span>
-                    <Send className="h-4 w-4" />
-                  </Button>
+                  <Magnet className="shrink-0" strength={0.16} maxOffset={6}>
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="lg"
+                      className="h-[52px] w-full px-7 sm:w-auto"
+                    >
+                      <span>Subscribe</span>
+                      <Send className="h-4 w-4" />
+                    </Button>
+                  </Magnet>
                 </div>
                 {error ? (
                   <p

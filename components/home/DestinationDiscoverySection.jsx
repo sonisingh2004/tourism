@@ -4,6 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import { DESTINATIONS } from "@/data/destinations";
 import { FEATURED_DESTINATIONS } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
+import TiltCard from "@/components/ui/TiltCard";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 import {
   StaggerGroup,
   StaggerItem,
@@ -36,10 +38,12 @@ const SECONDARY_LAYOUT = [
 
 function OverlayCard({ item, featured = false }) {
   return (
-    <Link
-      href={item.href}
-      className="group hover-glow relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-2xl border border-white/25 bg-surface-dark shadow-[0_24px_55px_-30px_rgba(14,32,48,0.65)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
-    >
+    <TiltCard className="h-full" maxTilt={featured ? 3.2 : 2.6}>
+      <SpotlightCard className="h-full rounded-2xl rb-glare">
+        <Link
+          href={item.href}
+          className="group hover-glow relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-2xl border border-white/25 bg-surface-dark shadow-[0_24px_55px_-30px_rgba(14,32,48,0.65)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+        >
       <Image
         src={item.image}
         alt={`${item.name}, Odisha`}
@@ -90,7 +94,9 @@ function OverlayCard({ item, featured = false }) {
           </span>
         </div>
       </div>
-    </Link>
+        </Link>
+      </SpotlightCard>
+    </TiltCard>
   );
 }
 
@@ -164,11 +170,12 @@ export default function DestinationDiscoverySection() {
                 className={`${layout.span} ${layout.offset}`}
               >
                 <article className="group">
-                  <Link
-                    href={item.href}
-                    className={`hover-glow relative block w-full overflow-hidden rounded-2xl border border-white/60 bg-surface-dark shadow-[0_22px_50px_-30px_rgba(14,32,48,0.55)] ${layout.frame}`}
-                    aria-label={`Explore ${item.name}`}
-                  >
+                  <SpotlightCard className="rounded-2xl rb-glare">
+                    <Link
+                      href={item.href}
+                      className={`hover-glow relative block w-full overflow-hidden rounded-2xl border border-white/60 bg-surface-dark shadow-[0_22px_50px_-30px_rgba(14,32,48,0.55)] ${layout.frame}`}
+                      aria-label={`Explore ${item.name}`}
+                    >
                     <Image
                       src={item.image}
                       alt={`${item.name}, Odisha`}
@@ -183,10 +190,11 @@ export default function DestinationDiscoverySection() {
                     <span className="glass-pill absolute top-4 left-4 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white">
                       {item.category}
                     </span>
-                    <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:border-brand-gold-bright/70 group-hover:bg-gradient-to-br group-hover:from-[#F7B660] group-hover:to-[#DA784E] group-hover:text-[#102433]">
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </Link>
+                      <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:border-brand-gold-bright/70 group-hover:bg-gradient-to-br group-hover:from-[#F7B660] group-hover:to-[#DA784E] group-hover:text-[#102433]">
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </Link>
+                  </SpotlightCard>
 
                   <div className="mt-5 space-y-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
                     <p className="inline-flex items-center gap-2 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-brand-primary-dark">

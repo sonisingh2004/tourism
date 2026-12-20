@@ -8,6 +8,7 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/ui/MotionPrimitives";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const IMAGE_MOTION =
   "img-vivid object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]";
@@ -42,6 +43,7 @@ export default function StoriesBlogsSection() {
           {/* Featured story */}
           <article className="group lg:col-span-7">
             <ClipReveal variant="up">
+              <SpotlightCard className="rounded-3xl rb-glare">
               <Link
                 href={`/blogs/${leadStory.slug}`}
                 aria-label={`Read story: ${leadStory.title}`}
@@ -62,6 +64,7 @@ export default function StoriesBlogsSection() {
                   Featured Story
                 </span>
               </Link>
+              </SpotlightCard>
             </ClipReveal>
 
             <div className="mt-6 space-y-3.5">

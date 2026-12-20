@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { EXPERIENCE_PANELS } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const PANEL_LAYOUT = [
   "md:col-span-2 lg:col-span-7 lg:row-span-2",
@@ -52,6 +53,7 @@ export default function CuratedExperiencesSection() {
               y={32}
               className={`h-full ${PANEL_LAYOUT[idx] || "lg:col-span-4"}`}
             >
+              <SpotlightCard className="h-full rounded-2xl rb-glare" spotlightColor="rgba(242, 196, 120, 0.28)">
               <Link
                 href={panel.href}
                 className="group hover-glow relative flex h-full min-h-[310px] flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-surface-dark p-5 text-white shadow-[0_26px_55px_-30px_rgba(0,0,0,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold-bright sm:min-h-[340px] sm:p-7 lg:min-h-0"
@@ -110,6 +112,7 @@ export default function CuratedExperiencesSection() {
                   </span>
                 </div>
               </Link>
+              </SpotlightCard>
             </StaggerItem>
           ))}
         </StaggerGroup>

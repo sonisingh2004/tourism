@@ -9,6 +9,8 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/ui/MotionPrimitives";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import RollingMarquee from "@/components/ui/RollingMarquee";
 
 const IMAGE_MOTION =
   "img-vivid object-cover transition-transform duration-[1350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]";
@@ -52,6 +54,13 @@ export default function UpcomingEventsSection() {
 
   if (!leadEvent) return null;
 
+  const marqueeItems = EVENTS.map((event) => ({
+    image: event.image,
+    title: event.title,
+    meta: `${event.month} · ${event.categoryLabel}`,
+    href: `/events/${event.slug}`,
+  }));
+
   return (
     <section
       id="festivals"
@@ -76,6 +85,7 @@ export default function UpcomingEventsSection() {
         <div className="mt-11 grid gap-0 overflow-hidden rounded-3xl border border-white/70 shadow-[0_34px_80px_-42px_rgba(21,43,60,0.6)] lg:mt-16 lg:grid-cols-12 lg:items-stretch">
           <div className="lg:col-span-7">
             <ClipReveal variant="left" className="h-full">
+              <SpotlightCard className="h-full rb-glare">
               <Link
                 href={`/events/${leadEvent.slug}`}
                 className="group relative block aspect-[4/3] w-full overflow-hidden bg-surface-dark sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[560px]"
@@ -91,7 +101,7 @@ export default function UpcomingEventsSection() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#04101A]/86 via-[#04101A]/22 to-transparent"
                 />
-                <span className="glass-pill absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-white sm:top-7 sm:left-7">
+                <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#04101A]/50 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md sm:top-7 sm:left-7">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-gold-bright shadow-[0_0_10px_rgba(242,196,120,0.9)]" aria-hidden="true" />
                   Flagship Festival
                 </span>
@@ -99,6 +109,7 @@ export default function UpcomingEventsSection() {
                   {leadEvent.month}
                 </p>
               </Link>
+              </SpotlightCard>
             </ClipReveal>
           </div>
 
@@ -160,6 +171,7 @@ export default function UpcomingEventsSection() {
               >
                 <article className="group">
                   <ClipReveal variant={idx === 0 ? "up" : idx % 2 === 0 ? "left" : "right"}>
+                    <SpotlightCard className="rounded-2xl rb-glare">
                     <Link
                       href={`/events/${event.slug}`}
                       aria-label={`View details for ${event.title}`}
@@ -176,13 +188,14 @@ export default function UpcomingEventsSection() {
                         aria-hidden="true"
                         className="absolute inset-0 bg-gradient-to-t from-[#04101A]/82 via-[#04101A]/12 to-transparent"
                       />
-                      <span className="glass-pill absolute top-4 left-4 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-gold-bright">
+                      <span className="absolute top-4 left-4 rounded-full border border-white/25 bg-[#04101A]/50 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-gold-bright backdrop-blur-md">
                         {event.categoryLabel}
                       </span>
                       <p className="text-sunrise-gradient absolute bottom-4 left-4 font-serif text-2xl italic leading-none sm:bottom-5 sm:left-5 sm:text-[1.7rem]">
                         {event.month}
                       </p>
                     </Link>
+                    </SpotlightCard>
                   </ClipReveal>
 
                   <div className="mt-5 space-y-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
@@ -218,6 +231,22 @@ export default function UpcomingEventsSection() {
             );
           })}
         </StaggerGroup>
+
+        {/* Rolling festival reel */}
+        <div className="mt-16 lg:mt-20">
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="glass-pill-light inline-flex items-center gap-2 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-primary-dark">
+                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-brand-primary to-brand-gold" aria-hidden="true" />
+                <span>Rolling Festival Reel</span>
+              </p>
+              <p className="mt-2 text-xs text-ink-muted">
+                A moving postcard of Odisha&apos;s celebrations — hover to pause, click to explore.
+              </p>
+            </div>
+          </div>
+          <RollingMarquee items={marqueeItems} duration={58} />
+        </div>
       </div>
     </section>
   );
