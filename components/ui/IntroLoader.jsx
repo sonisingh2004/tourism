@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import styles from "./IntroLoader.module.css";
 
 const STORAGE_KEY = "ov-intro-seen";
 const ENTER_MS = 1480;
@@ -28,7 +29,7 @@ function AnimatedKonarkCrest() {
       viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
-      className="intro-loader__crest h-20 w-20 text-brand-gold-bright sm:h-24 sm:w-24"
+      className={`h-20 w-20 text-brand-gold-bright sm:h-24 sm:w-24 ${styles.crest}`}
     >
       {/* Outer drawn rim */}
       <circle
@@ -39,7 +40,7 @@ function AnimatedKonarkCrest() {
         strokeWidth="1.25"
         strokeDasharray="170"
         strokeDashoffset="170"
-        className="intro-loader__rim"
+        className={styles.rim}
       />
       {/* Dashed inner mandala track */}
       <circle
@@ -65,7 +66,7 @@ function AnimatedKonarkCrest() {
           transform={`rotate(${angle} 32 32)`}
           strokeDasharray="18"
           strokeDashoffset="18"
-          className="intro-loader__spoke"
+          className={styles.spoke}
           style={{ animationDelay: `${0.16 + idx * 0.045}s` }}
         />
       ))}
@@ -178,46 +179,46 @@ export default function IntroLoader() {
 
   return (
     <div
-      className="intro-loader"
+      className={`intro-loader ${styles.root}`}
       data-phase={phase}
       role="status"
       aria-label="Opening Odisha Vacations"
       onClick={() => setPhase((prev) => (prev === "enter" ? "exit" : prev))}
     >
       {/* Dual split theater shutters */}
-      <div aria-hidden="true" className="intro-loader__curtain intro-loader__curtain--top" />
-      <div aria-hidden="true" className="intro-loader__curtain intro-loader__curtain--bottom" />
+      <div aria-hidden="true" className={`${styles.curtain} ${styles.curtainTop}`} />
+      <div aria-hidden="true" className={`${styles.curtain} ${styles.curtainBottom}`} />
 
       {/* Center sunlit horizon seam flare during curtain open */}
-      <div aria-hidden="true" className="intro-loader__seam" />
+      <div aria-hidden="true" className={styles.seam} />
 
       {/* Atmospheric aurora + faint Konark mandala watermark + perspective grid */}
-      <div aria-hidden="true" className="intro-loader__backdrop">
-        <div className="intro-loader__glow intro-loader__glow--gold" />
-        <div className="intro-loader__glow intro-loader__glow--teal" />
-        <div className="intro-loader__grid" />
-        <div className="intro-loader__halo" />
+      <div aria-hidden="true" className={styles.backdrop}>
+        <div className={`${styles.glow} ${styles.glowGold}`} />
+        <div className={`${styles.glow} ${styles.glowTeal}`} />
+        <div className={styles.grid} />
+        <div className={styles.halo} />
       </div>
 
       {/* Centerpiece */}
-      <div className="intro-loader__content">
-        <div className="intro-loader__mark">
-          <span aria-hidden="true" className="intro-loader__ring" />
-          <span aria-hidden="true" className="intro-loader__ring intro-loader__ring--reverse" />
+      <div className={styles.content}>
+        <div className={styles.mark}>
+          <span aria-hidden="true" className={styles.ring} />
+          <span aria-hidden="true" className={`${styles.ring} ${styles.ringReverse}`} />
           <AnimatedKonarkCrest />
         </div>
 
-        <p className="intro-loader__eyebrow">
+        <p className={styles.eyebrow}>
           <span>20.2961° N</span>
-          <span aria-hidden="true" className="intro-loader__dot" />
+          <span aria-hidden="true" className={styles.dot} />
           <span>85.8245° E</span>
         </p>
 
-        <h1 className="intro-loader__title">
+        <h1 className={styles.title}>
           {TITLE_WORDS.map((word, idx) => (
-            <span key={word} className="intro-loader__word-mask">
+            <span key={word} className={styles.wordMask}>
               <span
-                className={`intro-loader__word ${idx === 1 ? "intro-loader__word--accent" : ""}`}
+                className={`${styles.word} ${idx === 1 ? styles.wordAccent : ""}`}
                 style={{ animationDelay: `${0.2 + idx * 0.14}s` }}
               >
                 {word}
@@ -227,24 +228,24 @@ export default function IntroLoader() {
           ))}
         </h1>
 
-        <p className="intro-loader__tagline">India&apos;s Best Kept Secret</p>
+        <p className={styles.tagline}>India&apos;s Best Kept Secret</p>
 
-        <div className="intro-loader__progress-wrap" aria-hidden="true">
+        <div className={styles.progressWrap} aria-hidden="true">
           <span
-            className="intro-loader__progress-bar"
+            className={styles.progressBar}
             style={{ transform: `scaleX(${Math.max(0.04, progress / 100)})` }}
           />
         </div>
       </div>
 
       {/* Corner editorial metadata */}
-      <div className="intro-loader__place">
-        <span className="intro-loader__place-badge">KONARK · PURI · CHILIKA · SIMILIPAL</span>
+      <div className={styles.place}>
+        <span className={styles.placeBadge}>KONARK · PURI · CHILIKA · SIMILIPAL</span>
       </div>
 
-      <div className="intro-loader__counter" aria-hidden="true">
+      <div className={styles.counter} aria-hidden="true">
         <span>{String(progress).padStart(2, "0")}</span>
-        <span className="intro-loader__counter-pct">%</span>
+        <span className={styles.counterPct}>%</span>
       </div>
 
       <button
@@ -253,7 +254,7 @@ export default function IntroLoader() {
           event.stopPropagation();
           setPhase((prev) => (prev === "enter" ? "exit" : prev));
         }}
-        className="intro-loader__skip"
+        className={styles.skip}
       >
         Skip intro
       </button>

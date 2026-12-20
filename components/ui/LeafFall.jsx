@@ -1,3 +1,5 @@
+import styles from "./LeafFall.module.css";
+
 const LEAVES = [
   { left: "5%", size: 22, duration: 14, delay: -3, drift: 64, rotate: 220, opacity: 0.72, color: "#7FB8AE", variant: 0, blur: 0 },
   { left: "11%", size: 15, duration: 11.5, delay: -8, drift: -42, rotate: 280, opacity: 0.55, color: "#C4A05E", variant: 1, blur: 0 },
@@ -70,12 +72,12 @@ export default function LeafFall({ count = 12, className = "" }) {
   return (
     <div
       aria-hidden="true"
-      className={`leaf-fall pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+      className={`${styles.root} pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
       {leaves.map((leaf, index) => (
         <span
           key={index}
-          className="leaf-fall__leaf"
+          className={styles.leaf}
           style={{
             left: leaf.left,
             color: leaf.color,
@@ -88,7 +90,7 @@ export default function LeafFall({ count = 12, className = "" }) {
             "--leaf-blur": `${leaf.blur}px`,
           }}
         >
-          <span className="leaf-fall__sway">
+          <span className={styles.sway}>
             <LeafShape variant={leaf.variant} />
           </span>
         </span>
