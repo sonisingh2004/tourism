@@ -5,6 +5,7 @@ import Image from "next/image";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Magnet from "@/components/ui/Magnet";
+import LeafFall from "@/components/ui/LeafFall";
 import {
   EditorialReveal,
   HeadingReveal,
@@ -55,6 +56,8 @@ export default function NewsletterSection() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_18%,rgba(4,16,26,0.5)_100%)]"
       />
+
+      <LeafFall count={10} className="z-[2]" />
 
       <div className="container-tourism relative z-10">
         <div className="mx-auto max-w-4xl text-center">

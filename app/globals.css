@@ -701,15 +701,70 @@ textarea:focus-visible {
   mask-composite: exclude;
   pointer-events: none;
   animation: rb-star-spin var(--rb-star-duration, 3.6s) linear infinite;
-  animation-play-state: paused;
   filter: drop-shadow(0 0 5px rgba(255, 214, 150, 0.65));
   transition: opacity 0.3s ease;
 }
 
-.rb-star-border.rb-star-visible::before,
 .rb-star-border:hover::before {
-  animation-play-state: running;
   filter: drop-shadow(0 0 8px rgba(255, 214, 150, 0.9));
+}
+
+
+/* ---------- Falling leaves (Hero + Newsletter) ---------- */
+.leaf-fall {
+  z-index: 5;
+}
+
+.leaf-fall__leaf {
+  position: absolute;
+  top: -14%;
+  width: var(--leaf-size, 20px);
+  opacity: 0;
+  filter: blur(var(--leaf-blur, 0px)) drop-shadow(0 3px 5px rgba(4, 16, 26, 0.18));
+  will-change: transform, opacity;
+  animation: leaf-fall-drop var(--leaf-duration, 14s) linear var(--leaf-delay, 0s) infinite;
+}
+
+.leaf-fall__sway {
+  display: block;
+  transform-origin: 50% 40%;
+  animation: leaf-fall-sway calc(var(--leaf-duration, 14s) * 0.42) ease-in-out var(--leaf-delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes leaf-fall-drop {
+  0% {
+    transform: translate3d(0, -6vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--leaf-opacity, 0.6);
+  }
+  82% {
+    opacity: var(--leaf-opacity, 0.6);
+  }
+  100% {
+    transform: translate3d(var(--leaf-drift, 40px), 114vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-fall-sway {
+  0% {
+    transform: translateX(-16px) rotate(calc(var(--leaf-rotate, 260deg) * -0.5));
+  }
+  50% {
+    transform: translateX(2px) rotate(0deg);
+  }
+  100% {
+    transform: translateX(16px) rotate(calc(var(--leaf-rotate, 260deg) * 0.5));
+  }
+}
+
+@media (max-width: 639px) {
+  .leaf-fall__leaf:nth-child(n + 7) {
+    display: none;
+  }
 }
 
 /* ---------- React Bits Splash Cursor ---------- */
@@ -765,6 +820,10 @@ textarea:focus-visible {
 
   .rb-star-border::before {
     animation: none !important;
+  }
+
+  .leaf-fall {
+    display: none !important;
   }
 
   .rb-spotlight::before,

@@ -7,6 +7,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Compass, MapPin, Pause, Play, Spar
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { HERO_CONTENT } from "@/data/home";
 import Magnet from "@/components/ui/Magnet";
+import LeafFall from "@/components/ui/LeafFall";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -141,6 +142,8 @@ export default function CinematicHero() {
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#04101A]/55 to-transparent"
       />
+
+      <LeafFall count={12} className="z-[5]" />
 
       {/* Editorial content */}
       <motion.div
