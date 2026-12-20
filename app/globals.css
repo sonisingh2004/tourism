@@ -654,6 +654,81 @@ textarea:focus-visible {
   background: var(--brand-ochre);
 }
 
+
+
+/* ---------- React Bits StarBorder ---------- */
+@property --rb-star-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes rb-star-spin {
+  to {
+    --rb-star-angle: 360deg;
+  }
+}
+
+.rb-star-border {
+  position: relative;
+}
+
+.rb-star-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  padding: 1.6px;
+  background: conic-gradient(
+    from var(--rb-star-angle),
+    rgba(255, 255, 255, 0.16) 0deg,
+    rgba(255, 255, 255, 0.16) 46deg,
+    rgba(255, 255, 255, 0.9) 62deg,
+    #ffe3b3 70deg,
+    rgba(255, 220, 160, 0.35) 78deg,
+    rgba(255, 255, 255, 0.16) 92deg,
+    rgba(255, 255, 255, 0.16) 226deg,
+    #ffffff 246deg,
+    #f7b660 256deg,
+    rgba(247, 182, 96, 0.35) 266deg,
+    rgba(255, 255, 255, 0.16) 282deg,
+    rgba(255, 255, 255, 0.16) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: rb-star-spin var(--rb-star-duration, 3.6s) linear infinite;
+  animation-play-state: paused;
+  filter: drop-shadow(0 0 5px rgba(255, 214, 150, 0.65));
+  transition: opacity 0.3s ease;
+}
+
+.rb-star-border.rb-star-visible::before,
+.rb-star-border:hover::before {
+  animation-play-state: running;
+  filter: drop-shadow(0 0 8px rgba(255, 214, 150, 0.9));
+}
+
+/* ---------- React Bits Splash Cursor ---------- */
+.splash-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.splash-cursor[data-contained] {
+  position: absolute;
+}
+
+.splash-cursor__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -686,6 +761,10 @@ textarea:focus-visible {
     background: none;
     color: currentColor;
     -webkit-text-fill-color: currentColor;
+  }
+
+  .rb-star-border::before {
+    animation: none !important;
   }
 
   .rb-spotlight::before,

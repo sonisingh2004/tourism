@@ -233,7 +233,7 @@ export default function InteractiveMapSection({ embedded = false }) {
                 </Button>
                 <Link
                   href={`/regions/${selectedDistrict.region}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-teal/25 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal-dark shadow-[0_8px_20px_-16px_rgba(21,43,60,0.45)] backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary-dark"
+                  className="rb-star-border inline-flex items-center gap-1.5 rounded-full border border-brand-teal/25 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal-dark shadow-[0_8px_20px_-16px_rgba(21,43,60,0.45)] backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary-dark"
                 >
                   <span>Explore {selectedDistrict.regionLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" />

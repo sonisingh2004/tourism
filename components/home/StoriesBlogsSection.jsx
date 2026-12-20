@@ -98,7 +98,7 @@ export default function StoriesBlogsSection() {
                 </p>
                 <Link
                   href={`/blogs/${leadStory.slug}`}
-                  className="group/link inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_12px_28px_-14px_rgba(240,154,86,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
+                  className="rb-star-border group/link inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_12px_28px_-14px_rgba(240,154,86,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
                 >
                   <span>Read Story</span>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
@@ -139,7 +139,7 @@ export default function StoriesBlogsSection() {
                       </span>
                       <Link
                         href={`/blogs/${post.slug}`}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-brand-primary/20 bg-white/85 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-brand-primary-dark transition-colors duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
+                        className="rb-star-border inline-flex shrink-0 items-center gap-1.5 rounded-full border border-brand-primary/20 bg-white/85 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-brand-primary-dark transition-colors duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
                       >
                         <span>Read Story</span>
                         <ArrowUpRight className="h-3 w-3" />

@@ -130,7 +130,7 @@ export default function RegionalExplorerSection() {
 
                     <Link
                       href={`/regions/${region.slug}`}
-                      className="group mt-6 inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-5 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_14px_32px_-14px_rgba(240,154,86,0.72)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
+                      className="rb-star-border group mt-6 inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-5 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_14px_32px_-14px_rgba(240,154,86,0.72)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
                     >
                       <span>Explore {name}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

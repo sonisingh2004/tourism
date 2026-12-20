@@ -88,7 +88,7 @@ function OverlayCard({ item, featured = false }) {
           >
             {item.description}
           </p>
-          <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#102433] shadow-[0_10px_24px_-12px_rgba(240,154,86,0.8)] transition-all duration-300 group-hover:gap-2.5 group-hover:brightness-105">
+          <span className="rb-star-border mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#102433] shadow-[0_10px_24px_-12px_rgba(240,154,86,0.8)] transition-all duration-300 group-hover:gap-2.5 group-hover:brightness-105">
             <span>Explore destination</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
@@ -217,7 +217,7 @@ export default function DestinationDiscoverySection() {
 
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_10px_24px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
+                      className="rb-star-border inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_10px_24px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
                     >
                       <span>Explore destination</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

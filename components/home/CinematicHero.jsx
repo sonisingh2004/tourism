@@ -211,7 +211,7 @@ export default function CinematicHero() {
               <Magnet strength={0.2} maxOffset={8}>
                 <Link
                   href={HERO_CONTENT.primaryCta.href}
-                  className="glow-primary group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/40 bg-gradient-to-r from-[#F8B862] via-[#EF9955] to-[#DA784E] px-7 py-3.5 text-sm font-semibold text-[#102433] transition-all duration-300 hover:brightness-[1.05]"
+                  className="rb-star-border glow-primary group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/40 bg-gradient-to-r from-[#F8B862] via-[#EF9955] to-[#DA784E] px-7 py-3.5 text-sm font-semibold text-[#102433] transition-all duration-300 hover:brightness-[1.05]"
                 >
                   <span
                     aria-hidden="true"
@@ -235,7 +235,7 @@ export default function CinematicHero() {
               <Magnet strength={0.16} maxOffset={7}>
                 <Link
                   href={HERO_CONTENT.secondaryCta.href}
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-brand-secondary"
+                  className="rb-star-border group inline-flex items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-brand-secondary"
                 >
                   <span>{HERO_CONTENT.secondaryCta.label}</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

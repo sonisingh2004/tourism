@@ -57,7 +57,7 @@ export default function Footer() {
               href={SITE_BRAND.bookNowUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-brand-gold-bright/50 bg-white/10 px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-gold-bright backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/60 hover:bg-gradient-to-r hover:from-brand-gold-bright hover:to-brand-primary-bright hover:text-brand-secondary-dark hover:shadow-[0_16px_36px_-14px_rgba(240,154,86,0.65)]"
+              className="rb-star-border inline-flex items-center gap-2 rounded-full border border-brand-gold-bright/50 bg-white/10 px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-gold-bright backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/60 hover:bg-gradient-to-r hover:from-brand-gold-bright hover:to-brand-primary-bright hover:text-brand-secondary-dark hover:shadow-[0_16px_36px_-14px_rgba(240,154,86,0.65)]"
             >
               <span>Book Odisha Tours &amp; Stays</span>
               <ExternalLink className="h-3.5 w-3.5" />

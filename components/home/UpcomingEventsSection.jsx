@@ -146,7 +146,7 @@ export default function UpcomingEventsSection() {
               <div className="mt-7">
                 <Link
                   href={`/events/${leadEvent.slug}`}
-                  className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-white/30 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_14px_32px_-14px_rgba(240,154,86,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
+                  className="rb-star-border group inline-flex w-fit items-center gap-2.5 rounded-full border border-white/30 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_14px_32px_-14px_rgba(240,154,86,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
                 >
                   <span>View Event Details</span>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -219,7 +219,7 @@ export default function UpcomingEventsSection() {
                     <div className="pt-1">
                       <Link
                         href={`/events/${event.slug}`}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_10px_24px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
+                        className="rb-star-border inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_10px_24px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
                       >
                         <span>View Event Details</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

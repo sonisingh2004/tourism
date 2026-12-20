@@ -79,7 +79,7 @@ export default function SectionHeading({
         <Magnet className="shrink-0 self-start md:self-auto" strength={0.18} maxOffset={7}>
           <Link
             href={actionHref}
-            className={`group inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 ${
+            className={`rb-star-border group inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 ${
               isDark
                 ? "border border-white/25 bg-white/10 text-white backdrop-blur-md hover:border-brand-gold-bright/70 hover:bg-white/20 hover:text-brand-gold-bright"
                 : "border border-brand-primary/25 bg-white/80 text-brand-primary-dark shadow-[0_12px_28px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md hover:border-brand-primary/50 hover:text-brand-primary"

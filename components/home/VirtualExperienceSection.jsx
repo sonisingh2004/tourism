@@ -80,7 +80,7 @@ export default function VirtualExperienceSection() {
 
               <Link
                 href={film.href}
-                className="glass-pill group inline-flex items-center gap-3 px-3 py-2 pr-5 text-left transition-all duration-300 hover:border-brand-gold-bright/60 hover:bg-white/15"
+                className="rb-star-border glass-pill group inline-flex items-center gap-3 px-3 py-2 pr-5 text-left transition-all duration-300 hover:border-brand-gold-bright/60 hover:bg-white/15"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F7B660] to-[#DA784E] text-[#102433] shadow-[0_10px_24px_-12px_rgba(240,154,86,0.8)] transition-transform duration-300 group-hover:scale-105">
                   <Play className="ml-0.5 h-4 w-4 fill-current" />

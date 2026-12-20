@@ -111,7 +111,7 @@ export default function MobileDrawer({
                   onClose();
                   onOpenSearch();
                 }}
-                className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/90 bg-white/80 px-3 py-2.5 text-xs font-semibold text-foreground shadow-[0_8px_20px_-16px_rgba(21,43,60,0.4)] backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary-dark"
+                className="rb-star-border flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/90 bg-white/80 px-3 py-2.5 text-xs font-semibold text-foreground shadow-[0_8px_20px_-16px_rgba(21,43,60,0.4)] backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary-dark"
               >
                 <Search className="h-3.5 w-3.5 text-brand-primary" />
                 <span>Search</span>
@@ -122,7 +122,7 @@ export default function MobileDrawer({
                   onClose();
                   onOpenLogin();
                 }}
-                className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/90 bg-white/80 px-3 py-2.5 text-xs font-semibold text-foreground shadow-[0_8px_20px_-16px_rgba(21,43,60,0.4)] backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary-dark"
+                className="rb-star-border flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/90 bg-white/80 px-3 py-2.5 text-xs font-semibold text-foreground shadow-[0_8px_20px_-16px_rgba(21,43,60,0.4)] backdrop-blur-md transition-colors hover:border-brand-primary/40 hover:text-brand-primary-dark"
               >
                 <User className="h-3.5 w-3.5 text-brand-primary" />
                 <span>Visitor Login</span>
@@ -267,7 +267,7 @@ export default function MobileDrawer({
               <Link
                 href={SITE_BRAND.planJourneyHref}
                 onClick={onClose}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#102433] shadow-[0_14px_30px_-12px_rgba(240,154,86,0.75)] transition-all hover:-translate-y-0.5 hover:brightness-105"
+                className="rb-star-border flex w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#102433] shadow-[0_14px_30px_-12px_rgba(240,154,86,0.75)] transition-all hover:-translate-y-0.5 hover:brightness-105"
               >
                 <span>Plan Your Journey</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -278,7 +278,7 @@ export default function MobileDrawer({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-brand-secondary/15 bg-white/80 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-secondary shadow-sm backdrop-blur-md transition-colors hover:border-brand-teal hover:text-brand-teal"
+                className="rb-star-border flex w-full items-center justify-center gap-2 rounded-full border border-brand-secondary/15 bg-white/80 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-secondary shadow-sm backdrop-blur-md transition-colors hover:border-brand-teal hover:text-brand-teal"
               >
                 <span>{SITE_BRAND.bookNowLabel} on Odisha Vacations</span>
                 <ExternalLink className="h-3.5 w-3.5" />

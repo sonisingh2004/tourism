@@ -367,7 +367,7 @@ function HeaderInner({
 
             <Link
               href={SITE_BRAND.planJourneyHref}
-              className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#102433] shadow-[0_14px_30px_-12px_rgba(240,154,86,0.78)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05] sm:inline-flex 2xl:gap-2 2xl:px-5 2xl:text-[10.5px] 2xl:tracking-[0.14em]"
+              className="rb-star-border hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#102433] shadow-[0_14px_30px_-12px_rgba(240,154,86,0.78)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05] sm:inline-flex 2xl:gap-2 2xl:px-5 2xl:text-[10.5px] 2xl:tracking-[0.14em]"
             >
               <span>Plan Your Journey</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

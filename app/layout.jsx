@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
+import SplashCursor from "@/components/ui/SplashCursor";
+import StarBorderActivator from "@/components/ui/StarBorderActivator";
 import MotionProvider from "@/components/ui/MotionProvider";
 
 const manrope = Manrope({
@@ -57,6 +59,25 @@ export default function RootLayout({ children }) {
           </main>
           <Footer />
           <BackToTop />
+          <StarBorderActivator />
+          <SplashCursor
+            colors={["#4FB3A9", "#F08A5D", "#E9B65C", "#E0664A", "#66A7D8"]}
+            rainbow={false}
+            colorSpeed={0.7}
+            intensity={0.52}
+            size={0.75}
+            force={0.9}
+            swirl={2.6}
+            trail={0.9}
+            momentum={1}
+            shading={0.85}
+            glow={0.22}
+            quality="high"
+            clickSplash
+            intro
+            theme="dark"
+            zIndex={45}
+          />
         </MotionProvider>
       </body>
     </html>

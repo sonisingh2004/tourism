@@ -131,7 +131,7 @@ export default function CulturalCalendarSection() {
                       </p>
                       <Link
                         href="/events"
-                        className="group mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-brand-primary/20 bg-white/85 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_8px_20px_-16px_rgba(201,113,75,0.5)] transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
+                        className="rb-star-border group mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-brand-primary/20 bg-white/85 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_8px_20px_-16px_rgba(201,113,75,0.5)] transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
                       >
                         <span>Explore Events</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />

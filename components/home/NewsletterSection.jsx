@@ -106,7 +106,7 @@ export default function NewsletterSection() {
                 <button
                   type="button"
                   onClick={() => setSubscribedEmail("")}
-                  className="shrink-0 cursor-pointer self-start rounded-full border border-white/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright transition-colors hover:border-white/50 hover:text-white sm:self-center"
+                  className="rb-star-border shrink-0 cursor-pointer self-start rounded-full border border-white/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright transition-colors hover:border-white/50 hover:text-white sm:self-center"
                 >
                   Change Email
                 </button>

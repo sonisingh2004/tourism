@@ -106,7 +106,7 @@ export default function CuratedExperiencesSection() {
                   >
                     {panel.description}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition-all duration-300 group-hover:border-brand-gold-bright/60 group-hover:bg-gradient-to-r group-hover:from-[#F7B660] group-hover:to-[#DA784E] group-hover:text-[#102433]">
+                  <span className="rb-star-border mt-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition-all duration-300 group-hover:border-brand-gold-bright/60 group-hover:bg-gradient-to-r group-hover:from-[#F7B660] group-hover:to-[#DA784E] group-hover:text-[#102433]">
                     <span>Explore</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
