@@ -186,7 +186,7 @@ export default function ChaptersSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#04101A]/95 via-[#04101A]/38 to-[#04101A]/10"
+                  className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-[#071426]/86 via-[#071426]/30 to-transparent"
                 />
                 <div
                   aria-hidden="true"
@@ -244,7 +244,7 @@ export default function ChaptersSection() {
                     </div>
                     <Link
                       href={chapter.href}
-                      className="rb-star-border group/cta ml-auto inline-flex items-center gap-2 rounded-full border border-white/35 bg-gradient-to-r from-[#F8B862] via-[#EF9955] to-[#DA784E] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#102433] shadow-[0_12px_28px_-14px_rgba(240,154,86,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                      className="rb-star-border group/cta ml-auto inline-flex items-center gap-2 rounded-full border border-white/45 bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F172A] shadow-[0_12px_28px_-14px_rgba(249,115,22,0.82)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
                     >
                       <span>{chapter.ctaLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />

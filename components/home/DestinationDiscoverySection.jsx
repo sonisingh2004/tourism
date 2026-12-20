@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { DESTINATIONS } from "@/data/destinations";
 import { FEATURED_DESTINATIONS } from "@/data/home";
 import SectionHeading from "@/components/ui/SectionHeading";
-import TiltCard from "@/components/ui/TiltCard";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import {
   StaggerGroup,
@@ -38,12 +37,12 @@ const SECONDARY_LAYOUT = [
 
 function OverlayCard({ item, featured = false }) {
   return (
-    <TiltCard className="h-full" maxTilt={featured ? 3.2 : 2.6}>
-      <SpotlightCard className="h-full rounded-2xl rb-glare">
-        <Link
-          href={item.href}
-          className="group hover-glow relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-2xl border border-white/25 bg-surface-dark shadow-[0_24px_55px_-30px_rgba(14,32,48,0.65)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
-        >
+    <SpotlightCard className="h-full rounded-2xl">
+      <Link
+        href={item.href}
+        data-cursor="Explore"
+        className="group hover-glow relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-2xl border border-white/25 bg-surface-dark shadow-[0_24px_55px_-30px_rgba(14,32,48,0.65)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+      >
       <Image
         src={item.image}
         alt={`${item.name}, Odisha`}
@@ -57,7 +56,7 @@ function OverlayCard({ item, featured = false }) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#04101A]/92 via-[#04101A]/34 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#071426]/80 via-[#071426]/24 to-transparent"
       />
       <div
         aria-hidden="true"
@@ -88,15 +87,14 @@ function OverlayCard({ item, featured = false }) {
           >
             {item.description}
           </p>
-          <span className="rb-star-border mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#102433] shadow-[0_10px_24px_-12px_rgba(240,154,86,0.8)] transition-all duration-300 group-hover:gap-2.5 group-hover:brightness-105">
+          <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F172A] shadow-[0_10px_24px_-12px_rgba(249,115,22,0.82)] transition-all duration-300 group-hover:gap-2.5 group-hover:brightness-105">
             <span>Explore destination</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
       </div>
-        </Link>
-      </SpotlightCard>
-    </TiltCard>
+      </Link>
+    </SpotlightCard>
   );
 }
 
@@ -170,9 +168,10 @@ export default function DestinationDiscoverySection() {
                 className={`${layout.span} ${layout.offset}`}
               >
                 <article className="group">
-                  <SpotlightCard className="rounded-2xl rb-glare">
+                  <SpotlightCard className="rounded-2xl">
                     <Link
                       href={item.href}
+                      data-cursor="Explore"
                       className={`hover-glow relative block w-full overflow-hidden rounded-2xl border border-white/60 bg-surface-dark shadow-[0_22px_50px_-30px_rgba(14,32,48,0.55)] ${layout.frame}`}
                       aria-label={`Explore ${item.name}`}
                     >
@@ -185,7 +184,7 @@ export default function DestinationDiscoverySection() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#04101A]/55 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+                      className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#071426]/48 via-transparent to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-95"
                     />
                     <span className="glass-pill absolute top-4 left-4 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white">
                       {item.category}
@@ -217,7 +216,7 @@ export default function DestinationDiscoverySection() {
 
                     <Link
                       href={item.href}
-                      className="rb-star-border inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_10px_24px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
+                      className="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-primary-dark shadow-[0_10px_24px_-18px_rgba(201,113,75,0.55)] backdrop-blur-md transition-all duration-300 hover:border-brand-primary/45 hover:text-brand-primary"
                     >
                       <span>Explore destination</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

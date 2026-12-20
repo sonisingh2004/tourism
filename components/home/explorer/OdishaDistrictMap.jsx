@@ -9,37 +9,37 @@ import { ODISHA_DISTRICTS } from "@/data/odishaDistricts";
 const REGION_STYLES = {
   east: {
     gradId: "odisha-grad-east",
-    stopTop: "#D8F1EC",
-    stopBottom: "#9CD8D1",
-    base: "#BCE4DF",
+    stopTop: "#CCFBF1",
+    stopBottom: "#5EEAD4",
+    base: "#99F6E4",
     label: "East",
   },
   central: {
     gradId: "odisha-grad-central",
-    stopTop: "#FFF1D6",
-    stopBottom: "#EBCF9C",
-    base: "#F4E1B9",
+    stopTop: "#FEF3C7",
+    stopBottom: "#FCD34D",
+    base: "#FDE68A",
     label: "Central",
   },
   north: {
     gradId: "odisha-grad-north",
-    stopTop: "#E0F2E5",
-    stopBottom: "#B3D9C0",
-    base: "#CBE6D4",
+    stopTop: "#D1FAE5",
+    stopBottom: "#6EE7B7",
+    base: "#A7F3D0",
     label: "North",
   },
   west: {
     gradId: "odisha-grad-west",
-    stopTop: "#FFE5D5",
-    stopBottom: "#ECB894",
-    base: "#F6D0B9",
+    stopTop: "#FFEDD5",
+    stopBottom: "#FDBA74",
+    base: "#FED7AA",
     label: "West",
   },
   south: {
     gradId: "odisha-grad-south",
-    stopTop: "#E5F0FA",
-    stopBottom: "#B4D4EA",
-    base: "#CFE3F2",
+    stopTop: "#E0E7FF",
+    stopBottom: "#93C5FD",
+    base: "#BFDBFE",
     label: "South",
   },
 };
@@ -312,8 +312,8 @@ export default function OdishaDistrictMap({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#FFE5AE" />
-                <stop offset="100%" stopColor="#F3B363" />
+                <stop offset="0%" stopColor="#FDE047" />
+                <stop offset="100%" stopColor="#F59E0B" />
               </linearGradient>
 
               <linearGradient
@@ -323,9 +323,9 @@ export default function OdishaDistrictMap({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#FFB877" />
-                <stop offset="55%" stopColor="#E07B4F" />
-                <stop offset="100%" stopColor="#B95234" />
+                <stop offset="0%" stopColor="#FB923C" />
+                <stop offset="55%" stopColor="#E85D22" />
+                <stop offset="100%" stopColor="#B93F0F" />
               </linearGradient>
 
               <linearGradient
@@ -335,8 +335,8 @@ export default function OdishaDistrictMap({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#DDF2EF" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#B7E1DC" stopOpacity="0.95" />
+                <stop offset="0%" stopColor="#CCFBF1" stopOpacity="0.92" />
+                <stop offset="100%" stopColor="#5EEAD4" stopOpacity="0.92" />
               </linearGradient>
 
               <pattern

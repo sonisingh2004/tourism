@@ -99,7 +99,7 @@ export default function UpcomingEventsSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#04101A]/86 via-[#04101A]/22 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#071426]/74 via-[#071426]/18 to-transparent"
                 />
                 <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#04101A]/50 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md sm:top-7 sm:left-7">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-gold-bright shadow-[0_0_10px_rgba(242,196,120,0.9)]" aria-hidden="true" />
@@ -146,7 +146,7 @@ export default function UpcomingEventsSection() {
               <div className="mt-7">
                 <Link
                   href={`/events/${leadEvent.slug}`}
-                  className="rb-star-border group inline-flex w-fit items-center gap-2.5 rounded-full border border-white/30 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_14px_32px_-14px_rgba(240,154,86,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
+                  className="rb-star-border group inline-flex w-fit items-center gap-2.5 rounded-full border border-white/40 bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0F172A] shadow-[0_14px_32px_-14px_rgba(249,115,22,0.82)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.06]"
                 >
                   <span>View Event Details</span>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -186,7 +186,7 @@ export default function UpcomingEventsSection() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#04101A]/82 via-[#04101A]/12 to-transparent"
+                        className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#071426]/70 via-[#071426]/12 to-transparent"
                       />
                       <span className="absolute top-4 left-4 rounded-full border border-white/25 bg-[#04101A]/50 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-gold-bright backdrop-blur-md">
                         {event.categoryLabel}

@@ -116,31 +116,31 @@ export default function CinematicHero() {
             onPlay={() => setIsPaused(false)}
             onPause={() => setIsPaused(true)}
             onError={() => setVideoFailed(true)}
-            className="animate-hero-pullback absolute inset-0 h-full w-full object-cover object-center"
+            className="animate-hero-pullback img-vivid absolute inset-0 h-full w-full object-cover object-center"
           />
         )}
       </motion.div>
 
-      {/* Cinematic readability scrims + sunrise bloom */}
+      {/* Sunlit readability scrims + radiant sunrise atmosphere */}
       <div
         aria-hidden="true"
-        className="glow-orb animate-glow-pulse top-[8%] right-[6%] h-[26rem] w-[26rem] bg-[#F29E5C]/30 mix-blend-screen"
+        className="glow-orb animate-glow-pulse top-[6%] right-[6%] h-[28rem] w-[28rem] bg-[#FF8A3D]/35 mix-blend-screen"
       />
       <div
         aria-hidden="true"
-        className="glow-orb bottom-[-8%] left-[22%] h-[22rem] w-[22rem] bg-[#6FA9A2]/20 mix-blend-screen"
+        className="glow-orb bottom-[-6%] left-[22%] h-[22rem] w-[22rem] bg-[#2DD4BF]/24 mix-blend-screen"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#04101A]/86 via-[#04101A]/42 to-[#04101A]/8"
+        className="absolute inset-0 bg-gradient-to-r from-[#071426]/68 via-[#071426]/28 via-50% to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#04101A]/92 via-[#04101A]/38 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[#071426]/74 via-[#071426]/22 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#04101A]/55 to-transparent"
+        className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#071426]/42 to-transparent"
       />
 
       <LeafFall count={4} className="z-[5] opacity-70" />
@@ -214,7 +214,7 @@ export default function CinematicHero() {
               <Magnet strength={0.2} maxOffset={8}>
                 <Link
                   href={HERO_CONTENT.primaryCta.href}
-                  className="rb-star-border glow-primary group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/40 bg-gradient-to-r from-[#F8B862] via-[#EF9955] to-[#DA784E] px-7 py-3.5 text-sm font-semibold text-[#102433] transition-all duration-300 hover:brightness-[1.05]"
+                  className="rb-star-border glow-primary group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/50 bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-7 py-3.5 text-sm font-bold text-[#0F172A] transition-all duration-300 hover:brightness-[1.06]"
                 >
                   <span
                     aria-hidden="true"

@@ -23,25 +23,25 @@ export default function VirtualExperienceSection() {
           alt=""
           fill
           sizes="100vw"
-          className="animate-kenburns-slow object-cover object-center opacity-85 saturate-[1.12]"
+          className="animate-kenburns-slow img-vivid object-cover object-center opacity-95"
         />
       </div>
 
       <div
         aria-hidden="true"
-        className="glow-orb animate-glow-pulse top-[10%] right-[12%] h-80 w-80 bg-[#F29E5C]/35 mix-blend-screen"
+        className="glow-orb animate-glow-pulse top-[10%] right-[12%] h-80 w-80 bg-[#FF8A3D]/40 mix-blend-screen"
       />
       <div
         aria-hidden="true"
-        className="glow-orb bottom-[6%] left-[8%] h-72 w-72 bg-[#6FA9A2]/25 mix-blend-screen"
+        className="glow-orb bottom-[6%] left-[8%] h-72 w-72 bg-[#2DD4BF]/28 mix-blend-screen"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#04101A]/92 via-[#04101A]/64 to-[#04101A]/24"
+        className="absolute inset-0 bg-gradient-to-r from-[#071426]/82 via-[#071426]/48 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#04101A]/86 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#071426]/74 to-transparent"
       />
 
       <div className="container-tourism relative z-10 flex min-h-[68vh] flex-col justify-center py-24 lg:min-h-[620px] lg:py-28">
@@ -82,7 +82,7 @@ export default function VirtualExperienceSection() {
                 href={film.href}
                 className="rb-star-border glass-pill group inline-flex items-center gap-3 px-3 py-2 pr-5 text-left transition-all duration-300 hover:border-brand-gold-bright/60 hover:bg-white/15"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F7B660] to-[#DA784E] text-[#102433] shadow-[0_10px_24px_-12px_rgba(240,154,86,0.8)] transition-transform duration-300 group-hover:scale-105">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FCD34D] to-[#E85D22] text-[#0F172A] shadow-[0_10px_24px_-12px_rgba(249,115,22,0.85)] transition-transform duration-300 group-hover:scale-105">
                   <Play className="ml-0.5 h-4 w-4 fill-current" />
                 </span>
                 <span>

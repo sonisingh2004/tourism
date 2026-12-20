@@ -53,9 +53,10 @@ export default function CuratedExperiencesSection() {
               y={32}
               className={`h-full ${PANEL_LAYOUT[idx] || "lg:col-span-4"}`}
             >
-              <SpotlightCard className="h-full rounded-2xl rb-glare" spotlightColor="rgba(242, 196, 120, 0.28)">
+              <SpotlightCard className="h-full rounded-2xl" spotlightColor="rgba(252, 211, 77, 0.34)">
               <Link
                 href={panel.href}
+                data-cursor="Discover"
                 className="group hover-glow relative flex h-full min-h-[310px] flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-surface-dark p-5 text-white shadow-[0_26px_55px_-30px_rgba(0,0,0,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold-bright sm:min-h-[340px] sm:p-7 lg:min-h-0"
               >
                 <Image
@@ -74,7 +75,7 @@ export default function CuratedExperiencesSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#04101A]/94 via-[#04101A]/42 to-[#04101A]/8 transition-opacity duration-500 group-hover:from-[#04101A]/96"
+                  className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#071426]/86 via-[#071426]/32 to-transparent transition-opacity duration-500 group-hover:from-[#071426]/90"
                 />
                 <div
                   aria-hidden="true"
@@ -106,7 +107,7 @@ export default function CuratedExperiencesSection() {
                   >
                     {panel.description}
                   </p>
-                  <span className="rb-star-border mt-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition-all duration-300 group-hover:border-brand-gold-bright/60 group-hover:bg-gradient-to-r group-hover:from-[#F7B660] group-hover:to-[#DA784E] group-hover:text-[#102433]">
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition-all duration-300 group-hover:border-brand-gold-bright/80 group-hover:bg-gradient-to-r group-hover:from-[#FCD34D] group-hover:to-[#E85D22] group-hover:text-[#0F172A]">
                     <span>Explore</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>

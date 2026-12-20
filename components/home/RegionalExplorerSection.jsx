@@ -54,9 +54,10 @@ export default function RegionalExplorerSection() {
                   }`}
                 >
                   <ClipReveal variant={reversed ? "right" : "left"}>
-                    <SpotlightCard className="rounded-3xl rb-glare">
+                    <SpotlightCard className="rounded-3xl">
                     <Link
                       href={`/regions/${region.slug}`}
+                      data-cursor="Region"
                       aria-label={`Explore ${name}`}
                       className="group hover-glow relative block aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/70 bg-surface-dark shadow-[0_32px_70px_-36px_rgba(21,43,60,0.6)] sm:aspect-[16/10] lg:aspect-[5/4]"
                     >
@@ -69,7 +70,7 @@ export default function RegionalExplorerSection() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#04101A]/88 via-[#04101A]/28 to-transparent"
+                        className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#071426]/74 via-[#071426]/20 to-transparent"
                       />
                       <span className="glass-pill absolute bottom-4 left-4 inline-flex h-12 min-w-12 items-center justify-center px-3.5 font-serif text-2xl font-medium italic leading-none text-white sm:bottom-6 sm:left-6 sm:text-3xl">
                         {number}
@@ -130,7 +131,7 @@ export default function RegionalExplorerSection() {
 
                     <Link
                       href={`/regions/${region.slug}`}
-                      className="rb-star-border group mt-6 inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-5 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_14px_32px_-14px_rgba(240,154,86,0.72)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
+                      className="group mt-6 inline-flex items-center gap-2.5 rounded-full border border-white/45 bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-5 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#0F172A] shadow-[0_14px_32px_-14px_rgba(249,115,22,0.78)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.06]"
                     >
                       <span>Explore {name}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

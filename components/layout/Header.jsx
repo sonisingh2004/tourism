@@ -16,6 +16,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { HEADER_NAV, SITE_BRAND } from "@/data/navigation";
 import BrandMark from "@/components/ui/BrandMark";
+import HeaderWeatherChip from "./HeaderWeatherChip";
 import MegaMenu from "./MegaMenu";
 import MobileDrawer from "./MobileDrawer";
 import SearchModal from "./SearchModal";
@@ -175,6 +176,8 @@ function HeaderInner({
             </div>
 
             <div className="flex items-center gap-5">
+              <HeaderWeatherChip isOverlay={isOverlay} />
+
               <a
                 href={SITE_BRAND.bookNowUrl}
                 target="_blank"

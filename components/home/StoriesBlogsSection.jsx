@@ -58,9 +58,9 @@ export default function StoriesBlogsSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#04101A]/82 via-[#04101A]/22 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#071426]/68 via-[#071426]/16 to-transparent"
                 />
-                <span className="absolute top-5 left-5 rounded-full border border-white/35 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-3.5 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#102433] shadow-[0_12px_28px_-12px_rgba(240,154,86,0.8)]">
+                <span className="absolute top-5 left-5 rounded-full border border-white/45 bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-3.5 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#0F172A] shadow-[0_12px_28px_-12px_rgba(249,115,22,0.82)]">
                   Featured Story
                 </span>
               </Link>
@@ -98,7 +98,7 @@ export default function StoriesBlogsSection() {
                 </p>
                 <Link
                   href={`/blogs/${leadStory.slug}`}
-                  className="rb-star-border group/link inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-gradient-to-r from-[#F7B660] via-[#EF9955] to-[#DA784E] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#102433] shadow-[0_12px_28px_-14px_rgba(240,154,86,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
+                  className="rb-star-border group/link inline-flex items-center gap-2.5 rounded-full border border-white/45 bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0F172A] shadow-[0_12px_28px_-14px_rgba(249,115,22,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-[1.05]"
                 >
                   <span>Read Story</span>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
