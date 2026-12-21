@@ -13,7 +13,14 @@ import {
   Search,
   User,
 } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { HEADER_NAV, SITE_BRAND } from "@/data/navigation";
 import BrandMark from "@/components/ui/BrandMark";
 import HeaderWeatherChip from "./HeaderWeatherChip";
@@ -70,6 +77,14 @@ function HeaderInner({
   const [langOpen, setLangOpen] = useState(false);
   const closeTimerRef = useRef(null);
   const langRef = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollY } = useScroll();
+  const emblemAngleRaw = useTransform(scrollY, (latest) => latest * 0.22);
+  const emblemRotate = useSpring(emblemAngleRaw, {
+    stiffness: 190,
+    damping: 26,
+    mass: 0.35,
+  });
 
   const activeSectionId = getActiveSectionId(pathname);
   const activeMegaItem =
@@ -256,13 +271,18 @@ function HeaderInner({
             aria-label="Odisha Vacations — Home"
             className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
           >
-            <BrandMark
-              className={`h-9 w-9 shrink-0 transition-colors duration-500 2xl:h-10 2xl:w-10 ${
-                isOverlay
-                  ? "text-brand-gold-bright drop-shadow-[0_0_14px_rgba(242,196,120,0.45)]"
-                  : "text-brand-primary group-hover:text-brand-primary-bright"
-              }`}
-            />
+            <motion.div
+              style={reduced ? undefined : { rotate: emblemRotate }}
+              className="shrink-0 transition-transform duration-300 group-hover:scale-105"
+            >
+              <BrandMark
+                className={`h-9 w-9 shrink-0 transition-colors duration-500 2xl:h-10 2xl:w-10 ${
+                  isOverlay
+                    ? "text-brand-gold-bright drop-shadow-[0_0_14px_rgba(242,196,120,0.45)]"
+                    : "text-brand-primary group-hover:text-brand-primary-bright"
+                }`}
+              />
+            </motion.div>
             <div className="leading-tight">
               <span
                 className={`block whitespace-nowrap font-serif text-[1.35rem] font-medium leading-none tracking-tight transition-colors duration-500 2xl:text-[1.5rem] ${

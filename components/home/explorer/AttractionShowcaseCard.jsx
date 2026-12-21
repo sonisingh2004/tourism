@@ -43,12 +43,12 @@ export default function AttractionShowcaseCard({
         delay: reduced ? 0 : 0.08 + index * 0.09,
         ease: EASE_EDITORIAL,
       }}
-      className="group rounded-2xl border border-white/85 bg-white/82 p-3 shadow-[0_14px_32px_-24px_rgba(21,43,60,0.5)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-primary/35 hover:shadow-[0_20px_40px_-24px_rgba(240,154,86,0.4)] sm:p-3.5"
+      className="group rounded-2xl border border-white/85 bg-white/82 p-2.5 shadow-[0_14px_32px_-24px_rgba(21,43,60,0.5)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-primary/35 hover:shadow-[0_20px_40px_-24px_rgba(240,154,86,0.4)] sm:p-3"
     >
-      <div className="flex gap-3.5">
+      <div className="flex gap-3">
         <Link
           href={place.href}
-          className="relative block h-[5.5rem] w-[5.5rem] shrink-0 overflow-hidden rounded-xl bg-surface-warm shadow-sm sm:h-24 sm:w-24"
+          className="relative block h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface-warm shadow-sm sm:h-[5.25rem] sm:w-[5.25rem]"
           aria-label={`View ${place.name}`}
         >
           <Image

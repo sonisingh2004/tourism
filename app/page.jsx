@@ -1,5 +1,6 @@
 import CinematicHero from "@/components/home/CinematicHero";
 import AnnouncementTicker from "@/components/home/AnnouncementTicker";
+import ScrollExpandPortal from "@/components/home/ScrollExpandPortal";
 import DestinationDiscoverySection from "@/components/home/DestinationDiscoverySection";
 import CuratedExperiencesSection from "@/components/home/CuratedExperiencesSection";
 import InteractiveMapSection from "@/components/home/InteractiveMapSection";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <CinematicHero />
       <AnnouncementTicker />
       <div className="overflow-x-clip">
+        <ScrollExpandPortal />
         <DestinationDiscoverySection />
         <CuratedExperiencesSection />
         <InteractiveMapSection />

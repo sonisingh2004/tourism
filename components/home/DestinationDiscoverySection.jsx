@@ -10,7 +10,7 @@ import { StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
 const IMAGE_MOTION =
   "img-vivid object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]";
 
-const PRIMARY_TRIO = FEATURED_DESTINATIONS.slice(0, 3)
+const PRIMARY_TRIO = FEATURED_DESTINATIONS.slice(3, 6)
   .map((item) => {
     const destination = DESTINATIONS.find((d) => d.slug === item.slug);
     if (!destination) return null;

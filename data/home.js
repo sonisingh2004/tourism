@@ -8,7 +8,7 @@ export const HERO_CONTENT = {
   description:
     "From ancient architectural wonders and sacred coastlines to untouched forests and vibrant cultural traditions, discover the extraordinary beauty of Odisha.",
   primaryCta: { label: "Explore Destinations", href: "/destinations" },
-  secondaryCta: { label: "Plan Your Journey", href: "/contact" },
+  secondaryCta: { label: "Explore Live Map", href: "/#explore-map" },
   location: "ODISHA, INDIA",
   video: "/videos/odisha-hero.mp4",
   poster: "/images/hero-poster.jpg",

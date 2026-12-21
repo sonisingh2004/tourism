@@ -39,7 +39,7 @@ export default function RegionTabs({ value, onChange, layoutId = "region-pill" }
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(option.id)}
-            className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 cursor-pointer ${
+            className={`relative shrink-0 cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.11em] transition-colors duration-200 sm:px-3 sm:py-1.5 ${
               isActive
                 ? "text-background"
                 : "text-ink-muted hover:bg-brand-teal-soft/60 hover:text-brand-teal-dark"
@@ -54,8 +54,8 @@ export default function RegionTabs({ value, onChange, layoutId = "region-pill" }
             ) : null}
             <span className="relative z-10">{option.label}</span>
             <span
-              className={`relative z-10 ml-1.5 text-[9px] font-bold tracking-normal ${
-                isActive ? "text-brand-gold-bright" : "text-ink-subtle/70"
+              className={`relative z-10 ml-1 text-[9px] font-bold tracking-normal ${
+                isActive ? "text-brand-gold-bright" : "text-ink-subtle/75"
               }`}
             >
               {REGION_COUNTS[option.id] || 0}
