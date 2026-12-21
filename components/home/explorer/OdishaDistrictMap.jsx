@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Compass,
   MapPin,
+  Plane,
 } from "lucide-react";
 import { ODISHA_DISTRICTS } from "@/data/odishaDistricts";
 import { ODISHA_DISTRICTS_GEOJSON } from "@/data/odishaDistrictsGeoJson";
@@ -27,13 +28,14 @@ const ODISHA_BOUNDS = [
 ];
 
 const REGION_LEGEND = {
-  east: { label: "East", color: "#2DD4BF", altColor: "#14B8A6", height: 4200 },
-  central: { label: "Central", color: "#FBBF24", altColor: "#F59E0B", height: 6400 },
-  north: { label: "North", color: "#34D399", altColor: "#10B981", height: 9600 },
-  west: { label: "West", color: "#FB923C", altColor: "#F97316", height: 8200 },
-  south: { label: "South", color: "#60A5FA", altColor: "#3B82F6", height: 11200 },
+  east: { label: "East", color: "#0D9488", altColor: "#0F766E", height: 4200 },
+  central: { label: "Central", color: "#EAB308", altColor: "#CA8A04", height: 6400 },
+  north: { label: "North", color: "#10B981", altColor: "#059669", height: 9600 },
+  west: { label: "West", color: "#F97316", altColor: "#EA580C", height: 8200 },
+  south: { label: "South", color: "#2563EB", altColor: "#1D4ED8", height: 11200 },
 };
 
+const BBI_HUB = [85.8179, 20.2444];
 const DEFAULT_3D_PITCH = 54;
 const DEFAULT_3D_BEARING = -14;
 
@@ -105,14 +107,26 @@ function fitBoundsWithTilt(
   }
 }
 
+function haversineKm(fromLngLat, toLngLat) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(toLngLat[1] - fromLngLat[1]);
+  const dLon = toRad(toLngLat[0] - fromLngLat[0]);
+  const lat1 = toRad(fromLngLat[1]);
+  const lat2 = toRad(toLngLat[1]);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
 function buildExtrusionColorExpression(selectedId, hoveredId, regionFilter) {
   const isOddFeature = ["==", ["%", ["coalesce", ["id"], 0], 2], 1];
   return [
     "case",
     ["==", ["get", "id"], selectedId],
-    "#EA580C",
+    "#E11D48",
     ["==", ["get", "id"], hoveredId || ""],
-    "#0F766E",
+    "#7C3AED",
     ...(regionFilter !== "all"
       ? [["!=", ["get", "region"], regionFilter], "#CBD5E1"]
       : []),
@@ -322,7 +336,7 @@ function OdishaDistrictLayers({
           "text-halo-color": [
             "case",
             ["==", ["get", "id"], selectedId],
-            "#7C2D12",
+            "#881337",
             "rgba(255, 255, 255, 0.94)",
           ],
           "text-halo-width": 1.6,
@@ -396,7 +410,7 @@ function OdishaDistrictLayers({
       map.setPaintProperty("odisha-districts-labels", "text-halo-color", [
         "case",
         ["==", ["get", "id"], selectedId],
-        "#7C2D12",
+        "#881337",
         "rgba(255, 255, 255, 0.94)",
       ]);
     }
@@ -440,9 +454,134 @@ function OdishaDistrictLayers({
     }
   }, [map, isStyleLoaded, selectedId, regionFilter, reduced]);
 
-  // Real GPS markers for attractions inside the active elevated district
+  const routeFeature = useMemo(
+    () =>
+      ODISHA_DISTRICTS_GEOJSON.features.find(
+        (f) => f.properties.id === selectedId
+      ),
+    [selectedId]
+  );
+
+  const glowPathRef = useRef(null);
+  const corePathRef = useRef(null);
+  const bbiRingRef = useRef(null);
+  const targetRingRef = useRef(null);
+
+  useEffect(() => {
+    if (!map || !isStyleLoaded || !routeFeature) return undefined;
+    const isGateway = selectedId === "khordha";
+    const destLngLat = [
+      routeFeature.properties.centroidLng,
+      routeFeature.properties.centroidLat,
+    ];
+
+    const syncArc = () => {
+      if (
+        !glowPathRef.current ||
+        !corePathRef.current ||
+        !bbiRingRef.current ||
+        !targetRingRef.current
+      ) {
+        return;
+      }
+      if (isGateway) {
+        glowPathRef.current.setAttribute("d", "");
+        corePathRef.current.setAttribute("d", "");
+        const p = map.project(BBI_HUB);
+        bbiRingRef.current.setAttribute("cx", String(p.x));
+        bbiRingRef.current.setAttribute("cy", String(p.y));
+        bbiRingRef.current.setAttribute("opacity", "1");
+        targetRingRef.current.setAttribute("opacity", "0");
+        return;
+      }
+
+      const start = map.project(BBI_HUB);
+      const end = map.project(destLngLat);
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const dist = Math.hypot(dx, dy);
+      const arcLift = Math.min(82, Math.max(24, dist * 0.34));
+      const cx = (start.x + end.x) / 2;
+      const cy = (start.y + end.y) / 2 - arcLift;
+      const d = `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
+
+      glowPathRef.current.setAttribute("d", d);
+      corePathRef.current.setAttribute("d", d);
+      bbiRingRef.current.setAttribute("cx", String(start.x));
+      bbiRingRef.current.setAttribute("cy", String(start.y));
+      bbiRingRef.current.setAttribute("opacity", "1");
+      targetRingRef.current.setAttribute("cx", String(end.x));
+      targetRingRef.current.setAttribute("cy", String(end.y));
+      targetRingRef.current.setAttribute("opacity", "1");
+    };
+
+    syncArc();
+    if (!reduced && !isGateway && corePathRef.current) {
+      const length = corePathRef.current.getTotalLength?.() || 240;
+      corePathRef.current.animate?.(
+        [
+          { strokeDasharray: `0 ${length}`, opacity: 0.2 },
+          { strokeDasharray: `${length} 0`, opacity: 1 },
+        ],
+        { duration: 680, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      );
+    }
+
+    map.on("move", syncArc);
+    map.on("resize", syncArc);
+    return () => {
+      map.off("move", syncArc);
+      map.off("resize", syncArc);
+    };
+  }, [map, isStyleLoaded, routeFeature, selectedId, reduced]);
+
+  // Real GPS markers for attractions + elevated BBI route arc
   return (
     <>
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+      >
+        <defs>
+          <linearGradient id="odisha-route-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FCD34D" />
+            <stop offset="50%" stopColor="#FB923C" />
+            <stop offset="100%" stopColor="#F43F5E" />
+          </linearGradient>
+        </defs>
+        <path
+          ref={glowPathRef}
+          fill="none"
+          stroke="#FBBF24"
+          strokeWidth="6"
+          strokeOpacity="0.28"
+          strokeLinecap="round"
+        />
+        <path
+          ref={corePathRef}
+          fill="none"
+          stroke="url(#odisha-route-grad)"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+        <circle
+          ref={bbiRingRef}
+          r="5"
+          fill="#FCD34D"
+          stroke="#0F172A"
+          strokeWidth="2"
+          opacity="0"
+        />
+        <circle
+          ref={targetRingRef}
+          r="4.5"
+          fill="#E11D48"
+          stroke="#FFFFFF"
+          strokeWidth="2"
+          opacity="0"
+        />
+      </svg>
+
       {selectedDistrict?.places?.map((place, index) => (
         <MapMarker
           key={`${selectedDistrict.id}-${place.name}`}
@@ -525,6 +664,18 @@ export default function OdishaDistrictMap({
     ? ODISHA_DISTRICTS.find((district) => district.id === hoveredId)
     : null;
 
+  const selectedDistanceKm = useMemo(() => {
+    const feature = ODISHA_DISTRICTS_GEOJSON.features.find(
+      (f) => f.properties.id === selectedId
+    );
+    if (!feature) return null;
+    if (selectedId === "khordha") return 0;
+    return haversineKm(BBI_HUB, [
+      feature.properties.centroidLng,
+      feature.properties.centroidLat,
+    ]);
+  }, [selectedId]);
+
   const attractionCount = useMemo(
     () =>
       ODISHA_DISTRICTS.reduce(
@@ -603,6 +754,24 @@ export default function OdishaDistrictMap({
             onToggleStyle={handleToggleStyle}
           />
         </MapCanvas>
+
+        {/* Floating BBI Flight/Travel Arc Badge */}
+        <div className="pointer-events-none absolute top-3.5 left-3.5 z-20 hidden sm:block">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-[#0F172A]/82 px-3 py-1.5 text-[10.5px] font-medium text-white shadow-[0_12px_28px_-12px_rgba(15,23,42,0.75)] backdrop-blur-md">
+            <Plane className="h-3 w-3 text-brand-gold-bright" />
+            {selectedId === "khordha" ? (
+              <span>Bhubaneswar (BBI) · State Air &amp; Rail Hub</span>
+            ) : (
+              <span>
+                BBI Hub →{" "}
+                <strong className="font-semibold text-brand-gold-bright">
+                  {shortName(selectedDistrict.name)}
+                </strong>
+                {selectedDistanceKm ? ` · ~${selectedDistanceKm} km` : ""}
+              </span>
+            )}
+          </div>
+        </div>
 
         {/* Cursor-following district preview card */}
         {hoveredDistrict && hoveredDistrict.id !== selectedDistrict.id ? (

@@ -1,50 +1,73 @@
 .root {
   z-index: 5;
+  perspective: 720px;
 }
 
 .leaf {
   position: absolute;
-  top: -14%;
-  width: var(--leaf-size, 20px);
+  top: -12%;
+  width: var(--leaf-size, 22px);
   opacity: 0;
-  filter: blur(var(--leaf-blur, 0px)) drop-shadow(0 3px 5px rgba(4, 16, 26, 0.18));
+  transform-style: preserve-3d;
+  filter: blur(var(--leaf-blur, 0px))
+    drop-shadow(0 8px 14px rgba(4, 14, 24, 0.34));
   will-change: transform, opacity;
-  animation: leaf-fall-drop var(--leaf-duration, 14s) linear var(--leaf-delay, 0s) infinite;
+  animation: leaf-breeze-drop var(--leaf-duration, 15s) linear
+    var(--leaf-delay, 0s) infinite;
 }
 
-.sway {
+.flutter {
   display: block;
-  transform-origin: 50% 40%;
-  animation: leaf-fall-sway calc(var(--leaf-duration, 14s) * 0.42) ease-in-out var(--leaf-delay, 0s) infinite alternate;
+  transform-origin: 50% 35%;
+  transform-style: preserve-3d;
+  animation: leaf-flutter-3d calc(var(--leaf-duration, 15s) * 0.34)
+    cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--leaf-delay, 0s) infinite
+    alternate;
   will-change: transform;
 }
 
-@keyframes leaf-fall-drop {
+@keyframes leaf-breeze-drop {
   0% {
-    transform: translate3d(0, -6vh, 0);
+    transform: translate3d(0, -8vh, 0);
     opacity: 0;
   }
-  8% {
-    opacity: var(--leaf-opacity, 0.6);
+  10% {
+    opacity: var(--leaf-opacity, 0.72);
   }
-  82% {
-    opacity: var(--leaf-opacity, 0.6);
+  28% {
+    transform: translate3d(calc(var(--leaf-drift-x, 60px) * 0.38), 26vh, 0);
+  }
+  54% {
+    transform: translate3d(calc(var(--leaf-drift-x, 60px) * 0.22), 56vh, 0);
+  }
+  78% {
+    transform: translate3d(calc(var(--leaf-drift-x, 60px) * 0.85), 86vh, 0);
+    opacity: var(--leaf-opacity, 0.72);
   }
   100% {
-    transform: translate3d(var(--leaf-drift, 40px), 114vh, 0);
+    transform: translate3d(var(--leaf-drift-x, 60px), 116vh, 0);
     opacity: 0;
   }
 }
 
-@keyframes leaf-fall-sway {
+@keyframes leaf-flutter-3d {
   0% {
-    transform: translateX(-16px) rotate(calc(var(--leaf-rotate, 260deg) * -0.5));
+    transform: translateX(calc(var(--leaf-sway-x, 26px) * -0.7))
+      rotateX(calc(var(--leaf-rx, 46deg) * -0.6))
+      rotateY(calc(var(--leaf-ry, 54deg) * -0.7))
+      rotateZ(calc(var(--leaf-rz, 28deg) * -0.9));
   }
-  50% {
-    transform: translateX(2px) rotate(0deg);
+  48% {
+    transform: translateX(4px)
+      rotateX(12deg)
+      rotateY(18deg)
+      rotateZ(calc(var(--leaf-rz, 28deg) * 0.15));
   }
   100% {
-    transform: translateX(16px) rotate(calc(var(--leaf-rotate, 260deg) * 0.5));
+    transform: translateX(var(--leaf-sway-x, 26px))
+      rotateX(var(--leaf-rx, 46deg))
+      rotateY(var(--leaf-ry, 54deg))
+      rotateZ(var(--leaf-rz, 28deg));
   }
 }
 

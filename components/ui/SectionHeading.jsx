@@ -8,9 +8,32 @@ import Magnet from "@/components/ui/Magnet";
 
 const EASE = [0.22, 1, 0.36, 1];
 
+function renderTitleWithAccent(title, accent, isDark) {
+  if (!accent || !title || !title.includes(accent)) {
+    return title;
+  }
+  const idx = title.indexOf(accent);
+  const before = title.slice(0, idx);
+  const after = title.slice(idx + accent.length);
+  return (
+    <>
+      {before}
+      <span
+        className={`italic ${
+          isDark ? "text-sunrise-gradient" : "text-terracotta-gradient"
+        }`}
+      >
+        {accent}
+      </span>
+      {after}
+    </>
+  );
+}
+
 export default function SectionHeading({
   eyebrow,
   title,
+  accent,
   subtitle,
   actionLabel,
   actionHref,
@@ -22,6 +45,7 @@ export default function SectionHeading({
   const isCentered = align === "center";
   const isDark = theme === "dark";
   const reduced = useReducedMotion();
+  const hasAccent = Boolean(accent && title?.includes(accent));
 
   const content = (
     <div
@@ -52,17 +76,37 @@ export default function SectionHeading({
               }`}
               aria-hidden="true"
             />
-            <span className={`rb-shiny-text ${isDark ? "rb-shiny-gold" : "rb-shiny-terracotta"}`}>{eyebrow}</span>
+            <span
+              className={`rb-shiny-text ${
+                isDark ? "rb-shiny-gold" : "rb-shiny-terracotta"
+              }`}
+            >
+              {eyebrow}
+            </span>
           </motion.div>
         ) : null}
 
-        <HeadingReveal
-          as="h2"
-          text={title}
-          className={`font-serif text-[clamp(2.25rem,1.65rem+2.35vw,3.65rem)] font-medium leading-[1.04] tracking-[-0.02em] ${
-            isDark ? "text-white" : "text-foreground"
-          }`}
-        />
+        {hasAccent ? (
+          <motion.h2
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: EASE }}
+            className={`font-serif text-[clamp(2.25rem,1.65rem+2.35vw,3.65rem)] font-medium leading-[1.04] tracking-[-0.02em] ${
+              isDark ? "text-white" : "text-foreground"
+            }`}
+          >
+            {renderTitleWithAccent(title, accent, isDark)}
+          </motion.h2>
+        ) : (
+          <HeadingReveal
+            as="h2"
+            text={title}
+            className={`font-serif text-[clamp(2.25rem,1.65rem+2.35vw,3.65rem)] font-medium leading-[1.04] tracking-[-0.02em] ${
+              isDark ? "text-white" : "text-foreground"
+            }`}
+          />
+        )}
 
         {subtitle ? (
           <p
@@ -76,7 +120,11 @@ export default function SectionHeading({
       </div>
 
       {actionLabel && actionHref ? (
-        <Magnet className="shrink-0 self-start md:self-auto" strength={0.18} maxOffset={7}>
+        <Magnet
+          className="shrink-0 self-start md:self-auto"
+          strength={0.18}
+          maxOffset={7}
+        >
           <Link
             href={actionHref}
             className={`rb-star-border group inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 ${

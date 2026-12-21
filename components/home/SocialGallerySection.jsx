@@ -55,6 +55,7 @@ export default function SocialGallerySection() {
         <SectionHeading
           eyebrow="The Photo Gallery"
           title="Odisha, Frame by Frame."
+          accent="Frame by Frame."
           subtitle="Temples at first light, quiet mangrove waterways, classical dance and living craft—an editorial portrait of Odisha's people and places."
           actionLabel="Full Photo Gallery"
           actionHref="/media/photo-gallery"

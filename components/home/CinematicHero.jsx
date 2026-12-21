@@ -293,7 +293,7 @@ export default function CinematicHero() {
         className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#071426]/42 to-transparent"
       />
 
-      <LeafFall count={4} className="z-[5] opacity-70" />
+      <LeafFall count={8} className="z-[5]" />
 
       {/* Balanced 12-Column Editorial Hero Stage */}
       <motion.div

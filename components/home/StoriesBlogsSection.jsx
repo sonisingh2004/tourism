@@ -34,6 +34,7 @@ export default function StoriesBlogsSection() {
         <SectionHeading
           eyebrow="Travel Journal"
           title="Stories That Inspire the Journey."
+          accent="Inspire the Journey."
           subtitle="Field notes, cultural guides and slow-travel dispatches from across Odisha—written to help you see deeper."
           actionLabel="All Stories & Blogs"
           actionHref="/blogs"

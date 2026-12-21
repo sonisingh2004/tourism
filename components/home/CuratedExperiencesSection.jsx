@@ -37,6 +37,7 @@ export default function CuratedExperiencesSection() {
         <SectionHeading
           eyebrow="Immersive Experiences"
           title="Experience Odisha Beyond Destinations."
+          accent="Beyond Destinations."
           subtitle="Travel deeper than the landmarks—into living traditions, wild landscapes, artisan courtyards and flavours that linger long after the journey."
           actionLabel="All Experiences"
           actionHref="/experiences"

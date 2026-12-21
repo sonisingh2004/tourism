@@ -220,6 +220,20 @@ p {
     radial-gradient(46rem 30rem at 4% 96%, rgba(45, 212, 191, 0.24), transparent 62%);
 }
 
+.bg-luminous-emerald {
+  background-color: #0d2e26;
+  background-image:
+    radial-gradient(52rem 30rem at 12% 8%, rgba(251, 191, 36, 0.22), transparent 62%),
+    radial-gradient(48rem 32rem at 92% 92%, rgba(45, 212, 191, 0.24), transparent 62%);
+}
+
+.bg-luminous-saffron {
+  background-color: #fdf2df;
+  background-image:
+    radial-gradient(52rem 30rem at 92% 8%, rgba(232, 93, 34, 0.16), transparent 62%),
+    radial-gradient(46rem 28rem at 6% 90%, rgba(251, 191, 36, 0.28), transparent 62%);
+}
+
 .glow-orb {
   position: absolute;
   border-radius: 9999px;

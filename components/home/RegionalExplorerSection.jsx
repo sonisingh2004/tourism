@@ -15,20 +15,26 @@ export default function RegionalExplorerSection() {
     <section
       id="regions"
       aria-label="Explore Odisha by region"
-      className="bg-luminous-white section-padding relative overflow-hidden"
+      className="bg-luminous-emerald section-padding relative overflow-hidden text-white"
     >
       <div
         aria-hidden="true"
         className="glow-orb top-1/3 -right-24 h-80 w-80 bg-brand-gold-bright/30"
+      />
+      <div
+        aria-hidden="true"
+        className="glow-orb -bottom-16 -left-24 h-80 w-80 bg-brand-teal-bright/25"
       />
 
       <div className="container-tourism relative z-10">
         <SectionHeading
           eyebrow="Regional Exploration"
           title="Five Regions. Thirty Districts."
+          accent="Thirty Districts."
           subtitle="From the Bay of Bengal coastline to the forested highlands of the Eastern Ghats, compare Odisha's five distinct travel circuits at a glance."
           actionLabel="All Tourist Places"
           actionHref="/tourist-places"
+          theme="dark"
         />
 
         <StaggerGroup

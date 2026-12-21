@@ -64,17 +64,18 @@ export default function UpcomingEventsSection() {
     <section
       id="festivals"
       aria-label="Culture, festivals and events"
-      className="bg-luminous-ivory section-padding relative overflow-hidden"
+      className="bg-luminous-saffron section-padding relative overflow-hidden"
     >
       <div
         aria-hidden="true"
-        className="glow-orb top-24 -right-20 h-80 w-80 bg-brand-primary-bright/25"
+        className="glow-orb top-24 -right-20 h-80 w-80 bg-brand-primary-bright/30"
       />
 
       <div className="container-tourism relative z-10">
         <SectionHeading
           eyebrow="Culture, Festivals & Events"
           title="Celebrate Odisha's Living Traditions."
+          accent="Living Traditions."
           subtitle="From sacred chariot processions on Puri's Grand Road to classical dance beneath the Konark sky, every season brings a reason to travel."
           actionLabel="View All Events"
           actionHref="/events"

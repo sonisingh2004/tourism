@@ -350,6 +350,7 @@ export default function InteractiveMapSection({ embedded = false }) {
         <SectionHeading
           eyebrow="Interactive Odisha Map"
           title="Explore Odisha, District by District."
+          accent="District by District."
           subtitle="Discover hidden treasures, live weather and curated destinations across all 30 districts of Odisha."
           actionLabel="Open Full Tourist Map"
           actionHref="/travel-guides/tourist-map"

@@ -108,6 +108,7 @@ export default function DestinationDiscoverySection() {
         <SectionHeading
           eyebrow="Featured Destinations"
           title="Discover Extraordinary Places"
+          accent="Extraordinary Places"
           subtitle="From sacred temples to untouched natural landscapes, explore the signature destinations across Odisha."
           actionLabel="View All Destinations"
           actionHref="/destinations"
