@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -82,6 +82,14 @@ const HERO_SCENES = [
 const SLIDE_DURATION_MS = 5500;
 const EASE = [0.22, 1, 0.36, 1];
 
+const subscribeXl = (callback) => {
+  const mq = window.matchMedia("(min-width: 1280px)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+};
+const getXlSnapshot = () => window.matchMedia("(min-width: 1280px)").matches;
+const getXlServerSnapshot = () => true;
+
 function Word({ children, delay, reduced, italic = false }) {
   return (
     <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">
@@ -112,7 +120,7 @@ function getArcOffset(index, activeIndex, total) {
   return diff;
 }
 
-function getArcTransform(offset) {
+function getArcTransform(offset, isXl) {
   if (offset === 0) {
     return {
       x: 0,
@@ -127,12 +135,14 @@ function getArcTransform(offset) {
 
   const sign = offset < 0 ? -1 : 1;
   const abs = Math.abs(offset);
+  const spread1 = isXl ? 124 : 96;
+  const spread2 = isXl ? 205 : 160;
 
   if (abs === 1) {
     return {
-      x: sign * 124,
-      y: 22,
-      scale: 0.83,
+      x: sign * spread1,
+      y: isXl ? 22 : 18,
+      scale: isXl ? 0.83 : 0.8,
       rotateY: -sign * 18,
       rotateZ: sign * 5,
       opacity: 0.86,
@@ -141,8 +151,8 @@ function getArcTransform(offset) {
   }
 
   return {
-    x: sign * 205,
-    y: 44,
+    x: sign * spread2,
+    y: 40,
     scale: 0.66,
     rotateY: -sign * 28,
     rotateZ: sign * 9,
@@ -154,6 +164,11 @@ function getArcTransform(offset) {
 export default function CinematicHero() {
   const sectionRef = useRef(null);
   const reduced = useReducedMotion();
+  const isXl = useSyncExternalStore(
+    subscribeXl,
+    getXlSnapshot,
+    getXlServerSnapshot
+  );
   const [sceneIndex, setSceneIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isCarouselHovered, setIsCarouselHovered] = useState(false);
@@ -189,11 +204,11 @@ export default function CinematicHero() {
   const contentY = useTransform(
     scrollYProgress,
     [0, 1],
-    ["0px", reduced ? "0px" : "-44px"]
+    ["0px", reduced ? "0px" : "-32px"]
   );
   const contentOpacity = useTransform(
     scrollYProgress,
-    [0, 0.82],
+    [0, 0.85],
     [1, reduced ? 1 : 0]
   );
 
@@ -208,13 +223,13 @@ export default function CinematicHero() {
     <section
       ref={sectionRef}
       aria-label="Discover the soul of Odisha"
-      className="relative h-[100svh] min-h-[660px] w-full overflow-hidden bg-brand-secondary-dark text-background"
+      className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden bg-brand-secondary-dark text-background lg:h-[100dvh] lg:min-h-[700px]"
     >
       {/* Full-bleed Odisha photography showcase synced to circular carousel */}
       <motion.div
         aria-hidden="true"
         style={reduced ? undefined : { y: mediaY }}
-        className="absolute inset-x-0 -top-[6%] -bottom-[6%]"
+        className="pointer-events-none absolute inset-x-0 -top-[6%] -bottom-[6%]"
       >
         <AnimatePresence mode="sync">
           <motion.div
@@ -274,48 +289,48 @@ export default function CinematicHero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#071426]/74 via-[#071426]/32 via-50% to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#071426]/78 via-[#071426]/38 via-55% to-transparent"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(58% 66% at 24% 52%, rgba(7, 20, 38, 0.56), transparent 72%)",
+            "radial-gradient(62% 68% at 24% 52%, rgba(7, 20, 38, 0.56), transparent 72%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[#071426]/78 via-[#071426]/24 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-[#071426]/68 via-[#071426]/20 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#071426]/42 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#071426]/45 to-transparent"
       />
 
       <LeafFall count={8} className="z-[5]" />
 
-      {/* Balanced 12-Column Editorial Hero Stage */}
+      {/* Header Clearance + Centered Editorial Hero Grid */}
       <motion.div
         style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
-        className="container-tourism relative z-10 flex h-full items-end pb-24 pt-28 lg:items-center lg:pb-20 lg:pt-28"
+        className="container-tourism relative z-10 flex flex-1 items-center pt-24 pb-4 sm:pt-28 sm:pb-5 lg:pt-28 lg:pb-2"
       >
-        <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6 xl:gap-10">
+        <div className="grid w-full grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-6 xl:gap-10">
           {/* Left: Wide Editorial Headline & CTAs */}
-          <div className="max-w-3xl lg:col-span-7">
+          <div className="max-w-2xl lg:col-span-6 xl:col-span-7 xl:max-w-3xl">
             <motion.p
               initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
-              className="inline-flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.26em] text-brand-gold-bright sm:text-[11px]"
+              className="inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold-bright sm:gap-3 sm:text-[11px]"
             >
-              <span className="h-px w-8 bg-brand-gold-bright/85" aria-hidden="true" />
+              <span className="h-px w-6 bg-brand-gold-bright/85 sm:w-8" aria-hidden="true" />
               <span className="rb-shiny-text rb-shiny-gold">{HERO_CONTENT.eyebrow}</span>
             </motion.p>
 
             <h1
               aria-label={HERO_CONTENT.headingPlain}
-              className="mt-4 font-serif text-[clamp(2.65rem,1.5rem+4.25vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.022em] text-background drop-shadow-[0_2px_18px_rgba(0,0,0,0.3)] sm:mt-5"
+              className="mt-3.5 font-serif text-[clamp(2.35rem,1.4rem+4.1vw,5.15rem)] font-medium leading-[1.03] tracking-[-0.022em] text-background drop-shadow-[0_2px_18px_rgba(0,0,0,0.3)] sm:mt-5"
             >
               <span aria-hidden="true" className="block">
                 {firstLine.map((word, idx) => (
@@ -348,12 +363,12 @@ export default function CinematicHero() {
               initial={reduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.56, ease: EASE }}
-              className="mt-5 max-w-xl text-[15px] font-light leading-relaxed text-white/88 sm:mt-6 sm:text-lg"
+              className="mt-4 max-w-xl text-sm font-light leading-relaxed text-white/88 sm:mt-6 sm:text-base lg:text-[17px]"
             >
               {HERO_CONTENT.description}
             </motion.p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
               <motion.div
                 initial={reduced ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -362,7 +377,7 @@ export default function CinematicHero() {
                 <Magnet strength={0.2} maxOffset={8}>
                   <Link
                     href={HERO_CONTENT.primaryCta.href}
-                    className="rb-star-border glow-primary group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/50 bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-7 py-3.5 text-sm font-bold text-[#0F172A] transition-all duration-300 hover:brightness-[1.06]"
+                    className="rb-star-border glow-primary group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/50 bg-gradient-to-r from-[#FCD34D] via-[#FB923C] to-[#E85D22] px-5 py-3 text-xs font-bold text-[#0F172A] transition-all duration-300 hover:brightness-[1.06] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-sm"
                   >
                     <span
                       aria-hidden="true"
@@ -373,7 +388,7 @@ export default function CinematicHero() {
                       className="pointer-events-none absolute top-0 -left-1/3 h-full w-1/3 -skew-x-12 bg-white/40 blur-md transition-transform duration-700 ease-out group-hover:translate-x-[440%]"
                     />
                     <span className="relative">{HERO_CONTENT.primaryCta.label}</span>
-                    <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight className="relative h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 sm:h-4 sm:w-4" />
                   </Link>
                 </Magnet>
               </motion.div>
@@ -386,13 +401,75 @@ export default function CinematicHero() {
                 <Magnet strength={0.16} maxOffset={7}>
                   <Link
                     href={HERO_CONTENT.secondaryCta.href}
-                    className="group inline-flex items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-brand-secondary"
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-3 text-xs font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-brand-secondary sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-sm"
                   >
                     <span>{HERO_CONTENT.secondaryCta.label}</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4" />
                   </Link>
                 </Magnet>
               </motion.div>
+            </div>
+
+            {/* Mobile & Tablet Horizontal Destination Strip (< lg) */}
+            <div className="mt-7 lg:hidden">
+              <div className="mb-2.5 flex items-center justify-between text-[9.5px] font-semibold uppercase tracking-[0.2em] text-brand-gold-bright">
+                <span className="inline-flex items-center gap-1.5">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  Explore Featured Scenes
+                </span>
+                <span className="font-mono text-white/80">
+                  0{sceneIndex + 1} / 0{HERO_SCENES.length}
+                </span>
+              </div>
+              <div className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-1 pb-1">
+                {HERO_SCENES.map((item, idx) => {
+                  const isActive = idx === sceneIndex;
+                  return (
+                    <div
+                      key={item.slug}
+                      className={`flex w-[228px] shrink-0 snap-start items-center gap-2.5 rounded-2xl border p-2 backdrop-blur-xl transition-all sm:w-[244px] ${
+                        isActive
+                          ? "border-brand-gold-bright/75 bg-[#071426]/82 shadow-[0_14px_30px_-14px_rgba(251,146,60,0.45)]"
+                          : "border-white/20 bg-[#071426]/55 hover:border-white/45"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setSceneIndex(idx)}
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left"
+                      >
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-surface-dark">
+                          <Image
+                            src={item.src}
+                            alt={item.name}
+                            fill
+                            sizes="64px"
+                            className="img-vivid object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-[8.5px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright">
+                            {item.category}
+                          </p>
+                          <p className="truncate font-serif text-base font-medium leading-tight text-white">
+                            {item.name}
+                          </p>
+                          <p className="truncate text-[10px] text-white/70">
+                            {item.meta}
+                          </p>
+                        </div>
+                      </button>
+                      <Link
+                        href={`/destinations/${item.slug}`}
+                        aria-label={`Open ${item.name}`}
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/12 text-brand-gold-bright transition-colors hover:bg-brand-gold-bright hover:text-[#0F172A]"
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
@@ -403,10 +480,10 @@ export default function CinematicHero() {
             transition={{ duration: 0.75, delay: 0.52, ease: EASE }}
             onMouseEnter={() => setIsCarouselHovered(true)}
             onMouseLeave={() => setIsCarouselHovered(false)}
-            className="hidden flex-col items-center lg:col-span-5 lg:flex"
+            className="hidden flex-col items-center lg:col-span-6 lg:flex xl:col-span-5"
           >
             {/* Dark glass pill eyebrow so text stays crisp against any bright sky */}
-            <div className="mb-3.5 flex w-full max-w-[330px] items-center justify-between gap-2">
+            <div className="mb-3 flex w-full max-w-[300px] items-center justify-between gap-2 xl:max-w-[330px]">
               <span className="glass-dark inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-brand-gold-bright">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 <span>Curated Destinations</span>
@@ -429,11 +506,11 @@ export default function CinematicHero() {
               style={{ perspective: "1100px" }}
               aria-roledescription="carousel"
               aria-label="Odisha 3D circular destination showcase"
-              className="relative flex h-[340px] w-full max-w-[380px] cursor-grab items-center justify-center active:cursor-grabbing xl:h-[365px] xl:max-w-[420px]"
+              className="relative flex h-[315px] w-full max-w-[350px] cursor-grab items-center justify-center active:cursor-grabbing xl:h-[360px] xl:max-w-[420px]"
             >
               {HERO_SCENES.map((item, idx) => {
                 const offset = getArcOffset(idx, sceneIndex, HERO_SCENES.length);
-                const arc = getArcTransform(offset);
+                const arc = getArcTransform(offset, isXl);
                 const isActive = offset === 0;
                 const isWing = Math.abs(offset) === 1;
 
@@ -459,12 +536,12 @@ export default function CinematicHero() {
                       zIndex: arc.zIndex,
                       transformStyle: "preserve-3d",
                     }}
-                    className={`absolute w-[236px] select-none xl:w-[258px] ${
+                    className={`absolute w-[206px] select-none xl:w-[254px] ${
                       !isActive && !isWing ? "pointer-events-none" : ""
                     }`}
                   >
                     <div
-                      className={`overflow-hidden rounded-3xl border bg-[#071426]/78 p-2.5 text-white backdrop-blur-xl transition-all duration-300 ${
+                      className={`overflow-hidden rounded-3xl border bg-[#071426]/78 p-2 text-white backdrop-blur-xl transition-all duration-300 xl:p-2.5 ${
                         isActive
                           ? "border-brand-gold-bright/70 shadow-[0_32px_68px_-20px_rgba(0,0,0,0.85),0_0_32px_-12px_rgba(251,146,60,0.45)]"
                           : "border-white/20 shadow-[0_22px_45px_-20px_rgba(0,0,0,0.7)] hover:border-brand-gold-bright/50"
@@ -476,41 +553,41 @@ export default function CinematicHero() {
                           draggable={false}
                           className="group block focus-visible:outline-2 focus-visible:outline-brand-gold-bright"
                         >
-                          <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-surface-dark xl:h-48">
+                          <div className="relative h-36 w-full overflow-hidden rounded-2xl bg-surface-dark xl:h-48">
                             <Image
                               src={item.src}
                               alt={item.name}
                               fill
                               draggable={false}
-                              sizes="260px"
+                              sizes="(max-width: 1280px) 210px, 260px"
                               className="img-vivid object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                             />
                             <div
                               aria-hidden="true"
                               className="absolute inset-0 bg-gradient-to-t from-[#071426]/78 via-transparent to-transparent"
                             />
-                            <span className="absolute top-2.5 left-2.5 rounded-full border border-white/25 bg-[#071426]/55 px-2.5 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright backdrop-blur-md">
+                            <span className="absolute top-2 left-2 rounded-full border border-white/25 bg-[#071426]/55 px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright backdrop-blur-md xl:top-2.5 xl:left-2.5 xl:px-2.5 xl:text-[8.5px]">
                               {item.category}
                             </span>
-                            <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FCD34D] to-[#E85D22] px-2 py-0.5 text-[8.5px] font-bold text-[#0F172A]">
+                            <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FCD34D] to-[#E85D22] px-2 py-0.5 text-[8px] font-bold text-[#0F172A] xl:top-2.5 xl:right-2.5 xl:text-[8.5px]">
                               <Star className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
                               {item.rating}
                             </span>
                           </div>
 
-                          <div className="px-1.5 pt-3 pb-1">
+                          <div className="px-1.5 pt-2.5 pb-1 xl:pt-3">
                             <div className="flex items-start justify-between gap-2">
-                              <h3 className="font-serif text-[1.4rem] font-medium leading-tight text-white transition-colors group-hover:text-brand-gold-bright">
+                              <h3 className="font-serif text-[1.2rem] font-medium leading-tight text-white transition-colors group-hover:text-brand-gold-bright xl:text-[1.4rem]">
                                 {item.name}
                               </h3>
-                              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FCD34D] to-[#E85D22] text-[#0F172A] shadow-sm transition-transform duration-300 group-hover:scale-105">
-                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FCD34D] to-[#E85D22] text-[#0F172A] shadow-sm transition-transform duration-300 group-hover:scale-105 xl:h-7 xl:w-7">
+                                <ArrowUpRight className="h-3 w-3 xl:h-3.5 xl:w-3.5" />
                               </span>
                             </div>
-                            <p className="mt-1 line-clamp-1 text-[11px] text-white/75">
+                            <p className="mt-1 line-clamp-1 text-[10.5px] text-white/75 xl:text-[11px]">
                               {item.note}
                             </p>
-                            <div className="mt-2.5 flex items-center justify-between border-t border-white/12 pt-2 text-[8.5px] font-semibold uppercase tracking-[0.14em]">
+                            <div className="mt-2 flex items-center justify-between border-t border-white/12 pt-1.5 text-[8px] font-semibold uppercase tracking-[0.14em] xl:mt-2.5 xl:pt-2 xl:text-[8.5px]">
                               <span className="inline-flex items-center gap-1 text-brand-gold-bright">
                                 <MapPin className="h-2.5 w-2.5" aria-hidden="true" />
                                 {item.meta}
@@ -528,13 +605,13 @@ export default function CinematicHero() {
                           aria-label={`Focus ${item.name} on circular carousel`}
                           className="block w-full cursor-pointer text-left"
                         >
-                          <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-surface-dark xl:h-48">
+                          <div className="relative h-36 w-full overflow-hidden rounded-2xl bg-surface-dark xl:h-48">
                             <Image
                               src={item.src}
                               alt={item.name}
                               fill
                               draggable={false}
-                              sizes="220px"
+                              sizes="(max-width: 1280px) 180px, 220px"
                               className="object-cover brightness-90"
                             />
                             <div
@@ -542,14 +619,14 @@ export default function CinematicHero() {
                               className="absolute inset-0 bg-gradient-to-t from-[#071426]/85 via-[#071426]/20 to-transparent"
                             />
                           </div>
-                          <div className="px-1.5 pt-3 pb-1">
-                            <h3 className="truncate font-serif text-lg font-medium text-white/90">
+                          <div className="px-1.5 pt-2.5 pb-1 xl:pt-3">
+                            <h3 className="truncate font-serif text-base font-medium text-white/90 xl:text-lg">
                               {item.name}
                             </h3>
-                            <p className="mt-0.5 truncate text-[10px] text-white/60">
+                            <p className="mt-0.5 truncate text-[9.5px] text-white/60 xl:text-[10px]">
                               {item.category}
                             </p>
-                            <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright">
+                            <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-1.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-brand-gold-bright xl:mt-2.5 xl:pt-2 xl:text-[8.5px]">
                               <span>{item.meta}</span>
                               <span>Select</span>
                             </div>
@@ -588,19 +665,19 @@ export default function CinematicHero() {
         </div>
       </motion.div>
 
-      {/* Bottom bar: active scene indicator, scroll cue, slideshow controls */}
-      <div className="container-tourism pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 pb-6 sm:pb-8">
+      {/* Natural Bottom Flow Bar (Zero overlap on any height) */}
+      <div className="container-tourism relative z-20 flex items-center justify-between gap-3 pt-1 pb-3.5 sm:pb-4 lg:pb-5">
         <motion.p
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
-          className="pointer-events-auto inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/85"
+          className="inline-flex min-w-0 items-center gap-2 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-white/85 sm:gap-2.5 sm:text-[10px] sm:tracking-[0.24em]"
         >
-          <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+          <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-gold-bright opacity-70" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-gold-bright" />
           </span>
-          <span>{activeScene.label}</span>
+          <span className="truncate">{activeScene.label}</span>
         </motion.p>
 
         <motion.a
@@ -609,13 +686,13 @@ export default function CinematicHero() {
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
-          className="glass-pill pointer-events-auto group absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/85 transition-colors hover:border-brand-gold-bright/60 hover:text-brand-gold-bright sm:flex"
+          className="glass-pill group hidden items-center gap-2 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/85 transition-colors hover:border-brand-gold-bright/60 hover:text-brand-gold-bright lg:flex"
         >
           <span>Scroll to Discover</span>
           <ArrowDown className="h-3 w-3 animate-gentle-float text-brand-gold-bright" aria-hidden="true" />
         </motion.a>
 
-        <div className="pointer-events-auto flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <div
             className="flex items-center gap-1.5"
             role="tablist"
@@ -645,7 +722,7 @@ export default function CinematicHero() {
             type="button"
             onClick={togglePlayPause}
             aria-label={isPaused ? "Play Odisha slideshow" : "Pause Odisha slideshow"}
-            className="glass-pill flex h-10 w-10 cursor-pointer items-center justify-center text-white transition-all duration-300 hover:border-brand-gold-bright/70 hover:text-brand-gold-bright"
+            className="glass-pill flex h-9 w-9 cursor-pointer items-center justify-center text-white transition-all duration-300 hover:border-brand-gold-bright/70 hover:text-brand-gold-bright sm:h-10 sm:w-10"
           >
             {isPaused ? (
               <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
@@ -656,7 +733,7 @@ export default function CinematicHero() {
           <a
             href="#destinations"
             aria-label="Scroll to next section"
-            className="glass-pill flex h-10 w-10 items-center justify-center text-white transition-colors hover:border-brand-gold-bright/70 hover:text-brand-gold-bright sm:hidden"
+            className="glass-pill flex h-9 w-9 items-center justify-center text-white transition-colors hover:border-brand-gold-bright/70 hover:text-brand-gold-bright lg:hidden"
           >
             <ArrowDown className="h-4 w-4 animate-gentle-float" />
           </a>
