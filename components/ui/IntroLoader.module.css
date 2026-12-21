@@ -38,11 +38,11 @@
 }
 
 .root[data-phase="exit"] .curtainTop {
-  animation: intro-shutter-top 0.78s cubic-bezier(0.77, 0, 0.175, 1) 0.08s forwards;
+  animation: intro-shutter-top 0.52s cubic-bezier(0.77, 0, 0.175, 1) 0.04s forwards;
 }
 
 .root[data-phase="exit"] .curtainBottom {
-  animation: intro-shutter-bottom 0.78s cubic-bezier(0.77, 0, 0.175, 1) 0.08s forwards;
+  animation: intro-shutter-bottom 0.52s cubic-bezier(0.77, 0, 0.175, 1) 0.04s forwards;
 }
 
 @keyframes intro-shutter-top {
@@ -215,7 +215,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: intro-mark-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: intro-mark-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes intro-mark-in {
@@ -236,11 +236,11 @@
 }
 
 .rim {
-  animation: intro-svg-draw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  animation: intro-svg-draw 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
 }
 
 .spoke {
-  animation: intro-svg-draw 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: intro-svg-draw 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes intro-svg-draw {
@@ -312,7 +312,7 @@
 
 .word {
   display: inline-block;
-  animation: intro-title-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: intro-title-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .wordAccent {

@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import styles from "./IntroLoader.module.css";
 
 const STORAGE_KEY = "ov-intro-seen";
-const ENTER_MS = 1480;
-const EXIT_MS = 780;
+const ENTER_MS = 680;
+const EXIT_MS = 520;
 
 const TITLE_WORDS = ["Odisha", "Vacations"];
 const SPOKE_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];

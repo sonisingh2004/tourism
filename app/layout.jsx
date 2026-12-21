@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
             momentum={1}
             shading={0.85}
             glow={0.22}
-            quality="high"
+            quality="medium"
             clickSplash
             intro
             theme="dark"

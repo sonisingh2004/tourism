@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Compass, Droplets, MapPin, Wind } from "lucide-react";
@@ -12,11 +13,29 @@ import Button from "@/components/ui/Button";
 import { SlideReveal } from "@/components/ui/MotionPrimitives";
 import RegionTabs from "./explorer/RegionTabs";
 import DistrictCombobox from "./explorer/DistrictCombobox";
-import OdishaDistrictMap from "./explorer/OdishaDistrictMap";
 import DistrictWeatherPanel from "./explorer/DistrictWeatherPanel";
 import AttractionShowcaseCard from "./explorer/AttractionShowcaseCard";
 import WeatherIcon from "./explorer/WeatherIcon";
 import { useDistrictWeather } from "./explorer/useDistrictWeather";
+
+function MapLoadingFrame() {
+  return (
+    <div className="flex h-[448px] flex-col items-center justify-center bg-gradient-to-br from-[#FBF7F0] via-[#F4EFE4] to-[#E6F4F2] sm:h-[508px] lg:h-full">
+      <div className="flex items-center gap-2.5 rounded-full border border-white/80 bg-white/85 px-4 py-2 text-xs font-medium text-ink shadow-sm backdrop-blur-md">
+        <span className="h-2 w-2 animate-ping rounded-full bg-brand-primary" />
+        Preparing interactive 3D Odisha atlas...
+      </div>
+    </div>
+  );
+}
+
+const OdishaDistrictMap = dynamic(
+  () => import("./explorer/OdishaDistrictMap"),
+  {
+    ssr: false,
+    loading: () => <MapLoadingFrame />,
+  }
+);
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
@@ -25,6 +44,28 @@ export default function InteractiveMapSection({ embedded = false }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [regionFilter, setRegionFilter] = useState("all");
   const [rightTab, setRightTab] = useState("places");
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node || shouldLoadMap) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      const id = requestAnimationFrame(() => setShouldLoadMap(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
   const selectedDistrict = getDistrictById(selectedId);
   const {
@@ -87,7 +128,10 @@ export default function InteractiveMapSection({ embedded = false }) {
   const liveCurrent = weatherData?.districtWeather?.current;
 
   const content = (
-    <div className="relative overflow-hidden rounded-3xl border border-white/75 bg-white/55 shadow-[0_38px_90px_-52px_rgba(21,43,60,0.6)] backdrop-blur-xl">
+    <div
+      ref={containerRef}
+      className="relative overflow-hidden rounded-3xl border border-white/75 bg-white/55 shadow-[0_38px_90px_-52px_rgba(21,43,60,0.6)] backdrop-blur-xl"
+    >
       {/* Unified Full-Width Top Explorer Toolbar */}
       <div className="flex flex-col gap-3 border-b border-white/75 bg-white/72 px-4 py-3.5 backdrop-blur-xl sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
         <div className="min-w-0">
@@ -112,15 +156,19 @@ export default function InteractiveMapSection({ embedded = false }) {
       <div className="grid grid-cols-1 lg:h-[615px] lg:grid-cols-12">
         {/* LEFT — Interactive 3D Map */}
         <div className="flex min-h-0 min-w-0 flex-col border-b border-white/70 bg-gradient-to-br from-white/88 via-[#FBF7F0]/80 to-brand-teal-soft/55 lg:col-span-7 lg:h-full lg:border-b-0">
-          <OdishaDistrictMap
-            selectedId={selectedDistrict.id}
-            hoveredId={hoveredId}
-            regionFilter={regionFilter}
-            onSelect={selectDistrict}
-            onHover={setHoveredId}
-            onStepDistrict={stepDistrict}
-            embeddedInFrame
-          />
+          {shouldLoadMap ? (
+            <OdishaDistrictMap
+              selectedId={selectedDistrict.id}
+              hoveredId={hoveredId}
+              regionFilter={regionFilter}
+              onSelect={selectDistrict}
+              onHover={setHoveredId}
+              onStepDistrict={stepDistrict}
+              embeddedInFrame
+            />
+          ) : (
+            <MapLoadingFrame />
+          )}
         </div>
 
         {/* RIGHT — Compact District Hero, Tabbed Attractions & Weather */}
